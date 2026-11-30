@@ -8,6 +8,8 @@ import {
   Info,
 } from 'lucide-react';
 import { researchItems } from '../data/research';
+import { SectionHeading } from './fx/SectionHeading';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export const ResearchSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'paper' | 'proposal'>('all');
@@ -17,66 +19,48 @@ export const ResearchSection: React.FC = () => {
 
   return (
     <section id="research" className="relative border-t border-rule py-16 sm:py-24">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none select-none font-display leading-none absolute -top-2 right-0 hidden text-[9rem] text-rule-strong opacity-40 lg:block font-bold"
-        style={{ WebkitTextStroke: '1px currentColor', color: 'transparent' }}
-      >
-        03
-      </span>
-
-      {/* Section Header */}
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <div className="mb-5 flex flex-col gap-1.5">
-            <span className="h-[3px] w-14 bg-[#2E5D26]" />
-            <span className="h-[3px] w-10 bg-[#2E5D26]/60" />
-            <span className="h-[3px] w-6 bg-[#2E5D26]/30" />
-          </div>
-
-          <div className="flex items-baseline gap-5">
-            <span className="label text-[#2E5D26] font-bold text-sm">03</span>
-            <span aria-hidden="true" className="h-px w-12 bg-rule-strong" />
-            <h2 className="font-display text-3xl tracking-tight sm:text-[2.6rem] font-bold text-ink">
-              Research & academic work
-            </h2>
-          </div>
-        </div>
-
-        {/* Tab Filters */}
-        <div className="flex items-center gap-2">
-          <button
-            onClick={() => setActiveTab('all')}
-            className={`px-3 py-1.5 text-xs font-mono border transition-all ${
-              activeTab === 'all'
-                ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
-                : 'bg-white text-ink-2 border-rule hover:border-ink-3'
-            }`}
-          >
-            All Work ({researchItems.length})
-          </button>
-          <button
-            onClick={() => setActiveTab('paper')}
-            className={`px-3 py-1.5 text-xs font-mono border transition-all ${
-              activeTab === 'paper'
-                ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
-                : 'bg-white text-ink-2 border-rule hover:border-ink-3'
-            }`}
-          >
-            Submitted Paper (1)
-          </button>
-          <button
-            onClick={() => setActiveTab('proposal')}
-            className={`px-3 py-1.5 text-xs font-mono border transition-all ${
-              activeTab === 'proposal'
-                ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
-                : 'bg-white text-ink-2 border-rule hover:border-ink-3'
-            }`}
-          >
-            Poster Proposal (1)
-          </button>
-        </div>
+      <SectionHeading
+        index="03"
+        title="Research & academic work"
+        color="#2E5D26"
+        className="mb-10"
+        aside={
+          <>
+      <div className="flex items-center gap-2">
+        <button
+          onClick={() => setActiveTab('all')}
+          className={`px-3 py-1.5 text-xs font-mono border transition-all ${
+            activeTab === 'all'
+              ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
+              : 'bg-white text-ink-2 border-rule hover:border-ink-3'
+          }`}
+        >
+          All Work ({researchItems.length})
+        </button>
+        <button
+          onClick={() => setActiveTab('paper')}
+          className={`px-3 py-1.5 text-xs font-mono border transition-all ${
+            activeTab === 'paper'
+              ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
+              : 'bg-white text-ink-2 border-rule hover:border-ink-3'
+          }`}
+        >
+          Submitted Paper (1)
+        </button>
+        <button
+          onClick={() => setActiveTab('proposal')}
+          className={`px-3 py-1.5 text-xs font-mono border transition-all ${
+            activeTab === 'proposal'
+              ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
+              : 'bg-white text-ink-2 border-rule hover:border-ink-3'
+          }`}
+        >
+          Poster Proposal (1)
+        </button>
       </div>
+          </>
+        }
+      />
 
       {/* Academic Status Note */}
       <div className="mb-8 border border-[#DBE6D6] bg-[#EEF6ED] p-3.5 sm:p-4 text-xs font-mono text-[#1C3C18] flex items-start gap-2.5">
@@ -87,10 +71,19 @@ export const ResearchSection: React.FC = () => {
       </div>
 
       <div className="space-y-12">
+        <AnimatePresence mode="popLayout">
         {/* ENTRY 1: Conference Paper */}
         {(activeTab === 'all' || activeTab === 'paper') && (
-          <article className="border border-rule bg-white shadow-xs relative overflow-hidden transition-all">
-            <span aria-hidden="true" className="h-1.5 w-full bg-[#2E5D26] absolute top-0 left-0" />
+          <motion.article
+            layout
+            key="paper"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            viewport={{ once: true, margin: '0px 0px -80px 0px' }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="group border border-rule bg-white shadow-sm relative overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-[0_30px_60px_-25px_rgba(20,42,18,0.3)]">
+            <span aria-hidden="true" className="h-1.5 w-full bg-gradient-to-r from-[#2E5D26] via-emerald-400 to-[#2E5D26] bg-[length:200%_100%] absolute top-0 left-0 transition-[background-position] duration-1000 group-hover:bg-[position:100%_0]" />
 
             <div className="p-6 sm:p-10">
               {/* Badges & Meta */}
@@ -232,13 +225,21 @@ export const ResearchSection: React.FC = () => {
                 </div>
               )}
             </div>
-          </article>
+          </motion.article>
         )}
 
         {/* ENTRY 2: Poster Presentation Proposal */}
         {(activeTab === 'all' || activeTab === 'proposal') && (
-          <article className="border border-rule bg-white shadow-xs relative overflow-hidden transition-all">
-            <span aria-hidden="true" className="h-1.5 w-full bg-amber-600 absolute top-0 left-0" />
+          <motion.article
+            layout
+            key="proposal"
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96 }}
+            viewport={{ once: true, margin: '0px 0px -80px 0px' }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="group border border-rule bg-white shadow-sm relative overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-[0_30px_60px_-25px_rgba(20,42,18,0.3)]">
+            <span aria-hidden="true" className="h-1.5 w-full bg-gradient-to-r from-amber-600 via-amber-300 to-amber-600 bg-[length:200%_100%] absolute top-0 left-0 transition-[background-position] duration-1000 group-hover:bg-[position:100%_0]" />
 
             <div className="p-6 sm:p-10">
               {/* Badges & Meta */}
@@ -309,8 +310,9 @@ export const ResearchSection: React.FC = () => {
                 </div>
               </div>
             </div>
-          </article>
+          </motion.article>
         )}
+        </AnimatePresence>
       </div>
     </section>
   );

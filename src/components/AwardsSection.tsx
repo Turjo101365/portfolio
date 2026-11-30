@@ -1,48 +1,36 @@
 import React from 'react';
 import { awards } from '../data/awards';
+import { SectionHeading } from './fx/SectionHeading';
+import { Stagger, StaggerItem } from './fx/Reveal';
 
 export const AwardsSection: React.FC = () => {
   return (
     <section id="awards" className="relative border-t border-rule py-16 sm:py-24">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none select-none font-display leading-none absolute -top-2 right-0 hidden text-[9rem] text-rule-strong opacity-40 lg:block font-bold"
-        style={{ WebkitTextStroke: '1px currentColor', color: 'transparent' }}
-      >
-        05
-      </span>
+      <SectionHeading
+        index="05"
+        title="Honors & Hackathons"
+        color="#B45309"
+        className="mb-12"
+        aside={
+          <>
+      <p className="label text-ink-3">
+        Verified academic and competition results
+      </p>
+          </>
+        }
+      />
 
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <div className="mb-5 flex flex-col gap-1.5">
-            <span className="h-[3px] w-14 bg-amber" />
-            <span className="h-[3px] w-10 bg-amber/60" />
-            <span className="h-[3px] w-6 bg-amber/30" />
-          </div>
-
-          <div className="flex items-baseline gap-5">
-            <span className="label text-amber font-bold text-sm">05</span>
-            <span aria-hidden="true" className="h-px w-12 bg-rule-strong" />
-            <h2 className="font-display text-3xl tracking-tight sm:text-[2.6rem] font-bold text-ink">
-              Honors & Hackathons
-            </h2>
-          </div>
-        </div>
-
-        <p className="label text-ink-3">
-          Verified academic and competition results
-        </p>
-      </div>
-
-      <div className="grid gap-px border border-rule bg-rule sm:grid-cols-2 shadow-sm">
+      <Stagger className="grid gap-4 sm:grid-cols-2">
         {awards.map((award) => {
           const isChampion = award.position.toLowerCase().includes('champion');
 
           return (
-            <div
+            <StaggerItem
               key={award.id}
-              className="relative bg-white p-7 flex flex-col justify-between group hover:bg-paper transition-colors"
+              className="relative overflow-hidden rounded-2xl border border-rule bg-white p-7 flex flex-col justify-between group shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(180,83,9,0.35)]"
             >
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-amber-100/60 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+              <span aria-hidden="true" className="pointer-events-none absolute -right-4 -top-4 text-7xl opacity-10 transition-all duration-700 group-hover:rotate-12 group-hover:scale-125 group-hover:opacity-25">🏆</span>
               <span
                 aria-hidden="true"
                 className={`absolute inset-y-0 left-0 w-1 ${isChampion ? 'bg-amber' : 'bg-indigo'}`}
@@ -79,10 +67,10 @@ export const AwardsSection: React.FC = () => {
                   </span>
                 </div>
               )}
-            </div>
+            </StaggerItem>
           );
         })}
-      </div>
+      </Stagger>
     </section>
   );
 };
