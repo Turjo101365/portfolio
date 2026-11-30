@@ -18,12 +18,12 @@ const filterTabs = [
 
 /** Visual meta per category, in the same order as data/skills.ts */
 const meta = [
-  { icon: Code2, grad: 'from-red-500 to-rose-600', span: 'lg:col-span-2' },
-  { icon: BrainCircuit, grad: 'from-rose-500 to-fuchsia-600', span: 'lg:row-span-2' },
+  { icon: Code2, grad: 'from-red-500 to-red-600', span: 'lg:col-span-2' },
+  { icon: BrainCircuit, grad: 'from-red-500 to-red-600', span: 'lg:row-span-2' },
   { icon: Server, grad: 'from-orange-500 to-red-600', span: '' },
   { icon: Boxes, grad: 'from-red-600 to-red-900', span: '' },
   { icon: Database, grad: 'from-amber-500 to-orange-600', span: '' },
-  { icon: Wrench, grad: 'from-rose-600 to-red-800', span: 'lg:col-span-2' },
+  { icon: Wrench, grad: 'from-red-600 to-red-800', span: 'lg:col-span-2' },
 ];
 
 const matches = (category: string, filter: string) => {

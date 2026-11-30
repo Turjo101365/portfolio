@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    background-color: #FBF8F8;
-    color: #1F1214;
+    background-color: #FAFAFA;
+    color: #18181B;
     -webkit-font-smoothing: antialiased;
   }
 }
@@ -32,14 +32,14 @@
   /* Aurora atmospheric background glow - calmed down for comfortable viewing */
   .aurora {
     background: radial-gradient(40rem 22rem at 10% -20%, rgba(185, 28, 28, 0.035), transparent 70%),
-                radial-gradient(36rem 20rem at 88% -10%, rgba(225, 29, 72, 0.025), transparent 70%),
+                radial-gradient(36rem 20rem at 88% -10%, rgba(220, 38, 38, 0.025), transparent 70%),
                 radial-gradient(30rem 18rem at 50% -5%, rgba(239, 68, 68, 0.02), transparent 70%);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
     .aurora {
       background: radial-gradient(40rem 22rem at 10% -20%, color-mix(in srgb, #B91C1C 3.5%, transparent), transparent 70%),
-                  radial-gradient(36rem 20rem at 88% -10%, color-mix(in srgb, #E11D48 2.5%, transparent), transparent 70%),
+                  radial-gradient(36rem 20rem at 88% -10%, color-mix(in srgb, #DC2626 2.5%, transparent), transparent 70%),
                   radial-gradient(30rem 18rem at 50% -5%, color-mix(in srgb, #EF4444 2%, transparent), transparent 70%);
     }
   }
@@ -57,14 +57,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FBF8F8;
+  background: #FAFAFA;
 }
 ::-webkit-scrollbar-thumb {
-  background: #E8BCBC;
+  background: #D4D4D8;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #DC8A8A;
+  background: #A1A1AA;
 }
 
 /* MELA Floating Nav Capsule Styles */
@@ -87,7 +87,7 @@ html.has-custom-cursor * {
 }
 
 .text-gradient-animated {
-  background: linear-gradient(100deg, #991b1b 0%, #dc2626 20%, #f97316 40%, #e11d48 60%, #b91c1c 80%, #991b1b 100%);
+  background: linear-gradient(100deg, #7f1d1d 0%, #b91c1c 25%, #ef4444 45%, #b91c1c 65%, #7f1d1d 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -161,7 +161,7 @@ html.has-custom-cursor * {
   inherits: false;
 }
 .conic-border {
-  background: conic-gradient(from var(--angle), #b91c1c, #ef4444, #fda4af, #fb923c, #b91c1c);
+  background: conic-gradient(from var(--angle), #b91c1c, #ef4444, #fca5a5, #fb923c, #b91c1c);
   animation: rotate-angle 6s linear infinite;
 }
 @keyframes rotate-angle {

@@ -34,7 +34,7 @@ export const AwardsSection: React.FC = () => {
         <motion.div
           aria-hidden="true"
           style={{ scaleY: spine, x: '-50%' }}
-          className="absolute bottom-0 left-6 top-0 w-[3px] origin-top -translate-x-1/2 rounded-full bg-gradient-to-b from-amber-500 via-red-600 to-rose-600 shadow-[0_0_12px_rgba(220,38,38,0.6)] lg:left-1/2"
+          className="absolute bottom-0 left-6 top-0 w-[3px] origin-top -translate-x-1/2 rounded-full bg-gradient-to-b from-amber-500 via-red-600 to-red-600 shadow-[0_0_12px_rgba(220,38,38,0.6)] lg:left-1/2"
         />
 
         <ol className="space-y-10 lg:space-y-14">
@@ -54,7 +54,7 @@ export const AwardsSection: React.FC = () => {
                   className={`absolute left-6 top-6 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full text-white shadow-lg ring-4 ring-background lg:left-1/2 ${
                     hackathon
                       ? 'bg-gradient-to-br from-amber-400 to-orange-600 shadow-orange-700/40'
-                      : 'bg-gradient-to-br from-red-500 to-rose-700 shadow-red-800/40'
+                      : 'bg-gradient-to-br from-red-500 to-red-700 shadow-red-800/40'
                   }`}
                 >
                   <Icon className="h-5 w-5" />
@@ -72,7 +72,7 @@ export const AwardsSection: React.FC = () => {
                     <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-amber-100/70 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
                     <span
                       aria-hidden="true"
-                      className={`absolute inset-y-0 w-1 ${right ? 'left-0' : 'left-0 lg:left-auto lg:right-0'} ${hackathon ? 'bg-gradient-to-b from-amber-400 to-orange-600' : 'bg-gradient-to-b from-red-500 to-rose-700'}`}
+                      className={`absolute inset-y-0 w-1 ${right ? 'left-0' : 'left-0 lg:left-auto lg:right-0'} ${hackathon ? 'bg-gradient-to-b from-amber-400 to-orange-600' : 'bg-gradient-to-b from-red-500 to-red-700'}`}
                     />
 
                     <div className={`flex flex-wrap items-center gap-3 ${right ? '' : 'lg:flex-row-reverse'}`}>

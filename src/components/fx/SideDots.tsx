@@ -45,13 +45,13 @@ export const SideDots: React.FC = () => {
           <a key={s.id} href={`#${s.id}`} aria-label={s.label} className="group flex items-center gap-3">
             <span
               className={`rounded-full bg-white/90 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-red-700 shadow-sm backdrop-blur transition-all duration-300 ${
-                on ? 'opacity-100' : 'pointer-events-none translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                'pointer-events-none translate-x-2 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
               }`}
             >
               {s.label}
             </span>
             <motion.span
-              animate={{ height: on ? 28 : 8, backgroundColor: on ? '#dc2626' : '#dfbdbd' }}
+              animate={{ height: on ? 28 : 8, backgroundColor: on ? '#dc2626' : '#d4d4d8' }}
               transition={{ type: 'spring', stiffness: 300, damping: 24 }}
               className="block w-2 rounded-full group-hover:bg-red-400"
             />

@@ -8,7 +8,7 @@ const principles = [
     icon: Calculator,
     title: 'Never let an LLM do raw math',
     body: 'Use language models for semantic parsing; delegate numerical calculations to verified solvers (LP, solvers, deterministic calculators).',
-    grad: 'from-red-500 to-rose-600',
+    grad: 'from-red-500 to-red-600',
   },
   {
     icon: Lock,
@@ -20,7 +20,7 @@ const principles = [
     icon: ShieldCheck,
     title: 'On-device privacy by default',
     body: 'Compile vision models to WASM and run local Ollama endpoints to minimize cloud latency and protect sensitive telemetry.',
-    grad: 'from-rose-500 to-red-800',
+    grad: 'from-red-500 to-red-800',
   },
 ];
 
@@ -96,7 +96,7 @@ export const AboutSection: React.FC = () => {
         {/* Education */}
         <StaggerItem>
           <div className={card}>
-            <GraduationCap className="h-11 w-11 rounded-2xl bg-gradient-to-br from-red-500 to-rose-600 p-2.5 text-white shadow-lg shadow-red-900/20 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
+            <GraduationCap className="h-11 w-11 rounded-2xl bg-gradient-to-br from-red-500 to-red-600 p-2.5 text-white shadow-lg shadow-red-900/20 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110" />
             <h4 className="mt-4 font-display text-lg font-bold text-ink">Education</h4>
             <p className="mt-1 text-sm font-medium text-ink-2">B.Sc. in Computer Science & Engineering</p>
             <p className="mt-1 font-mono text-xs text-ink-3">Ahsanullah University of Science & Technology (AUST)</p>

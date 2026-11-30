@@ -11,10 +11,10 @@ export const LiveDeployments: React.FC = () => {
     <section id="deployments" className="relative py-20 sm:py-28">
       {/* full-bleed dark backdrop */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-[#140607]">
-        <div className="absolute inset-0 bg-[radial-gradient(60rem_30rem_at_20%_0%,rgba(220,38,38,0.28),transparent_60%),radial-gradient(50rem_30rem_at_90%_100%,rgba(225,29,72,0.22),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(60rem_30rem_at_20%_0%,rgba(220,38,38,0.28),transparent_60%),radial-gradient(50rem_30rem_at_90%_100%,rgba(220,38,38,0.22),transparent_60%)]" />
         <div className="absolute inset-0 opacity-[0.12] [background-image:linear-gradient(to_right,rgba(255,255,255,0.25)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.25)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(70%_60%_at_50%_40%,#000,transparent)]" />
         <div className="blob absolute -left-24 top-1/3 h-80 w-80 rounded-full bg-red-600/25 blur-3xl" />
-        <div className="blob blob-2 absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-rose-500/20 blur-3xl" />
+        <div className="blob blob-2 absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-red-500/20 blur-3xl" />
       </div>
 
       <div className="relative">
@@ -39,7 +39,7 @@ export const LiveDeployments: React.FC = () => {
                 <a href={item.url} target="_blank" rel="noreferrer" className="group relative z-10 block h-full p-7">
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-4">
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-rose-600 text-white shadow-lg shadow-red-900/50 transition-transform duration-500 group-hover:rotate-[10deg] group-hover:scale-110">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-red-500 to-red-600 text-white shadow-lg shadow-red-900/50 transition-transform duration-500 group-hover:rotate-[10deg] group-hover:scale-110">
                         <Server className="h-5 w-5" />
                       </span>
                       <div>
