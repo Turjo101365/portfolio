@@ -27,7 +27,7 @@ const Block: React.FC<{ n: string; title: string; children: React.ReactNode; del
       <br />
       <span className="text-fog-3">{title}</span>
     </p>
-    <div className="text-[15px] leading-relaxed text-fog-2">{children}</div>
+    <div className="min-w-0 text-[15px] leading-relaxed text-fog-2">{children}</div>
   </motion.section>
 );
 
@@ -170,7 +170,14 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 <Block n="03" title="Solution" delay={0.72}>
                   {project.caseStudy.technicalSolution}
                 </Block>
-                <Block n="04" title="Highlights" delay={0.78}>
+                {project.caseStudy.architectureDiagram && (
+                  <Block n="04" title="Architecture" delay={0.76}>
+                    <pre className="overflow-x-auto border border-line bg-night-2 p-4 font-mono text-[11px] leading-relaxed text-fog-2">
+                      {project.caseStudy.architectureDiagram}
+                    </pre>
+                  </Block>
+                )}
+                <Block n={project.caseStudy.architectureDiagram ? '05' : '04'} title="Highlights" delay={0.78}>
                   <ul className="space-y-2.5">
                     {project.caseStudy.keyHighlights.map((h, i) => (
                       <li key={i} className="flex gap-3">
@@ -180,7 +187,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                     ))}
                   </ul>
                 </Block>
-                <Block n="05" title="Stack" delay={0.84}>
+                <Block n={project.caseStudy.architectureDiagram ? '06' : '05'} title="Stack" delay={0.84}>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((t) => (
                       <span key={t} className="border border-line px-2.5 py-1 font-mono text-[11px] text-fog-2">
