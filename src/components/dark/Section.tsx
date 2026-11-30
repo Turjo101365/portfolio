@@ -78,7 +78,7 @@ interface SectionProps {
 
 /** Framed editorial section: label column + scroll-lit title, then content. */
 export const Section: React.FC<SectionProps> = ({ id, index, name, title, intro, children, className = '', tone = 'base' }) => (
-  <section id={id} className={`relative scroll-mt-20 ${tone === 'raised' ? 'bg-night-2' : ''} ${className}`}>
+  <section id={id} className={`relative scroll-mt-20 ${tone === 'raised' ? 'bg-night-2/70 backdrop-blur-[2px]' : ''} ${className}`}>
     <div className="mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
       <Rule />
       <div className="grid gap-6 pb-10 pt-16 sm:pt-24 lg:grid-cols-[220px_1fr] lg:gap-10">

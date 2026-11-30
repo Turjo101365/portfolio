@@ -6,6 +6,7 @@ import { Expertise } from './components/dark/Expertise';
 import { Work } from './components/dark/Work';
 import { Research } from './components/dark/Research';
 import { Live } from './components/dark/Live';
+import { BackgroundField } from './components/dark/BackgroundField';
 import { Achievements } from './components/dark/Achievements';
 import { Toolbox } from './components/dark/Toolbox';
 import { About } from './components/dark/About';
@@ -27,8 +28,9 @@ export const App: React.FC = () => {
       <Preloader />
       <SmoothScroll />
       <div className="relative min-h-full overflow-x-clip bg-night font-sans text-fog selection:bg-ember selection:text-white">
+        <BackgroundField />
         <Nav onOpenSearch={() => setSearchOpen(true)} />
-        <main>
+        <main className="relative z-10">
           <Hero />
           <Expertise />
           <Work onOpen={setSelectedProject} />
@@ -39,7 +41,9 @@ export const App: React.FC = () => {
           <About />
           <Contact />
         </main>
-        <Footer />
+        <div className="relative z-10">
+          <Footer />
+        </div>
 
         <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} onNavigate={setSelectedProject} />
         <CommandPalette
