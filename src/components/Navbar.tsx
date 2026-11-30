@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 
 interface NavbarProps {
   onOpenSearch: () => void;
@@ -52,13 +53,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenContact }) =
       {/* Top Reading Progress Bar */}
       <div aria-hidden="true" className="fixed inset-x-0 top-0 z-[60] h-[2.5px] bg-transparent">
         <div
-          className="h-full bg-gradient-to-r from-[#1c3c18] via-[#2e5d26] to-[#4e8740] transition-[width] duration-75"
+          className="h-full bg-gradient-to-r from-[#1c3c18] via-[#2e5d26] to-emerald-400 shadow-[0_0_10px_rgba(16,185,129,0.7)] transition-[width] duration-75"
           style={{ width: `${scrollProgress}%` }}
         />
       </div>
 
       {/* Floating Capsule Navigation Bar matching MELA */}
-      <header className="sticky top-2 sm:top-3 z-50 px-3 sm:px-6 transition-all duration-300">
+      <motion.header
+        initial={{ y: -90, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ delay: 1.6, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="sticky top-2 sm:top-3 z-50 px-3 sm:px-6">
         <nav
           id="mainNavbar"
           aria-label="Main"
@@ -83,20 +88,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenContact }) =
             </a>
 
             {/* Desktop Navigation Links (Pill Style) */}
-            <div className="hidden lg:flex items-center space-x-1 lg:space-x-1.5 text-xs lg:text-sm font-semibold text-[#40543e]">
+            <div className="relative isolate hidden lg:flex items-center space-x-1 lg:space-x-1.5 text-xs lg:text-sm font-semibold text-[#40543e]">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
                 return (
                   <a
                     key={link.id}
                     href={link.href}
-                    className={`px-3 py-1.5 rounded-full transition-all duration-200 ${
-                      isActive
-                        ? 'bg-[#e5efe2] text-[#2e5d26] font-bold shadow-xs'
-                        : 'hover:text-[#2e5d26] hover:bg-[#e5efe2]/60'
+                    className={`relative px-3 py-1.5 rounded-full transition-colors duration-200 ${
+                      isActive ? 'text-[#2e5d26] font-bold' : 'hover:text-[#2e5d26]'
                     }`}
                   >
-                    {link.name}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        className="absolute inset-0 -z-10 rounded-full bg-[#e5efe2] shadow-sm"
+                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <span className="relative">{link.name}</span>
                   </a>
                 );
               })}
@@ -134,14 +144,22 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenContact }) =
               className="lg:hidden w-9 h-9 rounded-full bg-[#e5efe2] text-[#2e5d26] hover:bg-[#2e5d26] hover:text-white flex items-center justify-center transition-all duration-200 focus:outline-none"
               aria-label="Toggle Navigation Menu"
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              <motion.span key={mobileMenuOpen ? 'x' : 'm'} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }}>
+                {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              </motion.span>
             </button>
           </div>
         </nav>
 
         {/* Mobile Capsule Navigation Drawer */}
+        <AnimatePresence>
         {mobileMenuOpen && (
-          <div className="mx-auto max-w-6xl mt-2 bg-white/95 backdrop-blur-xl rounded-3xl p-5 shadow-2xl border border-[#dbe6d6] transition-all duration-300 ease-out origin-top animate-in fade-in slide-in-from-top-2 lg:hidden">
+          <motion.div
+            initial={{ opacity: 0, y: -12, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -12, scale: 0.97 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="mx-auto max-w-6xl mt-2 bg-white/95 backdrop-blur-xl rounded-3xl p-5 shadow-2xl border border-[#dbe6d6] origin-top lg:hidden">
             <div className="flex flex-col space-y-2">
               {navLinks.map((link) => {
                 const isActive = activeSection === link.id;
@@ -188,9 +206,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenSearch, onOpenContact }) =
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         )}
-      </header>
+        </AnimatePresence>
+      </motion.header>
     </>
   );
 };

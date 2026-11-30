@@ -2,6 +2,7 @@ import React from 'react';
 import { Globe, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { Project } from '../types';
+import { TiltCard } from './fx/TiltCard';
 
 interface ProjectCardProps {
   project: Project;
@@ -70,10 +71,16 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
   const style = accentColors[project.accent] || accentColors.crimson;
 
   return (
-    <article className="group relative isolate flex flex-col overflow-hidden border border-rule bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.18)]">
-      <span aria-hidden="true" className={`h-1.5 w-full ${style.bar}`} />
+    <TiltCard
+      max={isFeatured ? 3 : 6}
+      className="bg-rule shadow-sm transition-shadow duration-500 hover:shadow-[0_30px_60px_-20px_rgba(20,42,18,0.35)]"
+    >
+    <article className="group relative isolate flex h-full flex-col overflow-hidden">
+      <span aria-hidden="true" className={`relative h-1.5 w-full overflow-hidden ${style.bar}`}>
+        <span className="absolute inset-y-0 -left-1/3 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent transition-transform duration-1000 group-hover:translate-x-[400%]" />
+      </span>
 
-      <div className="dotfield pointer-events-none absolute -right-6 -top-2 z-0 h-44 w-44 opacity-25" />
+      <div className="dotfield pointer-events-none absolute -right-6 -top-2 z-0 h-44 w-44 opacity-25 transition-all duration-700 group-hover:rotate-12 group-hover:scale-125 group-hover:opacity-50" />
 
       <div className={`relative z-10 flex flex-1 flex-col ${isFeatured ? 'p-8 sm:p-9' : 'p-7'}`}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
@@ -110,10 +117,11 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
         </p>
 
         <ul className="mt-6 flex flex-wrap gap-1.5">
-          {project.technologies.map((tech) => (
+          {project.technologies.map((tech, i) => (
             <li
               key={tech}
-              className="label border border-rule bg-paper px-2 py-1 text-ink-3 font-mono text-[11px]"
+              style={{ transitionDelay: `${i * 30}ms` }}
+              className="label rounded-md border border-rule bg-paper px-2 py-1 text-ink-3 font-mono text-[11px] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-rule-strong group-hover:bg-white group-hover:text-ink-2"
             >
               {tech}
             </li>
@@ -127,7 +135,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className={`inline-flex items-center gap-2 border font-medium transition-all px-3 py-1.5 text-xs ${style.buttonBg}`}
+                className={`inline-flex items-center gap-2 rounded-full border font-medium transition-all px-3 py-1.5 text-xs hover:-translate-y-0.5 hover:shadow-md ${style.buttonBg}`}
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>Live demo</span>
@@ -139,7 +147,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-rule-strong bg-white px-3 py-1.5 text-xs text-ink-2 font-medium hover:border-ink hover:text-ink transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-rule-strong bg-white px-3 py-1.5 text-xs text-ink-2 font-medium hover:-translate-y-0.5 hover:border-ink hover:bg-ink hover:text-white hover:shadow-md transition-all"
             >
               <GithubIcon className="w-3.5 h-3.5" />
               <span>Source</span>
@@ -148,14 +156,15 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
 
             <button
               onClick={() => onOpenCaseStudy(project)}
-              className={`ml-auto inline-flex items-center gap-1.5 text-sm font-semibold transition-transform group-hover:translate-x-0.5 ${style.linkText}`}
+              className={`ml-auto inline-flex items-center gap-1.5 text-sm font-semibold transition-transform group-hover:translate-x-1 ${style.linkText}`}
             >
               <span>Case study</span>
-              <ArrowUpRight className="w-4 h-4" />
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:rotate-45" />
             </button>
           </div>
         </div>
       </div>
     </article>
+    </TiltCard>
   );
 };

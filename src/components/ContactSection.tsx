@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { Copy, Check, Send } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
+import { SectionHeading } from './fx/SectionHeading';
+import { Reveal } from './fx/Reveal';
 
 export const ContactSection: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -26,38 +28,25 @@ export const ContactSection: React.FC = () => {
 
   return (
     <section id="contact" className="relative border-t border-rule py-16 sm:py-24">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none select-none font-display leading-none absolute -top-2 right-0 hidden text-[9rem] text-rule-strong opacity-40 lg:block font-bold"
-        style={{ WebkitTextStroke: '1px currentColor', color: 'transparent' }}
-      >
-        07
-      </span>
+      <SectionHeading
+        index="07"
+        title="Get in touch"
+        color="#2E5D26"
+        className="mb-12"
+        aside={
+          <>
+      <p className="label text-ink-3">
+        Direct Inquiries & Collaboration
+      </p>
+          </>
+        }
+      />
 
-      <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <div className="mb-5 flex flex-col gap-1.5">
-            <span className="h-[3px] w-14 bg-forest-700" />
-            <span className="h-[3px] w-10 bg-forest-700/60" />
-            <span className="h-[3px] w-6 bg-forest-700/30" />
-          </div>
-
-          <div className="flex items-baseline gap-5">
-            <span className="label text-forest-700 font-bold text-sm">07</span>
-            <span aria-hidden="true" className="h-px w-12 bg-rule-strong" />
-            <h2 className="font-display text-3xl tracking-tight sm:text-[2.6rem] font-bold text-ink">
-              Get in touch
-            </h2>
-          </div>
-        </div>
-
-        <p className="label text-ink-3">
-          Direct Inquiries & Collaboration
-        </p>
-      </div>
-
-      <div className="grid gap-10 lg:grid-cols-2 border border-rule bg-white p-8 sm:p-12 shadow-sm rounded-2xl">
-        <div>
+      <Reveal direction="scale" className="relative rounded-[1.6rem] p-[2px] shadow-xl shadow-forest-900/10">
+      <div aria-hidden="true" className="conic-border absolute inset-0 rounded-[1.6rem] opacity-70" />
+      <div className="relative grid gap-10 lg:grid-cols-2 bg-white p-8 sm:p-12 rounded-[1.5rem] overflow-hidden">
+        <div aria-hidden="true" className="blob pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-emerald-200/40 blur-3xl" />
+        <div className="relative">
           <h3 className="font-display text-3xl font-bold text-ink">
             Let&apos;s build something reliable together.
           </h3>
@@ -96,7 +85,7 @@ export const ContactSection: React.FC = () => {
               href="https://github.com/Turjo101365"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-rule bg-white px-4 py-2 text-sm text-ink-2 hover:border-forest-700 hover:text-forest-700 rounded-xl transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 border border-rule bg-white px-4 py-2 text-sm text-ink-2 hover:-translate-y-1 hover:border-forest-700 hover:text-forest-700 hover:shadow-md rounded-xl transition-all duration-300 shadow-sm"
             >
               <GithubIcon className="w-4 h-4" />
               <span>GitHub</span>
@@ -106,7 +95,7 @@ export const ContactSection: React.FC = () => {
               href="https://linkedin.com"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-rule bg-white px-4 py-2 text-sm text-ink-2 hover:border-forest-700 hover:text-forest-700 rounded-xl transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 border border-rule bg-white px-4 py-2 text-sm text-ink-2 hover:-translate-y-1 hover:border-forest-700 hover:text-forest-700 hover:shadow-md rounded-xl transition-all duration-300 shadow-sm"
             >
               <LinkedinIcon className="w-4 h-4" />
               <span>LinkedIn</span>
@@ -114,7 +103,7 @@ export const ContactSection: React.FC = () => {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="relative space-y-4">
           <div>
             <label className="label text-ink-2 text-xs mb-1.5 block">Your Name</label>
             <input
@@ -122,7 +111,7 @@ export const ContactSection: React.FC = () => {
               required
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full border border-rule bg-paper/50 p-3 text-sm text-ink rounded-xl focus:border-forest-700 focus:bg-white focus:outline-none transition-colors"
+              className="w-full border border-rule bg-paper/50 p-3 text-sm text-ink rounded-xl focus:border-forest-700 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/15 focus:-translate-y-0.5 transition-all duration-300"
               placeholder="e.g. Alex Hunter"
             />
           </div>
@@ -134,7 +123,7 @@ export const ContactSection: React.FC = () => {
               required
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              className="w-full border border-rule bg-paper/50 p-3 text-sm text-ink rounded-xl focus:border-forest-700 focus:bg-white focus:outline-none transition-colors"
+              className="w-full border border-rule bg-paper/50 p-3 text-sm text-ink rounded-xl focus:border-forest-700 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/15 focus:-translate-y-0.5 transition-all duration-300"
               placeholder="alex@company.com"
             />
           </div>
@@ -146,14 +135,14 @@ export const ContactSection: React.FC = () => {
               rows={4}
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full border border-rule bg-paper/50 p-3 text-sm text-ink rounded-xl focus:border-forest-700 focus:bg-white focus:outline-none transition-colors"
+              className="w-full border border-rule bg-paper/50 p-3 text-sm text-ink rounded-xl focus:border-forest-700 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-500/15 focus:-translate-y-0.5 transition-all duration-300"
               placeholder="Tell me about your project, team, or opportunity..."
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-gradient-to-r from-[#1c3c18] via-[#244f21] to-[#2e5d26] py-3 text-center text-sm font-semibold text-white rounded-xl hover:shadow-lg hover:shadow-emerald-950/20 hover:scale-[1.01] active:scale-[0.99] transition-all shadow-sm inline-flex items-center justify-center gap-2"
+            className="group/send btn-shine relative overflow-hidden w-full bg-gradient-to-r from-[#1c3c18] via-[#244f21] to-[#2e5d26] py-3 text-center text-sm font-semibold text-white rounded-xl hover:shadow-lg hover:shadow-emerald-950/20 hover:scale-[1.01] active:scale-[0.99] transition-all shadow-sm inline-flex items-center justify-center gap-2"
           >
             {formSent ? (
               <>
@@ -162,13 +151,14 @@ export const ContactSection: React.FC = () => {
               </>
             ) : (
               <>
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4 transition-transform duration-300 group-hover/send:translate-x-1 group-hover/send:-translate-y-1" />
                 <span>Send message</span>
               </>
             )}
           </button>
         </form>
       </div>
+      </Reveal>
     </section>
   );
 };
