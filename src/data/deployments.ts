@@ -13,6 +13,16 @@ export const deployments: Deployment[] = [
     accent: 'crimson'
   },
   {
+    id: 'fuelguard',
+    title: 'FuelGuard Mission Control',
+    description: 'Fuel-operations decision support on the official BUP simulator — live network view, recommendations and Scenario Lab.',
+    url: 'https://fuelguard-mission-control.onrender.com',
+    githubUrl: 'https://github.com/fairuz-anadi/bup_hampton',
+    platform: 'Render',
+    status: 'Operational',
+    accent: 'amber'
+  },
+  {
     id: 'gridwise',
     title: 'GridWise Dispatch API',
     description: 'LLM semantic directive parser and SciPy HiGHS linear programming campus microgrid optimization service.',
