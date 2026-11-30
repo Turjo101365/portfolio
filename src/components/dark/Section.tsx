@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
+import { Scramble } from './Scramble';
 
 /** Small "+" registration marks used at the corners of frame lines. */
 export const Plus: React.FC<{ className?: string }> = ({ className = '' }) => (
@@ -27,7 +28,9 @@ export const Rule: React.FC<{ className?: string }> = ({ className = '' }) => (
 export const Label: React.FC<{ index: string; name: string; className?: string }> = ({ index, name, className = '' }) => (
   <div className={`font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] ${className}`}>
     <p className="text-ember-soft">[{index}]</p>
-    <p className="text-fog">{name}</p>
+    <p className="text-fog">
+      <Scramble text={name} />
+    </p>
     <p className="text-fog-3">///////////////</p>
   </div>
 );
