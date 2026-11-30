@@ -12,6 +12,16 @@ export const awards: Award[] = [
     accent: 'amber'
   },
   {
+    id: 'bup-cse-fest-2026-fuelguard',
+    title: 'Hackathon Finalist',
+    event: 'BUP CSE Fest 2026 Software & AI Hackathon',
+    date: '2026',
+    position: 'Top 20 / 600',
+    project: 'FuelGuard',
+    type: 'hackathon',
+    accent: 'amber'
+  },
+  {
     id: 'aust-ai-build-hackathon',
     title: 'AI Build Hackathon Showcase',
     event: 'AUST CSE Carnival AI Build Hackathon',

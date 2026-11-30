@@ -34,6 +34,38 @@ export const projects: Project[] = [
     }
   },
   {
+    id: 'fuelguard',
+    title: 'FuelGuard',
+    tagline: 'Resilient decision-support system for fuel supply operations',
+    summary: 'A decision-support platform built for the BUP CSE Fest 2026 hackathon finals that watches a simulated national fuel network, forecasts demand, recommends allocations through LP / greedy / reinforcement-learning policies, and keeps a human in the loop — while staying up through simulator faults, database outages and load spikes.',
+    category: 'Full-Stack · AI Decision Systems',
+    year: '2026',
+    accent: 'amber',
+    technologies: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'PostgreSQL', 'LangGraph', 'LightGBM', 'Gymnasium RL', 'Prometheus', 'Grafana', 'k6', 'Docker'],
+    githubUrl: 'https://github.com/fairuz-anadi/bup_hampton',
+    isLive: false,
+    achievement: '🏆 Finalist · Top 20 / 600 — BUP CSE Fest 2026',
+    badgeLabel: 'Hackathon · Fuel Ops AI',
+    caseStudy: {
+      overview: 'FuelGuard runs against the organizer-provided BUP Fuel Supply Simulator (a simulated environment — it never touches real fuel infrastructure). An operator UI tells one story: what is happening, what is at risk, what the system recommends, why, and what happens if the operator acts.',
+      problem: 'Fuel operators must move diesel, petrol and octane from depots to stations under shifting demand, route disruptions and strict reserve rules — and the decision tooling itself has to keep working when its data source times out, returns bad data or goes down.',
+      technicalSolution: 'A FastAPI backend wraps the simulator with timeouts, jittered retries, a circuit breaker, validation and a last-known-good state store. Each tick a decision engine runs detect → forecast (LightGBM) → risk → LP / greedy optimisation → digital-twin projection, with an RL agent acting only as a candidate generator behind deterministic guardrails. Recommendations go through a confidence gate and human approve / modify / reject, are written with idempotency keys and pre-checks that block fuel-destroying shipments, and are verified against the twin afterwards. A LangGraph copilot and a RAG knowledge base explain decisions; Prometheus, Grafana and k6 cover observability and load testing.',
+      keyHighlights: [
+        'Resilient simulator client: retries, circuit breaker, stale-data marking and validation with a last-good snapshot',
+        'Decision engine: detect → forecast → risk → LP / greedy → digital-twin projection, plus a Policy Gauntlet comparing policies on every crisis scenario',
+        'Safety-first RL: 58-dim Gymnasium environment, 25 discrete actions, reward that enforces the 10% depot reserve — never dispatches autonomously',
+        'Human-in-the-loop approvals with confidence gate, autonomy modes, idempotent writes and pre-checks that block shipments that would destroy fuel',
+        'LangGraph copilot with faithfulness checks and a RAG knowledge base of policies, specs and historical reports',
+        'Chaos Lab, Prometheus alerts, Grafana dashboards, k6 load tests and a CI pipeline with smoke tests including a database outage'
+      ],
+      metrics: [
+        { label: 'Hackathon result', value: 'Top 20 / 600' },
+        { label: 'Operator errors @ 25% sim faults', value: '0 / 7,913 req' },
+        { label: 'RL state space', value: '58-dim · 25 actions' }
+      ]
+    }
+  },
+  {
     id: 'gridwise',
     title: 'GridWise',
     tagline: 'Plain-English operator directives translated into provably optimal microgrid schedules',

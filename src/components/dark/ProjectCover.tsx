@@ -38,6 +38,36 @@ const motifs: Record<string, React.ReactNode> = {
       </circle>
     </>
   ),
+  // depot → stations with tank levels; one route disrupted
+  fuelguard: (
+    <>
+      <rect x="16" y="40" width="34" height="50" fill="#22201f" stroke={FOG} />
+      <rect x="17" y="60" width="32" height="29" fill={RED} opacity="0.85">
+        <animate attributeName="y" values="52;66;52" dur="5s" repeatCount="indefinite" />
+        <animate attributeName="height" values="37;23;37" dur="5s" repeatCount="indefinite" />
+      </rect>
+      <text x="33" y="104" textAnchor="middle" fontSize="7" fontFamily="monospace" fill={FOG}>DEPOT</text>
+      {[
+        [160, 22, 'M50,55 C95,55 110,30 150,30'],
+        [160, 62, 'M50,65 L150,70'],
+        [160, 102, 'M50,78 C95,80 110,110 150,110'],
+      ].map(([x, y, d], i) => (
+        <g key={i}>
+          <path d={d as string} fill="none" stroke={i === 2 ? RED : DIM} strokeWidth="1.2" strokeDasharray={i === 2 ? '3 3' : undefined} />
+          {i !== 2 && (
+            <circle r="2.6" fill="#fff">
+              <animateMotion dur={`${2.4 + i}s`} repeatCount="indefinite" path={d as string} />
+            </circle>
+          )}
+          <rect x={x as number} y={y as number} width="22" height="16" fill="#22201f" stroke={DIM} />
+          <rect x={(x as number) + 1} y={(y as number) + 7} width="20" height="8" fill={i === 2 ? RED : FOG} opacity="0.7">
+            <animate attributeName="width" values={i === 2 ? '20;6;20' : '12;20;12'} dur={`${3 + i}s`} repeatCount="indefinite" />
+          </rect>
+        </g>
+      ))}
+      <text x="104" y="106" fontSize="10" fontFamily="monospace" fill={RED}>✕</text>
+    </>
+  ),
   // 24-hour schedule bars
   gridwise: (
     <>
