@@ -49,7 +49,7 @@ export const CursorGlow: React.FC = () => {
       <motion.div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 -z-10" style={{ x: gx, y: gy }}>
         <div
           className="h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(16,185,129,0.10), rgba(46,93,38,0.04) 40%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(239,68,68,0.10), rgba(185,28,28,0.04) 40%, transparent 70%)' }}
         />
       </motion.div>
       <motion.div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[100]" style={{ x: rx, y: ry }}>
@@ -58,7 +58,7 @@ export const CursorGlow: React.FC = () => {
           animate={{
             width: hovering ? 54 : 32,
             height: hovering ? 54 : 32,
-            backgroundColor: hovering ? 'rgba(16,185,129,0.14)' : 'rgba(16,185,129,0)',
+            backgroundColor: hovering ? 'rgba(239,68,68,0.14)' : 'rgba(239,68,68,0)',
             scale: down ? 0.8 : 1,
           }}
           style={{ x: '-50%', y: '-50%' }}

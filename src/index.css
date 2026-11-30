@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    background-color: #F8FAF7;
-    color: #141E13;
+    background-color: #FBF8F8;
+    color: #1F1214;
     -webkit-font-smoothing: antialiased;
   }
 }
@@ -22,8 +22,8 @@
 
   /* Grid field watermark background with radial mask matching Fairuz Anadi */
   .grid-field {
-    background-image: linear-gradient(to right, rgba(46, 93, 38, 0.10) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(46, 93, 38, 0.10) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgba(185, 28, 28, 0.10) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(185, 28, 28, 0.10) 1px, transparent 1px);
     background-size: 72px 72px;
     -webkit-mask-image: radial-gradient(75% 65% at 50% 30%, #000 35%, transparent 100%);
     mask-image: radial-gradient(75% 65% at 50% 30%, #000 35%, transparent 100%);
@@ -31,22 +31,22 @@
 
   /* Aurora atmospheric background glow - calmed down for comfortable viewing */
   .aurora {
-    background: radial-gradient(40rem 22rem at 10% -20%, rgba(46, 93, 38, 0.035), transparent 70%),
-                radial-gradient(36rem 20rem at 88% -10%, rgba(15, 118, 110, 0.025), transparent 70%),
-                radial-gradient(30rem 18rem at 50% -5%, rgba(16, 185, 129, 0.02), transparent 70%);
+    background: radial-gradient(40rem 22rem at 10% -20%, rgba(185, 28, 28, 0.035), transparent 70%),
+                radial-gradient(36rem 20rem at 88% -10%, rgba(225, 29, 72, 0.025), transparent 70%),
+                radial-gradient(30rem 18rem at 50% -5%, rgba(239, 68, 68, 0.02), transparent 70%);
   }
 
   @supports (color: color-mix(in lab, red, red)) {
     .aurora {
-      background: radial-gradient(40rem 22rem at 10% -20%, color-mix(in srgb, #2E5D26 3.5%, transparent), transparent 70%),
-                  radial-gradient(36rem 20rem at 88% -10%, color-mix(in srgb, #0F766E 2.5%, transparent), transparent 70%),
-                  radial-gradient(30rem 18rem at 50% -5%, color-mix(in srgb, #10B981 2%, transparent), transparent 70%);
+      background: radial-gradient(40rem 22rem at 10% -20%, color-mix(in srgb, #B91C1C 3.5%, transparent), transparent 70%),
+                  radial-gradient(36rem 20rem at 88% -10%, color-mix(in srgb, #E11D48 2.5%, transparent), transparent 70%),
+                  radial-gradient(30rem 18rem at 50% -5%, color-mix(in srgb, #EF4444 2%, transparent), transparent 70%);
     }
   }
 
   /* Dot field pattern */
   .dotfield {
-    background-image: radial-gradient(rgba(46, 93, 38, 0.12) 1.2px, transparent 1.2px);
+    background-image: radial-gradient(rgba(185, 28, 28, 0.12) 1.2px, transparent 1.2px);
     background-size: 16px 16px;
   }
 }
@@ -57,14 +57,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8FAF7;
+  background: #FBF8F8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #C2D4BC;
+  background: #E8BCBC;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #9FC193;
+  background: #DC8A8A;
 }
 
 /* MELA Floating Nav Capsule Styles */
@@ -73,8 +73,8 @@
 }
 
 .nav-capsule.nav-scrolled {
-  box-shadow: 0 12px 30px -8px rgba(20, 42, 18, 0.15), 0 4px 12px -2px rgba(20, 42, 18, 0.08) !important;
-  border-color: #c4dac0 !important;
+  box-shadow: 0 12px 30px -8px rgba(60, 10, 12, 0.15), 0 4px 12px -2px rgba(60, 10, 12, 0.08) !important;
+  border-color: #fecaca !important;
   background-color: rgba(255, 255, 255, 0.98) !important;
 }
 
@@ -87,7 +87,7 @@ html.has-custom-cursor * {
 }
 
 .text-gradient-animated {
-  background: linear-gradient(100deg, #1c3c18 0%, #2e5d26 20%, #10b981 40%, #0f766e 60%, #2e5d26 80%, #1c3c18 100%);
+  background: linear-gradient(100deg, #991b1b 0%, #dc2626 20%, #f97316 40%, #e11d48 60%, #b91c1c 80%, #991b1b 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -161,7 +161,7 @@ html.has-custom-cursor * {
   inherits: false;
 }
 .conic-border {
-  background: conic-gradient(from var(--angle), #2e5d26, #10b981, #5eead4, #a3e635, #2e5d26);
+  background: conic-gradient(from var(--angle), #b91c1c, #ef4444, #fda4af, #fb923c, #b91c1c);
   animation: rotate-angle 6s linear infinite;
 }
 @keyframes rotate-angle {
@@ -195,4 +195,13 @@ html.has-custom-cursor * {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.footer-signature {
+  background: linear-gradient(180deg, rgba(248, 113, 113, 0.55) 0%, rgba(248, 113, 113, 0.08) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
 }
