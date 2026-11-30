@@ -12,6 +12,10 @@ import { Footer } from './components/Footer';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { CommandPalette } from './components/CommandPalette';
 import { projects } from './data/projects';
+import { MotionConfig } from 'framer-motion';
+import { Preloader } from './components/fx/Preloader';
+import { CursorGlow } from './components/fx/CursorGlow';
+import { BackToTop } from './components/fx/BackToTop';
 import { Project } from './types';
 
 export const App: React.FC = () => {
@@ -26,7 +30,11 @@ export const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-full flex flex-col bg-background text-ink font-sans selection:bg-crimson-wash selection:text-crimson">
+    <MotionConfig reducedMotion="user">
+    <Preloader />
+    <div className="relative isolate overflow-x-clip min-h-full flex flex-col bg-background text-ink font-sans selection:bg-crimson-wash selection:text-crimson">
+      <CursorGlow />
+      <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 -z-10 opacity-[0.035]" />
       <Navbar
         onOpenSearch={() => setSearchOpen(true)}
         onOpenContact={handleOpenContact}
@@ -60,6 +68,9 @@ export const App: React.FC = () => {
         onClose={() => setSearchOpen(false)}
         onSelectProject={(proj) => setSelectedProject(proj)}
       />
+
+      <BackToTop />
     </div>
+    </MotionConfig>
   );
 };
