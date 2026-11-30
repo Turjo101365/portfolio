@@ -8,9 +8,10 @@ interface ProjectCardProps {
   project: Project;
   onOpenCaseStudy: (project: Project) => void;
   isFeatured?: boolean;
+  index?: number;
 }
 
-export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStudy, isFeatured = false }) => {
+export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStudy, isFeatured = false, index }) => {
   const accentColors = {
     crimson: {
       bar: 'bg-crimson',
@@ -82,10 +83,21 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
 
       <div className="dotfield pointer-events-none absolute -right-6 -top-2 z-0 h-44 w-44 opacity-25 transition-all duration-700 group-hover:rotate-12 group-hover:scale-125 group-hover:opacity-50" />
 
+      <span aria-hidden="true" className={`pointer-events-none absolute -right-16 -top-16 z-0 h-56 w-56 rounded-full ${style.bar} opacity-0 blur-3xl transition-opacity duration-700 group-hover:opacity-20`} />
+      {index !== undefined && (
+        <span
+          aria-hidden="true"
+          className={`pointer-events-none absolute right-6 ${isFeatured ? 'top-16 text-8xl' : 'top-16 text-7xl'} z-0 select-none font-display font-bold leading-none text-transparent opacity-60 transition-all duration-700 group-hover:-translate-y-1 group-hover:opacity-100`}
+          style={{ WebkitTextStroke: '1.5px rgba(185,28,28,0.18)' }}
+        >
+          {String(index + 1).padStart(2, '0')}
+        </span>
+      )}
+
       <div className={`relative z-10 flex flex-1 flex-col ${isFeatured ? 'p-8 sm:p-9' : 'p-7'}`}>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           {project.badgeLabel && (
-            <span className={`label border px-2.5 py-1 ${style.badgeText} ${style.badgeBg} ${style.badgeBorder}`}>
+            <span className={`label rounded-full border px-3 py-1 ${style.badgeText} ${style.badgeBg} ${style.badgeBorder}`}>
               {project.badgeLabel}
             </span>
           )}

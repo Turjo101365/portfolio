@@ -8,6 +8,8 @@ interface TiltCardProps {
   max?: number;
   /** rgba colour of the spotlight that follows the cursor */
   glow?: string;
+  /** Classes for the inner card surface */
+  surface?: string;
 }
 
 /**
@@ -19,6 +21,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   className = '',
   max = 7,
   glow = 'rgba(185, 28, 28, 0.16)',
+  surface = 'bg-white',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
@@ -57,7 +60,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
           style={{ background: borderGlow }}
           className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover/tilt:opacity-100"
         />
-        <div className="relative h-full rounded-[calc(1.5rem-1px)] bg-white overflow-hidden">
+        <div className={`relative h-full rounded-[calc(1.5rem-1px)] overflow-hidden ${surface}`}>
           {/* spotlight */}
           <motion.div
             aria-hidden="true"
