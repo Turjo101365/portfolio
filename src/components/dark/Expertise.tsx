@@ -159,6 +159,7 @@ export const Expertise: React.FC = () => {
   return (
     <Section
       id="expertise"
+      grid="90% 12%"
       index="01"
       name="Expertise"
       title="What I work across"
