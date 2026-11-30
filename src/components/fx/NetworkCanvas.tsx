@@ -82,7 +82,7 @@ export const NetworkCanvas: React.FC<{ className?: string }> = ({ className = ''
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < LINK) {
             const alpha = (1 - d / LINK) * 0.35;
-            ctx.strokeStyle = `rgba(46, 93, 38, ${alpha})`;
+            ctx.strokeStyle = `rgba(185, 28, 28, ${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -92,7 +92,7 @@ export const NetworkCanvas: React.FC<{ className?: string }> = ({ className = ''
             // travelling packet on some edges
             if ((i * 7 + j * 13) % 17 === 0) {
               const p = ((t * 0.006 + (i + j) * 0.13) % 1 + 1) % 1;
-              ctx.fillStyle = `rgba(16, 185, 129, ${alpha * 2.4})`;
+              ctx.fillStyle = `rgba(239, 68, 68, ${alpha * 2.4})`;
               ctx.beginPath();
               ctx.arc(a.x + (b.x - a.x) * p, a.y + (b.y - a.y) * p, 1.8, 0, Math.PI * 2);
               ctx.fill();
@@ -103,7 +103,7 @@ export const NetworkCanvas: React.FC<{ className?: string }> = ({ className = ''
 
       for (const n of nodes) {
         const near = Math.hypot(mouse.x - n.x, mouse.y - n.y) < 140;
-        ctx.fillStyle = near ? 'rgba(16, 185, 129, 0.95)' : 'rgba(46, 93, 38, 0.55)';
+        ctx.fillStyle = near ? 'rgba(239, 68, 68, 0.95)' : 'rgba(185, 28, 28, 0.55)';
         ctx.beginPath();
         ctx.arc(n.x, n.y, near ? n.r + 1.2 : n.r, 0, Math.PI * 2);
         ctx.fill();
@@ -114,7 +114,7 @@ export const NetworkCanvas: React.FC<{ className?: string }> = ({ className = ''
         for (const n of nodes) {
           const d = Math.hypot(mouse.x - n.x, mouse.y - n.y);
           if (d < 170) {
-            ctx.strokeStyle = `rgba(16, 185, 129, ${(1 - d / 170) * 0.5})`;
+            ctx.strokeStyle = `rgba(239, 68, 68, ${(1 - d / 170) * 0.5})`;
             ctx.beginPath();
             ctx.moveTo(mouse.x, mouse.y);
             ctx.lineTo(n.x, n.y);

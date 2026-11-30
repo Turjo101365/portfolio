@@ -24,7 +24,7 @@ export const BackToTop: React.FC = () => {
           className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-forest-700 shadow-lg shadow-forest-900/15 backdrop-blur"
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="21" fill="none" stroke="#e5efe2" strokeWidth="3" />
+            <circle cx="24" cy="24" r="21" fill="none" stroke="#fee2e2" strokeWidth="3" />
             <motion.circle
               cx="24"
               cy="24"
@@ -37,8 +37,8 @@ export const BackToTop: React.FC = () => {
             />
             <defs>
               <linearGradient id="ttg" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stopColor="#2e5d26" />
-                <stop offset="1" stopColor="#10b981" />
+                <stop offset="0" stopColor="#b91c1c" />
+                <stop offset="1" stopColor="#ef4444" />
               </linearGradient>
             </defs>
           </svg>

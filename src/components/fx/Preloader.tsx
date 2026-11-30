@@ -38,7 +38,7 @@ export const Preloader: React.FC = () => {
       {show && (
         <motion.div
           key="preloader"
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-gradient-to-br from-[#06180f] via-[#0c2b1b] to-[#123d22] text-white"
+          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-gradient-to-br from-[#180405] via-[#2b0a0c] to-[#3a1216] text-white"
           exit={{ clipPath: 'inset(0 0 100% 0)' }}
           initial={{ clipPath: 'inset(0 0 0% 0)' }}
           transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
@@ -47,11 +47,11 @@ export const Preloader: React.FC = () => {
             initial={{ scale: 0.4, rotate: -90, opacity: 0 }}
             animate={{ scale: 1, rotate: 0, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 160, damping: 14 }}
-            className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-400 text-4xl font-black text-[#06180f] shadow-[0_0_60px_rgba(16,185,129,0.5)]"
+            className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-red-500 to-rose-400 text-4xl font-black text-[#180405] shadow-[0_0_60px_rgba(239,68,68,0.5)]"
           >
             T
             <motion.span
-              className="absolute inset-0 rounded-3xl border-2 border-emerald-300"
+              className="absolute inset-0 rounded-3xl border-2 border-red-300"
               animate={{ scale: [1, 1.6], opacity: [0.8, 0] }}
               transition={{ duration: 1.2, repeat: Infinity, ease: 'easeOut' }}
             />
@@ -68,11 +68,11 @@ export const Preloader: React.FC = () => {
 
           <div className="mt-6 h-[3px] w-56 overflow-hidden rounded-full bg-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300"
+              className="h-full rounded-full bg-gradient-to-r from-red-400 to-rose-300"
               style={{ width: `${pct}%` }}
             />
           </div>
-          <p className="mt-3 font-mono text-xs tracking-widest text-emerald-300/80">
+          <p className="mt-3 font-mono text-xs tracking-widest text-red-300/80">
             {String(pct).padStart(3, '0')}%
           </p>
         </motion.div>
