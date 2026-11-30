@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
 import { Scramble } from './Scramble';
+import { GridPatch } from './GridPatch';
 
 /** Small "+" registration marks used at the corners of frame lines. */
 export const Plus: React.FC<{ className?: string }> = ({ className = '' }) => (
@@ -74,14 +75,17 @@ interface SectionProps {
   children: React.ReactNode;
   className?: string;
   tone?: 'base' | 'raised';
+  /** Mask centre for an optional grid texture patch, e.g. '85% 20%' */
+  grid?: string;
 }
 
 /** Framed editorial section: label column + scroll-lit title, then content. */
-export const Section: React.FC<SectionProps> = ({ id, index, name, title, intro, children, className = '', tone = 'base' }) => (
+export const Section: React.FC<SectionProps> = ({ id, index, name, title, intro, children, className = '', tone = 'base', grid }) => (
   <section id={id} className={`relative scroll-mt-20 ${tone === 'raised' ? 'bg-night-2/70 backdrop-blur-[2px]' : ''} ${className}`}>
-    <div className="mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
+    <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
+      {grid && <GridPatch at={grid} size="45% 40%" />}
       <Rule />
-      <div className="grid gap-6 pb-10 pt-16 sm:pt-24 lg:grid-cols-[220px_1fr] lg:gap-10">
+      <div className="relative grid gap-6 pb-10 pt-16 sm:pt-24 lg:grid-cols-[220px_1fr] lg:gap-10">
         <motion.div
           initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
