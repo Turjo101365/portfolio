@@ -2,6 +2,16 @@ import { Award } from '../types';
 
 export const awards: Award[] = [
   {
+    id: 'shenzhen-fintechathon-2026',
+    title: 'International FinTech Hackathon',
+    event: '2026 Shenzhen International FinTechathon · Topic F: Agent Wallet',
+    date: '2026',
+    position: 'International Entry',
+    project: 'RELAY (AgentWallet)',
+    type: 'hackathon',
+    accent: 'crimson'
+  },
+  {
     id: 'bup-cse-fest-2026',
     title: 'Hackathon Finalist & Showcase',
     event: 'BUP CSE Fest 2026 Software & AI Hackathon',

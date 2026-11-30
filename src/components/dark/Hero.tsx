@@ -21,7 +21,18 @@ export const Hero: React.FC = () => (
     <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
       <GridPatch at="78% 42%" size="30% 38%" />
       <div className="relative grid items-center gap-12 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-        <div>
+        <div className="min-w-0">
+          <motion.a
+            href="#work"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: D - 0.1, duration: 0.6, ease }}
+            className="group mb-6 inline-flex max-w-full items-center gap-3 border border-ember/40 bg-ember/10 py-1.5 pl-1.5 pr-3 font-mono text-[10px] uppercase tracking-[0.14em] text-fog transition-colors hover:border-ember hover:bg-ember/20 sm:text-[11px]"
+          >
+            <span className="shrink-0 bg-ember px-2 py-0.5 text-white">🌏 International</span>
+            <span className="truncate">2026 Shenzhen FinTechathon · RELAY agent wallet</span>
+            <span className="shrink-0 text-ember-soft transition-transform group-hover:translate-x-1">→</span>
+          </motion.a>
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
