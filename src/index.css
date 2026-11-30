@@ -227,3 +227,10 @@ html.lenis, html.lenis body { height: auto; }
   45% { stroke-dashoffset: 0; opacity: 1; }
   100% { stroke-dashoffset: -160; opacity: 0.2; }
 }
+
+/* Static dot grid backdrop */
+.bg-dots {
+  background-image: radial-gradient(rgba(236, 235, 233, 0.16) 1px, transparent 1.2px);
+  background-size: 34px 34px;
+  background-position: 17px 17px;
+}
