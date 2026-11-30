@@ -17,6 +17,7 @@ import { Preloader } from './components/fx/Preloader';
 import { CursorGlow } from './components/fx/CursorGlow';
 import { BackToTop } from './components/fx/BackToTop';
 import { Ticker } from './components/fx/Ticker';
+import { SideDots } from './components/fx/SideDots';
 import { Project } from './types';
 
 export const App: React.FC = () => {
@@ -72,6 +73,7 @@ export const App: React.FC = () => {
       />
 
       <BackToTop />
+      <SideDots />
     </div>
     </MotionConfig>
   );
