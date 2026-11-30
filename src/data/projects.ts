@@ -88,6 +88,40 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     }
   },
   {
+    id: 'agentwallet',
+    title: 'RELAY (AgentWallet)',
+    tagline: 'AI treasury agent that can plan and pay — only inside limits the owner signed and a smart contract enforces',
+    summary: 'An AI finance assistant for a crypto treasury: you ask in plain language, the agent plans and drafts payments with 17 typed tools, deterministic code checks every number, the owner approves with one EIP-712 signature (or a bounded grant), and a Solidity contract on Ethereum Sepolia enforces it all again before any money moves.',
+    category: 'Web3 · AI Agents',
+    year: '2026',
+    accent: 'teal',
+    technologies: ['Solidity', 'Hardhat', 'Ethereum Sepolia', 'EIP-712', 'SIWE', 'Node.js', 'Express', 'React 18', 'Vite', 'PostgreSQL', 'LLM tool calling', 'zod', 'Python RL'],
+    liveUrl: 'https://agentwallet-judge.vercel.app/evidence',
+    screenshot: '/shots/agentwallet.webp',
+    githubUrl: 'https://github.com/Turjo101365/AgentWallet',
+    isLive: true,
+    award: '2026 Shenzhen International FinTechathon · Topic F: Agent Wallet',
+    badgeLabel: 'FinTechathon · Agent Wallet',
+    caseStudy: {
+      overview: 'RELAY — “Finance on Autopilot” — is our team’s entry (with Samprity Haque) for the 2026 Shenzhen International FinTechathon, Topic F: Agent Wallet. It runs a crypto treasury the way a careful finance assistant would: you ask → the AI plans and drafts → code checks every number → you sign → the contract enforces → the receipt is verified. Everything ran on the Ethereum Sepolia testnet; the live site is now read-only evidence, and RELAY has never handled real money.',
+      problem: 'Letting an AI agent move money is only useful if it can act on its own — and only safe if it cannot overspend, pay an unknown address, or be hijacked. Most “AI wallet” demos either just suggest transactions or hand the model a private key.',
+      technicalSolution: 'The model gets capabilities, not financial authority. An Express backend exposes 17 strict, typed tools (treasury overview, plan, propose transfer, schedule payment, explain, pause…) to an OpenAI-compatible or Anthropic model. A deterministic risk and policy engine runs 14 named checks on block-pinned chain reads; a proposal state machine, scheduler, executor and reorg-aware indexer handle the rest, with a SHA-256 hash-chained audit log in PostgreSQL. The owner signs single transfers with EIP-712 or bounded grants (fixed amount, run count, expiry), and AgentWallet.sol v2 re-verifies signatures, deadlines, grant counters, the recipient allowlist, per-transaction and daily caps, single-use IDs and the pause switch on-chain.',
+      keyHighlights: [
+        'AI drafts, code decides: amounts, priorities and allow/deny come from deterministic logic, never from model output',
+        '14 named risk checks (e.g. PER_TX_LIMIT, BALANCE_AND_RESERVE) explained back to the user when a payment is blocked',
+        'Owner approval via EIP-712 signatures or bounded grants; autonomous runs only inside a signed grant',
+        'Smart contract refuses replay, forged or non-owner signatures, exhausted grants, outsiders and unsigned transfers',
+        'Real Sepolia evidence: a 12-transaction run verified by 26/26 public checks, including 6 refused attack attempts',
+        'Honest limits documented: reserve and quotas are backend-only, no external audit, testnet only'
+      ],
+      metrics: [
+        { label: 'Agent tools', value: '17 typed tools' },
+        { label: 'Security checks (public)', value: '26 / 26 passed' },
+        { label: 'Test suites', value: '390 tests passed' }
+      ]
+    }
+  },
+  {
     id: 'gridwise',
     title: 'GridWise',
     tagline: 'Plain-English operator directives translated into provably optimal microgrid schedules',
