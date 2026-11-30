@@ -9,6 +9,7 @@ interface SectionHeadingProps {
   /** Right-hand slot (meta text, filters, …) */
   aside?: React.ReactNode;
   className?: string;
+  tone?: 'light' | 'dark';
 }
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -20,6 +21,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   color = '#B91C1C',
   aside,
   className = 'mb-12',
+  tone = 'light',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
@@ -29,7 +31,7 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     <div ref={ref} className={`relative flex flex-wrap items-end justify-between gap-6 ${className}`}>
       <motion.span
         aria-hidden="true"
-        style={{ y: bigY, WebkitTextStroke: `1.5px ${color}33`, color: 'transparent' }}
+        style={{ y: bigY, WebkitTextStroke: `1.5px ${color}${tone === 'dark' ? '55' : '33'}`, color: 'transparent' }}
         className="pointer-events-none absolute -top-32 right-0 hidden select-none font-display text-[10rem] font-bold leading-none lg:block"
       >
         {index}
@@ -63,13 +65,13 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           </motion.span>
           <motion.span
             aria-hidden="true"
-            className="h-px w-12 origin-left bg-rule-strong"
+            className={`h-px w-12 origin-left ${tone === 'dark' ? 'bg-white/25' : 'bg-rule-strong'}`}
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.25, ease }}
           />
-          <h2 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-[2.6rem]">
+          <h2 className={`font-display text-3xl font-bold tracking-tight sm:text-[2.6rem] ${tone === 'dark' ? 'text-white' : 'text-ink'}`}>
             {title.split(' ').map((word, i) => (
               <span key={i} className="inline-block overflow-hidden pb-1 align-bottom">
                 <motion.span

@@ -18,7 +18,7 @@ export const ResearchSection: React.FC = () => {
   const proposal = researchItems[1];
 
   return (
-    <section id="research" className="relative border-t border-rule py-16 sm:py-24">
+    <section id="research" className="relative py-16 sm:py-24">
       <SectionHeading
         index="03"
         title="Research & academic work"
@@ -26,38 +26,30 @@ export const ResearchSection: React.FC = () => {
         className="mb-10"
         aside={
           <>
-      <div className="flex items-center gap-2">
-        <button
-          onClick={() => setActiveTab('all')}
-          className={`px-3 py-1.5 text-xs font-mono border transition-all ${
-            activeTab === 'all'
-              ? 'bg-[#B91C1C] text-white border-[#B91C1C] font-semibold shadow-xs'
-              : 'bg-white text-ink-2 border-rule hover:border-ink-3'
-          }`}
-        >
-          All Work ({researchItems.length})
-        </button>
-        <button
-          onClick={() => setActiveTab('paper')}
-          className={`px-3 py-1.5 text-xs font-mono border transition-all ${
-            activeTab === 'paper'
-              ? 'bg-[#B91C1C] text-white border-[#B91C1C] font-semibold shadow-xs'
-              : 'bg-white text-ink-2 border-rule hover:border-ink-3'
-          }`}
-        >
-          Submitted Paper (1)
-        </button>
-        <button
-          onClick={() => setActiveTab('proposal')}
-          className={`px-3 py-1.5 text-xs font-mono border transition-all ${
-            activeTab === 'proposal'
-              ? 'bg-[#B91C1C] text-white border-[#B91C1C] font-semibold shadow-xs'
-              : 'bg-white text-ink-2 border-rule hover:border-ink-3'
-          }`}
-        >
-          Poster Proposal (1)
-        </button>
-      </div>
+            <div className="relative isolate flex items-center gap-1 rounded-full border border-rule bg-white p-1 shadow-sm">
+              {([
+                ['all', `All Work (${researchItems.length})`],
+                ['paper', 'Submitted Paper (1)'],
+                ['proposal', 'Poster Proposal (1)'],
+              ] as const).map(([id, label]) => (
+                <button
+                  key={id}
+                  onClick={() => setActiveTab(id)}
+                  className={`relative rounded-full px-3.5 py-1.5 font-mono text-xs transition-colors ${
+                    activeTab === id ? 'font-semibold text-white' : 'text-ink-2 hover:text-ink'
+                  }`}
+                >
+                  {activeTab === id && (
+                    <motion.span
+                      layoutId="research-tab"
+                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#991b1b] to-[#dc2626] shadow-md shadow-red-900/20"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  {label}
+                </button>
+              ))}
+            </div>
           </>
         }
       />

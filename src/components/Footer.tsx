@@ -11,6 +11,7 @@ import {
   ArrowUp,
 } from 'lucide-react';
 import { GithubIcon } from './Icons';
+import { motion } from 'framer-motion';
 
 export const Footer: React.FC = () => {
   const [bstTime, setBstTime] = useState<string>('07:09:36 PM');
@@ -230,6 +231,18 @@ export const Footer: React.FC = () => {
             </a>
           </div>
         </div>
+
+        {/* Giant animated signature */}
+        <motion.p
+          aria-hidden="true"
+          initial={{ opacity: 0, y: 60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          className="footer-signature pointer-events-none mt-8 select-none text-center font-display text-[22vw] font-bold leading-[0.8] tracking-tighter sm:text-[11rem] lg:text-[13.5rem]"
+        >
+          TURJO
+        </motion.p>
       </div>
     </footer>
   );
