@@ -16,7 +16,6 @@ import { MotionConfig } from 'framer-motion';
 import { Preloader } from './components/fx/Preloader';
 import { CursorGlow } from './components/fx/CursorGlow';
 import { BackToTop } from './components/fx/BackToTop';
-import { Ticker } from './components/fx/Ticker';
 import { SideDots } from './components/fx/SideDots';
 import { Project } from './types';
 
@@ -44,7 +43,6 @@ export const App: React.FC = () => {
 
       <main className="mx-auto w-full max-w-6xl px-6 flex-1">
         <Hero onOpenContact={handleOpenContact} />
-        <Ticker />
         <SelectedWork
           projects={projects}
           onOpenCaseStudy={(proj) => setSelectedProject(proj)}
