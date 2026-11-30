@@ -17,7 +17,7 @@ const ease = [0.16, 1, 0.3, 1] as const;
 export const SectionHeading: React.FC<SectionHeadingProps> = ({
   index,
   title,
-  color = '#2E5D26',
+  color = '#B91C1C',
   aside,
   className = 'mb-12',
 }) => {

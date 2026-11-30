@@ -26,7 +26,7 @@ export const TechStackSection: React.FC = () => {
       <SectionHeading
         index="04"
         title="Technical stack"
-        color="#2E5D26"
+        color="#B91C1C"
         className="mb-12"
         aside={
           <>
@@ -84,7 +84,7 @@ export const TechStackSection: React.FC = () => {
             transition={{ duration: 0.5, delay: gi * 0.06, ease: [0.16, 1, 0.3, 1] }}
             className="group/row relative p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-colors hover:bg-paper/60"
           >
-            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-gradient-to-b from-forest-700 to-emerald-400 transition-transform duration-500 group-hover/row:scale-y-100" />
+            <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 origin-top scale-y-0 bg-gradient-to-b from-forest-700 to-red-400 transition-transform duration-500 group-hover/row:scale-y-100" />
             <div className="md:w-1/3">
               <h3 className="font-display text-xl font-bold text-ink">
                 {group.category}

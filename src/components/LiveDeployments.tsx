@@ -10,7 +10,7 @@ export const LiveDeployments: React.FC = () => {
       <SectionHeading
         index="02"
         title="Open it yourself"
-        color="#0F766E"
+        color="#E11D48"
         className="mb-10"
         aside={
           <>
@@ -46,7 +46,7 @@ export const LiveDeployments: React.FC = () => {
           }[item.accent];
 
           return (
-            <StaggerItem as="li" key={item.id} className="relative group flex flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-teal/40 hover:shadow-[0_24px_50px_-20px_rgba(15,118,110,0.35)]">
+            <StaggerItem as="li" key={item.id} className="relative group flex flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-teal/40 hover:shadow-[0_24px_50px_-20px_rgba(225,29,72,0.35)]">
               <a
                 href={item.url}
                 target="_blank"
@@ -68,8 +68,8 @@ export const LiveDeployments: React.FC = () => {
                     </p>
                   </div>
 
-                  <span className="flex items-center gap-1.5 label text-[10px] text-emerald-700 bg-emerald-50 px-2 py-0.5 border border-emerald-200">
-                    <span className="radar relative h-1.5 w-1.5 rounded-full bg-emerald-500 text-emerald-500" />
+                  <span className="flex items-center gap-1.5 label text-[10px] text-red-700 bg-red-50 px-2 py-0.5 border border-red-200">
+                    <span className="radar relative h-1.5 w-1.5 rounded-full bg-red-500 text-red-500" />
                     {item.status}
                   </span>
                 </div>

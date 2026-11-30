@@ -18,7 +18,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   children,
   className = '',
   max = 7,
-  glow = 'rgba(46, 93, 38, 0.16)',
+  glow = 'rgba(185, 28, 28, 0.16)',
 }) => {
   const ref = useRef<HTMLDivElement>(null);
   const px = useMotionValue(0.5);
@@ -29,7 +29,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   const mx = useTransform(px, (v) => `${v * 100}%`);
   const my = useTransform(py, (v) => `${v * 100}%`);
   const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mx} ${my}, ${glow}, transparent 45%)`;
-  const borderGlow = useMotionTemplate`radial-gradient(360px circle at ${mx} ${my}, rgba(78,135,64,0.85), rgba(15,118,110,0.35) 35%, transparent 60%)`;
+  const borderGlow = useMotionTemplate`radial-gradient(360px circle at ${mx} ${my}, rgba(239,68,68,0.85), rgba(225,29,72,0.35) 35%, transparent 60%)`;
 
   const onMove = (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse' || !ref.current) return;

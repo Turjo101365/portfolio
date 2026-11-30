@@ -73,7 +73,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenCaseStu
   return (
     <TiltCard
       max={isFeatured ? 3 : 6}
-      className="bg-rule shadow-sm transition-shadow duration-500 hover:shadow-[0_30px_60px_-20px_rgba(20,42,18,0.35)]"
+      className="bg-rule shadow-sm transition-shadow duration-500 hover:shadow-[0_30px_60px_-20px_rgba(60,10,12,0.35)]"
     >
     <article className="group relative isolate flex h-full flex-col overflow-hidden">
       <span aria-hidden="true" className={`relative h-1.5 w-full overflow-hidden ${style.bar}`}>

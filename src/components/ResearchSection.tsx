@@ -22,7 +22,7 @@ export const ResearchSection: React.FC = () => {
       <SectionHeading
         index="03"
         title="Research & academic work"
-        color="#2E5D26"
+        color="#B91C1C"
         className="mb-10"
         aside={
           <>
@@ -31,7 +31,7 @@ export const ResearchSection: React.FC = () => {
           onClick={() => setActiveTab('all')}
           className={`px-3 py-1.5 text-xs font-mono border transition-all ${
             activeTab === 'all'
-              ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
+              ? 'bg-[#B91C1C] text-white border-[#B91C1C] font-semibold shadow-xs'
               : 'bg-white text-ink-2 border-rule hover:border-ink-3'
           }`}
         >
@@ -41,7 +41,7 @@ export const ResearchSection: React.FC = () => {
           onClick={() => setActiveTab('paper')}
           className={`px-3 py-1.5 text-xs font-mono border transition-all ${
             activeTab === 'paper'
-              ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
+              ? 'bg-[#B91C1C] text-white border-[#B91C1C] font-semibold shadow-xs'
               : 'bg-white text-ink-2 border-rule hover:border-ink-3'
           }`}
         >
@@ -51,7 +51,7 @@ export const ResearchSection: React.FC = () => {
           onClick={() => setActiveTab('proposal')}
           className={`px-3 py-1.5 text-xs font-mono border transition-all ${
             activeTab === 'proposal'
-              ? 'bg-[#2E5D26] text-white border-[#2E5D26] font-semibold shadow-xs'
+              ? 'bg-[#B91C1C] text-white border-[#B91C1C] font-semibold shadow-xs'
               : 'bg-white text-ink-2 border-rule hover:border-ink-3'
           }`}
         >
@@ -63,8 +63,8 @@ export const ResearchSection: React.FC = () => {
       />
 
       {/* Academic Status Note */}
-      <div className="mb-8 border border-[#DBE6D6] bg-[#EEF6ED] p-3.5 sm:p-4 text-xs font-mono text-[#1C3C18] flex items-start gap-2.5">
-        <Info className="w-4 h-4 text-[#2E5D26] shrink-0 mt-0.5" />
+      <div className="mb-8 border border-[#EEDCDC] bg-[#FEF2F2] p-3.5 sm:p-4 text-xs font-mono text-[#7F1D1D] flex items-start gap-2.5">
+        <Info className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <span className="font-bold">Disclosure & Academic Integrity:</span> Status is stated as it stands. A submitted paper is listed as submitted, and a proposal as a proposal — neither is described as published work.
         </p>
@@ -82,8 +82,8 @@ export const ResearchSection: React.FC = () => {
             exit={{ opacity: 0, scale: 0.96 }}
             viewport={{ once: true, margin: '0px 0px -80px 0px' }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="group border border-rule bg-white shadow-sm relative overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-[0_30px_60px_-25px_rgba(20,42,18,0.3)]">
-            <span aria-hidden="true" className="h-1.5 w-full bg-gradient-to-r from-[#2E5D26] via-emerald-400 to-[#2E5D26] bg-[length:200%_100%] absolute top-0 left-0 transition-[background-position] duration-1000 group-hover:bg-[position:100%_0]" />
+            className="group border border-rule bg-white shadow-sm relative overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-[0_30px_60px_-25px_rgba(60,10,12,0.3)]">
+            <span aria-hidden="true" className="h-1.5 w-full bg-gradient-to-r from-[#B91C1C] via-red-400 to-[#B91C1C] bg-[length:200%_100%] absolute top-0 left-0 transition-[background-position] duration-1000 group-hover:bg-[position:100%_0]" />
 
             <div className="p-6 sm:p-10">
               {/* Badges & Meta */}
@@ -92,7 +92,7 @@ export const ResearchSection: React.FC = () => {
                   <span className="label bg-paper text-ink border border-rule px-2.5 py-1 text-xs font-mono">
                     {paper.type}
                   </span>
-                  <span className="label bg-[#EEF6ED] text-[#2E5D26] border border-[#DBE6D6] px-2.5 py-1 text-xs font-mono font-bold">
+                  <span className="label bg-[#FEF2F2] text-[#B91C1C] border border-[#EEDCDC] px-2.5 py-1 text-xs font-mono font-bold">
                     {paper.status}
                   </span>
                   <span className="label text-ink-3 text-xs font-mono">
@@ -105,7 +105,7 @@ export const ResearchSection: React.FC = () => {
                     href={paper.codeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#2E5D26] hover:text-[#1C3C18] transition-colors border border-[#DBE6D6] bg-[#EEF6ED] px-3 py-1.5"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#B91C1C] hover:text-[#7F1D1D] transition-colors border border-[#EEDCDC] bg-[#FEF2F2] px-3 py-1.5"
                   >
                     <span>Code & data</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -127,7 +127,7 @@ export const ResearchSection: React.FC = () => {
                     {paper.authors.split(', ').map((author, idx) => (
                       <span key={author}>
                         {idx > 0 && ', '}
-                        <span className={author.includes('Turjo') ? 'font-bold text-[#2E5D26] underline decoration-[#2E5D26]/40 underline-offset-4' : ''}>
+                        <span className={author.includes('Turjo') ? 'font-bold text-[#B91C1C] underline decoration-[#B91C1C]/40 underline-offset-4' : ''}>
                           {author}
                         </span>
                       </span>
@@ -142,8 +142,8 @@ export const ResearchSection: React.FC = () => {
               </div>
 
               {/* Abstract */}
-              <div className="mt-6 border-l-2 border-[#2E5D26] bg-[#EEF6ED]/50 p-4">
-                <p className="label text-[#2E5D26] font-bold text-xs uppercase mb-1.5">Abstract</p>
+              <div className="mt-6 border-l-2 border-[#B91C1C] bg-[#FEF2F2]/50 p-4">
+                <p className="label text-[#B91C1C] font-bold text-xs uppercase mb-1.5">Abstract</p>
                 <p className="text-sm text-ink-2 leading-relaxed font-sans">
                   {paper.abstract}
                 </p>
@@ -154,13 +154,13 @@ export const ResearchSection: React.FC = () => {
                 {/* Findings */}
                 <div className="border border-rule bg-paper p-6">
                   <div className="flex items-center gap-2 mb-4">
-                    <CheckCircle2 className="w-4 h-4 text-[#2E5D26]" />
+                    <CheckCircle2 className="w-4 h-4 text-[#B91C1C]" />
                     <h4 className="font-display font-bold text-base text-ink">What it found</h4>
                   </div>
                   <ul className="space-y-3 text-xs sm:text-sm text-ink-2 leading-relaxed">
                     {paper.findings?.map((finding, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <span className="font-mono text-[#2E5D26] font-bold shrink-0 mt-0.5">0{idx + 1}.</span>
+                        <span className="font-mono text-[#B91C1C] font-bold shrink-0 mt-0.5">0{idx + 1}.</span>
                         <span>{finding}</span>
                       </li>
                     ))}
@@ -170,7 +170,7 @@ export const ResearchSection: React.FC = () => {
                 {/* Method */}
                 <div className="border border-rule bg-paper p-6">
                   <div className="flex items-center gap-2 mb-4">
-                    <Cpu className="w-4 h-4 text-[#2E5D26]" />
+                    <Cpu className="w-4 h-4 text-[#B91C1C]" />
                     <h4 className="font-display font-bold text-base text-ink">Methodology & Rigor</h4>
                   </div>
                   <ul className="space-y-3 text-xs sm:text-sm text-ink-2 leading-relaxed">
@@ -215,7 +215,7 @@ export const ResearchSection: React.FC = () => {
                             <td className="p-3 text-ink-3">{row.script}</td>
                             <td className="p-3 text-ink-2">{row.fp16}</td>
                             <td className="p-3 text-ink-2">{row.int8}</td>
-                            <td className="p-3 font-bold text-[#2E5D26]">{row.nf4}</td>
+                            <td className="p-3 font-bold text-[#B91C1C]">{row.nf4}</td>
                             <td className="p-3 text-right font-bold text-red-600">{row.delta}</td>
                           </tr>
                         ))}
@@ -238,7 +238,7 @@ export const ResearchSection: React.FC = () => {
             exit={{ opacity: 0, scale: 0.96 }}
             viewport={{ once: true, margin: '0px 0px -80px 0px' }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="group border border-rule bg-white shadow-sm relative overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-[0_30px_60px_-25px_rgba(20,42,18,0.3)]">
+            className="group border border-rule bg-white shadow-sm relative overflow-hidden rounded-2xl transition-shadow duration-500 hover:shadow-[0_30px_60px_-25px_rgba(60,10,12,0.3)]">
             <span aria-hidden="true" className="h-1.5 w-full bg-gradient-to-r from-amber-600 via-amber-300 to-amber-600 bg-[length:200%_100%] absolute top-0 left-0 transition-[background-position] duration-1000 group-hover:bg-[position:100%_0]" />
 
             <div className="p-6 sm:p-10">
@@ -302,7 +302,7 @@ export const ResearchSection: React.FC = () => {
                   <ul className="space-y-3 text-xs sm:text-sm text-ink-2 leading-relaxed">
                     {proposal.safeguards?.map((item, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-red-600 shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
