@@ -220,36 +220,36 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     }
   },
   {
-    id: 'omnichat-ai',
-    title: 'OmniChat AI',
-    tagline: 'Multi-provider conversational AI platform & LangChain RAG orchestrator',
-    summary: 'An enterprise-grade conversational AI platform engineered to eliminate vendor lock-in and browser credential leakage. Unifies OpenRouter, Hugging Face, and Botpress with a LangChain.js RAG pipeline and containerized MySQL 8.0.',
-    category: 'Full-Stack · RAG Orchestration',
+    id: 'electromart',
+    title: 'ElectroMart',
+    tagline: 'Bilingual online electronics store for Bangladesh with a real order pipeline',
+    summary: 'A full e-commerce site for electronics in Bangladesh — React storefront in Bangla and English, an Express + PostgreSQL API with accounts, server-checked orders, public order tracking and an admin status flow, deployed on Render as database + API + static site.',
+    category: 'Full-Stack · E-commerce',
     year: '2026',
-    accent: 'cyan',
-    technologies: ['Node.js', 'Express.js', 'React 18', 'LangChain.js 0.3', 'MySQL 8.0', 'Docker Compose', 'Tailwind CSS', 'Vite 6'],
-    githubUrl: 'https://github.com/Turjo101365/ai-chatbot-web',
+    accent: 'crimson',
+    technologies: ['React 19', 'React Router 7', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'bcrypt', 'i18n (Bangla / English)', 'Render'],
+    liveUrl: 'https://electromart700.onrender.com',
+    screenshot: '/shots/electromart.webp',
+    githubUrl: 'https://github.com/Turjo101365/Electromart',
     isLive: true,
-    liveUrl: 'https://omnichat-ai-zqzu.onrender.com',
-    screenshot: '/shots/omnichat-ai.webp',
-    achievement: '🧠 Decoupled Multi-Model Architecture',
-    badgeLabel: 'LangChain · RAG Pipeline',
+    badgeLabel: 'Team project · E-commerce',
     caseStudy: {
-      overview: 'Building generative AI web apps directly against single commercial providers exposes API keys in browser network inspection, creates vendor lock-in, and loses conversational context across user sessions.',
-      problem: 'Architecting a production-safe gateway that isolates credentials, allows runtime model switching across cloud providers, and grounds conversations in private PDF documents.',
-      technicalSolution: 'Designed a provider abstraction layer in Express.js supporting OpenRouter, Hugging Face Serverless, and Botpress. Built a LangChain.js RAG engine with recursive text splitting, in-memory vector similarity search, and session telemetry recorded in MySQL 8.0.',
+      overview: 'ElectroMart started as a team project with Feroz Alam and Nazmus Jahan Roxy and was rebuilt into a complete store: catalogue, cart and wishlist, checkout, accounts, order history and public order tracking, with every page available in Bangla and English.',
+      problem: 'A student storefront usually trusts the browser — prices, stock and order state live on the client, so they can be tampered with and nothing survives a refresh or a second device.',
+      technicalSolution: 'A React 19 single-page app (19 routes) talks to an Express REST API backed by PostgreSQL. The API owns the truth: it re-checks prices and stock when an order is placed, restores stock when an order is cancelled, hashes passwords with bcrypt and issues JWTs for sessions. Customers can track an order by code without exposing personal details, and an admin key moves orders through Processing → Confirmed → Shipped → Out for delivery → Delivered. The product catalogue lives in a JSON file that is synced into the database on every start, and a Render blueprint provisions the database, API and static site together.',
       keyHighlights: [
-        'Dynamic provider switching without client code refactoring or secret leakage',
-        'PDF ingestion pipeline with recursive text chunking and vector similarity retrieval',
-        'Relational MySQL 8.0 database tracking persistent chat sessions and token usage telemetry',
-        'Security middleware with regex-based credential redaction and IP rate limiting',
-        'Full containerization via Docker Compose including phpMyAdmin administration'
+        'Bangla / English language switch across the whole storefront',
+        'Server-side price and stock validation on checkout; stock restored on cancellation',
+        'JWT + bcrypt accounts with profile, password change and order history',
+        'Public order tracking by code without personal details; admin-key status updates',
+        'Delivery charges by zone (inside / outside Dhaka) with free delivery over ৳5,000',
+        'One-click Render blueprint: PostgreSQL + API + static frontend'
       ],
       metrics: [
-        { label: 'Supported Gateways', value: 'OpenRouter, HF, Botpress' },
-        { label: 'RAG Retrieval', value: 'Vector Similarity' },
-        { label: 'Security Isolation', value: '100% Credential Redaction' }
+        { label: 'Catalogue', value: '8 categories · 24 products' },
+        { label: 'Languages', value: 'Bangla · English' },
+        { label: 'Deployment', value: 'Render · DB + API + Web' }
       ]
     }
-  }
+  },
 ];
