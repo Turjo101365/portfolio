@@ -4,7 +4,7 @@ import { awards } from '../../data/awards';
 import { Section } from './Section';
 
 export const Achievements: React.FC = () => (
-  <Section id="awards" index="04" name="Achievements" title="A few things I've done along the way.">
+  <Section id="awards" index="05" name="Achievements" title="A few things I've done along the way.">
     <div className="mb-16 grid border-l border-t border-line sm:grid-cols-2">
       {awards.map((a, i) => {
         const [first, ...rest] = a.position.split(' ');
