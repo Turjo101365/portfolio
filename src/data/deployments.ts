@@ -49,7 +49,7 @@ export const deployments: Deployment[] = [
     title: 'FridgeMama Smart Fridge',
     description: 'AI-assisted kitchen inventory companion with YOLO vision sidecar and shelf-life tracking.',
     url: 'https://fridgemama.vercel.app',
-    githubUrl: 'https://github.com/fairuz-anadi/leftover-chef',
+    githubUrl: 'https://github.com/Turjo101365/leftover-chef',
     platform: 'Vercel + Docker',
     status: 'Operational',
     latency: '55ms',
