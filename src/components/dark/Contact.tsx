@@ -20,7 +20,7 @@ export const Contact: React.FC = () => {
   return (
     <section id="contact" className="relative scroll-mt-20">
       <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
-        <GridPatch at="80% 45%" size="40% 55%" />
+        <GridPatch at="80% 45%" size="32% 44%" />
         <Rule />
         <div className="relative grid gap-8 py-20 sm:py-28 lg:grid-cols-[220px_1fr] lg:gap-10">
           <Label index="08" name="Let's talk" />
