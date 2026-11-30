@@ -21,7 +21,7 @@ export const Contact: React.FC = () => {
       <div className="mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
         <Rule />
         <div className="grid gap-8 py-20 sm:py-28 lg:grid-cols-[220px_1fr] lg:gap-10">
-          <Label index="07" name="Let's talk" />
+          <Label index="08" name="Let's talk" />
           <div>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}

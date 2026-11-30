@@ -31,7 +31,24 @@ export const Hero: React.FC = () => (
             Full-stack · AI systems · Optimization · Research
           </motion.p>
 
-          <h1 className="mt-7 font-tight text-[2.75rem] font-medium leading-[0.98] tracking-[-0.045em] text-fog sm:text-6xl lg:text-[4.6rem]">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: D + 0.05, duration: 0.6, ease }}
+            className="mt-6 font-tight text-xl tracking-tight text-fog-2 sm:text-2xl"
+          >
+            Hi, I&apos;m <span className="text-fog">Tanmoy Chowdhury Turjo</span>
+            <motion.span
+              aria-hidden="true"
+              className="ml-2 inline-block origin-[70%_70%]"
+              animate={{ rotate: [0, 16, -8, 16, -4, 10, 0] }}
+              transition={{ delay: D + 0.6, duration: 1.6 }}
+            >
+              👋
+            </motion.span>
+          </motion.p>
+
+          <h1 className="mt-4 font-tight text-[2.75rem] font-medium leading-[0.98] tracking-[-0.045em] text-fog sm:text-6xl lg:text-[4.6rem]">
             {lines.map((l, i) => (
               <span key={l} className="block overflow-hidden pb-1">
                 <motion.span
