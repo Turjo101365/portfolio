@@ -26,22 +26,22 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
   if (!project) return null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex justify-end bg-black/40 backdrop-blur-sm animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[100] flex justify-end bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="absolute inset-0" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-2xl bg-white h-full overflow-y-auto shadow-2xl border-l border-rule flex flex-col">
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-rule bg-white/95 px-8 py-5 backdrop-blur-md">
+      <div className="relative z-10 w-full max-w-2xl bg-night-2 h-full overflow-y-auto shadow-2xl border-l border-line flex flex-col">
+        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-night-2/95 px-8 py-5 backdrop-blur-md">
           <div className="flex items-center gap-3">
-            <span className="label text-crimson font-mono bg-crimson-wash px-2.5 py-1 border border-crimson">
+            <span className="label text-ember-soft font-mono bg-ember/10 px-2.5 py-1 border border-ember/50">
               Case Study
             </span>
-            <span className="label text-ink-3">{project.year}</span>
+            <span className="label text-fog-3">{project.year}</span>
           </div>
 
           <button
             onClick={onClose}
             aria-label="Close"
-            className="border border-rule-strong p-2 text-ink-2 hover:border-crimson hover:text-crimson transition-colors"
+            className="border border-line-strong p-2 text-fog-2 hover:border-ember/50 hover:text-ember-soft transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -49,10 +49,10 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
         <div className="p-8 sm:p-10 flex-1 space-y-8">
           <div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+            <h2 className="font-tight text-3xl sm:text-4xl font-bold tracking-tight text-fog">
               {project.title}
             </h2>
-            <p className="mt-2 text-lg font-medium text-ink-3 font-display">
+            <p className="mt-2 text-lg font-medium text-fog-3 font-tight">
               {project.tagline}
             </p>
           </div>
@@ -63,7 +63,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-crimson text-white px-4 py-2 text-sm font-medium hover:bg-accent-hover transition-colors shadow-sm"
+                className="inline-flex items-center gap-2 bg-ember text-white px-4 py-2 text-sm font-medium hover:bg-accent-hover transition-colors shadow-sm"
               >
                 <Globe className="w-4 h-4" />
                 <span>Visit Live Application</span>
@@ -75,7 +75,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-rule-strong bg-white px-4 py-2 text-sm font-medium text-ink hover:border-ink transition-colors"
+              className="inline-flex items-center gap-2 border border-line-strong bg-night-2 px-4 py-2 text-sm font-medium text-fog hover:border-fog transition-colors"
             >
               <GithubIcon className="w-4 h-4" />
               <span>GitHub Repository</span>
@@ -84,56 +84,56 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           </div>
 
           {project.caseStudy.metrics && (
-            <div className="grid grid-cols-3 gap-3 border border-rule bg-paper p-4 text-center">
+            <div className="grid grid-cols-3 gap-3 border border-line bg-night-3 p-4 text-center">
               {project.caseStudy.metrics.map((m) => (
                 <div key={m.label}>
-                  <p className="font-display text-xl font-bold text-ink">{m.value}</p>
-                  <p className="label text-[10px] text-ink-3 mt-1">{m.label}</p>
+                  <p className="font-tight text-xl font-bold text-fog">{m.value}</p>
+                  <p className="label text-[10px] text-fog-3 mt-1">{m.label}</p>
                 </div>
               ))}
             </div>
           )}
 
           <div className="space-y-3">
-            <h3 className="label text-crimson font-bold text-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-crimson" />
+            <h3 className="label text-ember-soft font-bold text-xs flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-ember" />
               Problem & Context
             </h3>
-            <p className="text-base text-ink-2 leading-relaxed font-sans">
+            <p className="text-base text-fog-2 leading-relaxed font-sans">
               {project.caseStudy.problem}
             </p>
           </div>
 
           <div className="space-y-3">
-            <h3 className="label text-indigo font-bold text-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-indigo" />
+            <h3 className="label text-fog-2 font-bold text-xs flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-ember" />
               Technical Implementation
             </h3>
-            <p className="text-base text-ink-2 leading-relaxed font-sans">
+            <p className="text-base text-fog-2 leading-relaxed font-sans">
               {project.caseStudy.technicalSolution}
             </p>
           </div>
 
           <div className="space-y-3">
-            <h3 className="label text-teal font-bold text-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-teal" />
+            <h3 className="label text-ember-soft font-bold text-xs flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-ember" />
               Key Architectural Highlights
             </h3>
             <ul className="space-y-2.5">
               {project.caseStudy.keyHighlights.map((highlight, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm text-ink-2">
-                  <CheckCircle2 className="w-4 h-4 text-teal shrink-0 mt-0.5" />
+                <li key={idx} className="flex items-start gap-3 text-sm text-fog-2">
+                  <CheckCircle2 className="w-4 h-4 text-ember-soft shrink-0 mt-0.5" />
                   <span>{highlight}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="pt-4 border-t border-rule space-y-3">
-            <h3 className="label text-ink-3 text-xs">Technologies Deployed</h3>
+          <div className="pt-4 border-t border-line space-y-3">
+            <h3 className="label text-fog-3 text-xs">Technologies Deployed</h3>
             <div className="flex flex-wrap gap-2">
               {project.technologies.map((tech) => (
-                <span key={tech} className="label border border-rule bg-paper px-2.5 py-1 text-ink-2 font-mono">
+                <span key={tech} className="label border border-line bg-night-3 px-2.5 py-1 text-fog-2 font-mono">
                   {tech}
                 </span>
               ))}
@@ -141,9 +141,9 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           </div>
         </div>
 
-        <div className="p-6 border-t border-rule bg-paper flex items-center justify-between text-xs font-mono text-ink-3">
+        <div className="p-6 border-t border-line bg-night-3 flex items-center justify-between text-xs font-mono text-fog-3">
           <span>Tanmoy Chowdhury Turjo Portfolio</span>
-          <button onClick={onClose} className="hover:text-ink font-semibold">
+          <button onClick={onClose} className="hover:text-fog font-semibold">
             Press ESC to close
           </button>
         </div>

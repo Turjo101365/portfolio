@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    background-color: #FAFAFA;
-    color: #18181B;
+    background-color: #131211;
+    color: #ecebe9;
     -webkit-font-smoothing: antialiased;
   }
 }
@@ -57,14 +57,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAFAFA;
+  background: #131211;
 }
 ::-webkit-scrollbar-thumb {
-  background: #D4D4D8;
+  background: #3a3734;
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A1A1AA;
+  background: #ef4444;
 }
 
 /* MELA Floating Nav Capsule Styles */
@@ -205,3 +205,13 @@ html.has-custom-cursor * {
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
 }
+
+/* ── Dark editorial theme helpers ── */
+.dot-grid {
+  background-image: radial-gradient(rgba(236, 235, 233, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: radial-gradient(70% 70% at 70% 40%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(70% 70% at 70% 40%, #000 30%, transparent 100%);
+}
+.dash-flow { animation: dash-flow 1.6s linear infinite; }
+@keyframes dash-flow { to { stroke-dashoffset: -6; } }

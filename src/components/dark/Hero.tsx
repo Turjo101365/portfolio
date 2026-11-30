@@ -1,0 +1,121 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
+import { HalftoneOrb } from './HalftoneOrb';
+import { Plus } from './Section';
+
+const ease = [0.16, 1, 0.3, 1] as const;
+const D = 1.7; // after preloader
+
+const lines = ['I build systems', 'where precision', 'and concurrency'];
+
+export const Hero: React.FC = () => (
+  <section id="top" className="relative pt-14">
+    <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
+      <div aria-hidden="true" className="dot-grid pointer-events-none absolute inset-0 opacity-60" />
+      <div className="relative grid items-center gap-12 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
+        <div>
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: D, duration: 0.6 }}
+            className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft"
+          >
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" />
+            Full-stack · AI systems · Optimization · Research
+          </motion.p>
+
+          <h1 className="mt-7 font-tight text-[2.75rem] font-medium leading-[0.98] tracking-[-0.045em] text-fog sm:text-6xl lg:text-[4.6rem]">
+            {lines.map((l, i) => (
+              <span key={l} className="block overflow-hidden pb-1">
+                <motion.span
+                  className="block"
+                  initial={{ y: '105%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ delay: D + 0.1 + i * 0.1, duration: 0.9, ease }}
+                >
+                  {l}
+                </motion.span>
+              </span>
+            ))}
+            <span className="block overflow-hidden pb-1">
+              <motion.span
+                className="relative inline-block"
+                initial={{ y: '105%' }}
+                animate={{ y: '0%' }}
+                transition={{ delay: D + 0.4, duration: 0.9, ease }}
+              >
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute inset-x-[-0.08em] inset-y-[0.08em] origin-left bg-ember"
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ delay: D + 1.1, duration: 0.7, ease }}
+                />
+                <span className="relative">actually matter.</span>
+              </motion.span>
+            </span>
+          </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: D + 0.7, duration: 0.7, ease }}
+            className="mt-8 max-w-xl text-base leading-relaxed text-fog-2 sm:text-lg"
+          >
+            I&apos;m a full-stack &amp; AI systems engineer studying CSE at AUST — building hyper-local routing engines,
+            exact microgrid LP optimization, high-concurrency databases and verifiable multi-LLM evaluation pipelines.
+            Most of it started at a hackathon and kept going afterwards.
+          </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: D + 0.85, duration: 0.7, ease }}
+            className="mt-9 flex flex-wrap gap-3"
+          >
+            <a
+              href="#work"
+              className="group inline-flex items-center gap-2 bg-fog px-5 py-3 text-sm font-medium text-night transition-colors hover:bg-ember hover:text-white"
+            >
+              View my work
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-2 border border-line-strong px-5 py-3 text-sm font-medium text-fog transition-colors hover:border-ember hover:text-ember-soft"
+            >
+              Let&apos;s talk
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+          </motion.div>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: D + 0.3, duration: 1.1, ease }}
+          className="mx-auto w-full max-w-[380px]"
+        >
+          <div className="relative rounded-full p-3">
+            <motion.div
+              aria-hidden="true"
+              className="absolute inset-0 rounded-full border border-dashed border-line-strong"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
+            />
+            <span aria-hidden="true" className="absolute -right-1 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-ember shadow-[0_0_12px_#ef4444]" />
+            <HalftoneOrb className="rounded-full" />
+          </div>
+          <p className="mt-5 text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3">
+            Based in Dhaka · CSE @ AUST
+            <br />
+            Building at the intersection of systems &amp; AI
+          </p>
+        </motion.div>
+      </div>
+      <Plus className="-bottom-[6px] -left-[4px]" />
+      <Plus className="-bottom-[6px] -right-[4px]" />
+    </div>
+  </section>
+);

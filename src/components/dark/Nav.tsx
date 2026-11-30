@@ -1,0 +1,112 @@
+import React, { useEffect, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { Search } from 'lucide-react';
+
+const links = [
+  { id: 'work', label: 'Work' },
+  { id: 'expertise', label: 'Expertise' },
+  { id: 'research', label: 'Research' },
+  { id: 'about', label: 'About' },
+  { id: 'contact', label: 'Contact' },
+];
+
+export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) => {
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
+  const [active, setActive] = useState('');
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      let cur = '';
+      for (const l of links) {
+        const el = document.getElementById(l.id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) cur = l.id;
+      }
+      setActive(cur);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  return (
+    <motion.header
+      initial={{ y: -60, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ delay: 1.6, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-night/80 backdrop-blur-md"
+    >
+      <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[2px] origin-left bg-ember" />
+      <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between border-x border-line px-5 sm:px-8">
+        <a href="#top" className="group flex items-center gap-2 text-sm">
+          <span className="font-mono text-[11px] text-ember-soft transition-colors group-hover:text-ember">TT/</span>
+          <span className="font-tight font-medium tracking-tight text-fog">Tanmoy Chowdhury Turjo</span>
+        </a>
+
+        <div className="hidden items-center gap-6 md:flex">
+          {links.map((l) => (
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              className={`group relative font-mono text-[11px] uppercase tracking-[0.14em] transition-colors ${
+                active === l.id ? 'text-fog' : 'text-fog-3 hover:text-fog'
+              }`}
+            >
+              <span className="text-fog-3">/ </span>
+              {l.label}
+              <span
+                className={`absolute -bottom-1 left-0 h-px bg-ember transition-all duration-300 ${
+                  active === l.id ? 'w-full' : 'w-0 group-hover:w-full'
+                }`}
+              />
+            </a>
+          ))}
+          <button
+            onClick={onOpenSearch}
+            aria-label="Search"
+            className="flex items-center gap-1.5 border border-line px-2 py-1 font-mono text-[10px] text-fog-3 transition-colors hover:border-ember hover:text-fog"
+          >
+            <Search className="h-3 w-3" /> ⌘K
+          </button>
+        </div>
+
+        <button
+          onClick={() => setOpen((v) => !v)}
+          className="font-mono text-[11px] uppercase tracking-[0.14em] text-fog md:hidden"
+          aria-expanded={open}
+        >
+          [ {open ? 'Close' : 'Menu'} ]
+        </button>
+      </nav>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden border-t border-line md:hidden"
+          >
+            <div className="mx-auto flex max-w-6xl flex-col border-x border-line px-5 py-3">
+              {links.map((l, i) => (
+                <motion.a
+                  key={l.id}
+                  href={`#${l.id}`}
+                  onClick={() => setOpen(false)}
+                  initial={{ x: -12, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: i * 0.04 }}
+                  className="flex items-center justify-between border-b border-line py-3 font-tight text-2xl tracking-tight text-fog last:border-0"
+                >
+                  {l.label}
+                  <span className="font-mono text-[11px] text-fog-3">0{i + 1}</span>
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
+  );
+};
