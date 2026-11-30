@@ -55,7 +55,7 @@ export const ResearchSection: React.FC = () => {
       />
 
       {/* Academic Status Note */}
-      <div className="mb-8 border border-[#EEDCDC] bg-[#FEF2F2] p-3.5 sm:p-4 text-xs font-mono text-[#7F1D1D] flex items-start gap-2.5">
+      <div className="mb-8 border border-[#E4E4E7] bg-[#F4F4F5] p-3.5 sm:p-4 text-xs font-mono text-[#7F1D1D] flex items-start gap-2.5">
         <Info className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
           <span className="font-bold">Disclosure & Academic Integrity:</span> Status is stated as it stands. A submitted paper is listed as submitted, and a proposal as a proposal — neither is described as published work.
@@ -84,7 +84,7 @@ export const ResearchSection: React.FC = () => {
                   <span className="label bg-paper text-ink border border-rule px-2.5 py-1 text-xs font-mono">
                     {paper.type}
                   </span>
-                  <span className="label bg-[#FEF2F2] text-[#B91C1C] border border-[#EEDCDC] px-2.5 py-1 text-xs font-mono font-bold">
+                  <span className="label bg-[#F4F4F5] text-[#B91C1C] border border-[#E4E4E7] px-2.5 py-1 text-xs font-mono font-bold">
                     {paper.status}
                   </span>
                   <span className="label text-ink-3 text-xs font-mono">
@@ -97,7 +97,7 @@ export const ResearchSection: React.FC = () => {
                     href={paper.codeUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#B91C1C] hover:text-[#7F1D1D] transition-colors border border-[#EEDCDC] bg-[#FEF2F2] px-3 py-1.5"
+                    className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#B91C1C] hover:text-[#7F1D1D] transition-colors border border-[#E4E4E7] bg-[#F4F4F5] px-3 py-1.5"
                   >
                     <span>Code & data</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -134,7 +134,7 @@ export const ResearchSection: React.FC = () => {
               </div>
 
               {/* Abstract */}
-              <div className="mt-6 border-l-2 border-[#B91C1C] bg-[#FEF2F2]/50 p-4">
+              <div className="mt-6 border-l-2 border-[#B91C1C] bg-[#F4F4F5]/50 p-4">
                 <p className="label text-[#B91C1C] font-bold text-xs uppercase mb-1.5">Abstract</p>
                 <p className="text-sm text-ink-2 leading-relaxed font-sans">
                   {paper.abstract}

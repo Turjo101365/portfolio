@@ -145,7 +145,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="label bg-[#FEF2F2] text-[#B91C1C] px-1.5 py-0.5 text-[10px] font-mono border border-[#EEDCDC]">
+                        <span className="label bg-[#F4F4F5] text-[#B91C1C] px-1.5 py-0.5 text-[10px] font-mono border border-[#E4E4E7]">
                           {res.status}
                         </span>
                         <span className="text-[10px] text-ink-3 font-mono">{res.venue}</span>

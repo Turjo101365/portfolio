@@ -47,7 +47,7 @@ export const Preloader: React.FC = () => {
             initial={{ scale: 0.4, rotate: -90, opacity: 0 }}
             animate={{ scale: 1, rotate: 0, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 160, damping: 14 }}
-            className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-red-500 to-rose-400 text-4xl font-black text-[#180405] shadow-[0_0_60px_rgba(239,68,68,0.5)]"
+            className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-red-500 to-red-400 text-4xl font-black text-[#180405] shadow-[0_0_60px_rgba(239,68,68,0.5)]"
           >
             T
             <motion.span
@@ -68,7 +68,7 @@ export const Preloader: React.FC = () => {
 
           <div className="mt-6 h-[3px] w-56 overflow-hidden rounded-full bg-white/10">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-red-400 to-rose-300"
+              className="h-full rounded-full bg-gradient-to-r from-red-400 to-red-300"
               style={{ width: `${pct}%` }}
             />
           </div>
