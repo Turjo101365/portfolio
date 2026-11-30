@@ -19,9 +19,10 @@ export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) =>
   useEffect(() => {
     const onScroll = () => {
       let cur = '';
-      for (const l of links) {
-        const el = document.getElementById(l.id);
-        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) cur = l.id;
+      // walk sections in page order so the lowest one past the threshold wins
+      for (const id of ['expertise', 'work', 'research', 'about', 'contact']) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) cur = id;
       }
       setActive(cur);
     };

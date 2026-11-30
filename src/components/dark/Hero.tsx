@@ -2,7 +2,12 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { HalftoneOrb } from './HalftoneOrb';
-import { Plus } from './Section';
+import { Plus, Rule } from './Section';
+import { projects } from '../../data/projects';
+import { deployments } from '../../data/deployments';
+import { researchItems } from '../../data/research';
+import { skills } from '../../data/skills';
+import { CountUp } from './CountUp';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const D = 1.7; // after preloader
@@ -114,6 +119,31 @@ export const Hero: React.FC = () => (
           </p>
         </motion.div>
       </div>
+      <Rule />
+      <motion.ul
+        initial="hidden"
+        animate="show"
+        variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: D + 1 } } }}
+        className="grid grid-cols-2 lg:grid-cols-4"
+      >
+        {[
+          [projects.length, 'Systems engineered'],
+          [deployments.length, 'Live deployments'],
+          [researchItems.length, 'Research works'],
+          [skills.flatMap((g) => g.items).length, 'Tools in the box'],
+        ].map(([n, l], i) => (
+          <motion.li
+            key={l as string}
+            variants={{ hidden: { opacity: 0, y: 16 }, show: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}
+            className={`group relative py-6 pl-1 pr-4 sm:py-8 ${i % 2 === 0 ? 'border-r border-line' : 'lg:border-r lg:border-line'} ${i < 2 ? 'border-b border-line lg:border-b-0' : ''} ${i === 3 ? 'lg:border-r-0' : ''} ${i > 0 ? 'sm:pl-6' : ''}`}
+          >
+            <p className="font-tight text-5xl font-medium tracking-[-0.04em] text-fog transition-colors duration-300 group-hover:text-ember-soft sm:text-6xl">
+              <CountUp to={n as number} pad />
+            </p>
+            <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{l}</p>
+          </motion.li>
+        ))}
+      </motion.ul>
       <Plus className="-bottom-[6px] -left-[4px]" />
       <Plus className="-bottom-[6px] -right-[4px]" />
     </div>

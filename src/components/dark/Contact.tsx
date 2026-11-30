@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { Label, Rule, Plus } from './Section';
 
@@ -75,6 +75,23 @@ export const Contact: React.FC = () => {
   );
 };
 
+/** Huge outlined wordmark that fills with red as it scrolls into view. */
+const Wordmark: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
+  const clip = useTransform(scrollYProgress, [0.1, 1], ['inset(0 100% 0 0)', 'inset(0 0% 0 0)']);
+  const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
+  const cls = 'block select-none text-center font-tight text-[26vw] font-semibold leading-[0.8] tracking-[-0.06em] lg:text-[15.5rem]';
+  return (
+    <motion.div ref={ref} style={{ y }} aria-hidden="true" className="relative overflow-hidden pt-6">
+      <span className={`${cls} text-transparent [-webkit-text-stroke:1px_#3a3734]`}>TURJO</span>
+      <motion.span style={{ clipPath: clip }} className={`${cls} absolute inset-x-0 top-6 bg-gradient-to-b from-ember to-ember-deep bg-clip-text text-transparent`}>
+        TURJO
+      </motion.span>
+    </motion.div>
+  );
+};
+
 export const Footer: React.FC = () => {
   const [time, setTime] = useState('');
   useEffect(() => {
@@ -100,6 +117,7 @@ export const Footer: React.FC = () => {
             Designed &amp; built in Dhaka
           </p>
         </div>
+        <Wordmark />
         <Plus className="-bottom-[6px] -left-[4px]" />
         <Plus className="-bottom-[6px] -right-[4px]" />
       </div>

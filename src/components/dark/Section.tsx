@@ -11,6 +11,13 @@ export const Plus: React.FC<{ className?: string }> = ({ className = '' }) => (
 /** Horizontal frame rule with "+" marks at both ends. */
 export const Rule: React.FC<{ className?: string }> = ({ className = '' }) => (
   <div aria-hidden="true" className={`relative h-px w-full bg-line ${className}`}>
+    <motion.span
+      className="absolute inset-0 origin-left bg-gradient-to-r from-ember via-ember-soft to-transparent"
+      initial={{ scaleX: 0, opacity: 1 }}
+      whileInView={{ scaleX: 1, opacity: [1, 1, 0.25] }}
+      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+      transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+    />
     <Plus className="-left-[4px] -top-[6px]" />
     <Plus className="-right-[4px] -top-[6px]" />
   </div>
