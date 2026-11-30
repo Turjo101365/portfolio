@@ -63,7 +63,7 @@ export const Contact: React.FC = () => {
             <div className="mt-10 flex flex-wrap gap-5 font-mono text-[11px] uppercase tracking-[0.14em]">
               {[
                 ['GitHub', 'https://github.com/Turjo101365'],
-                ['LinkedIn', 'https://linkedin.com'],
+                ['LinkedIn', 'https://www.linkedin.com/in/tanmoy-chowdhury-turjo-62386644a/'],
                 ['Portfolio', 'https://turjo-portfolio.onrender.com'],
                 ['Email', `mailto:${EMAIL}`],
               ].map(([n, h]) => (
