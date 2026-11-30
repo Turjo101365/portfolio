@@ -83,7 +83,7 @@ interface SectionProps {
 export const Section: React.FC<SectionProps> = ({ id, index, name, title, intro, children, className = '', tone = 'base', grid }) => (
   <section id={id} className={`relative scroll-mt-20 ${tone === 'raised' ? 'bg-night-2/70 backdrop-blur-[2px]' : ''} ${className}`}>
     <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
-      {grid && <GridPatch at={grid} size="45% 40%" />}
+      {grid && <GridPatch at={grid} size="36% 32%" />}
       <Rule />
       <div className="relative grid gap-6 pb-10 pt-16 sm:pt-24 lg:grid-cols-[220px_1fr] lg:gap-10">
         <motion.div

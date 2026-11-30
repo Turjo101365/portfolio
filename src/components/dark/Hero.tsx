@@ -19,7 +19,7 @@ const lines = ['I build systems', 'where precision', 'and concurrency'];
 export const Hero: React.FC = () => (
   <section id="top" className="relative pt-14">
     <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
-      <GridPatch at="78% 42%" size="38% 48%" />
+      <GridPatch at="78% 42%" size="30% 38%" />
       <div className="relative grid items-center gap-12 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
         <div>
           <motion.p
