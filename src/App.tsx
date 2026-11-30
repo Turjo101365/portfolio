@@ -14,6 +14,7 @@ import { CommandPalette } from './components/CommandPalette';
 import { Preloader } from './components/fx/Preloader';
 import { BackToTop } from './components/fx/BackToTop';
 import { Cursor } from './components/dark/Cursor';
+import { SmoothScroll } from './components/dark/SmoothScroll';
 import { Project } from './types';
 
 export const App: React.FC = () => {
@@ -23,6 +24,7 @@ export const App: React.FC = () => {
   return (
     <MotionConfig reducedMotion="user">
       <Preloader />
+      <SmoothScroll />
       <div className="relative min-h-full overflow-x-clip bg-night font-sans text-fog selection:bg-ember selection:text-white">
         <Nav onOpenSearch={() => setSearchOpen(true)} />
         <main>
@@ -37,7 +39,7 @@ export const App: React.FC = () => {
         </main>
         <Footer />
 
-        <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+        <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} onNavigate={setSelectedProject} />
         <CommandPalette
           isOpen={searchOpen}
           onClose={() => setSearchOpen(false)}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Search } from 'lucide-react';
+import { Scramble } from './Scramble';
 
 const links = [
   { id: 'work', label: 'Work' },
@@ -55,7 +56,7 @@ export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) =>
               }`}
             >
               <span className="text-fog-3">/ </span>
-              {l.label}
+              <Scramble text={l.label} />
               <span
                 className={`absolute -bottom-1 left-0 h-px bg-ember transition-all duration-300 ${
                   active === l.id ? 'w-full' : 'w-0 group-hover:w-full'
