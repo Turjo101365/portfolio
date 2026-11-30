@@ -58,29 +58,29 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   );
 
   return (
-    <div className="fixed inset-0 z-[120] flex items-start justify-center pt-20 px-4 bg-black/50 backdrop-blur-sm animate-in fade-in duration-150">
+    <div className="fixed inset-0 z-[120] flex items-start justify-center pt-20 px-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-150">
       <div className="absolute inset-0" onClick={onClose} />
 
-      <div className="relative w-full max-w-2xl bg-white border border-rule shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
-        <div className="flex items-center px-4 border-b border-rule bg-paper">
-          <Search className="w-5 h-5 text-ink-3 shrink-0 ml-2" />
+      <div className="relative w-full max-w-2xl bg-night-2 border border-line shadow-2xl overflow-hidden flex flex-col max-h-[75vh]">
+        <div className="flex items-center px-4 border-b border-line bg-night-3">
+          <Search className="w-5 h-5 text-fog-3 shrink-0 ml-2" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search projects, technologies, deployments, research..."
-            className="w-full bg-transparent p-4 text-base text-ink placeholder:text-ink-3 focus:outline-none font-sans"
+            className="w-full bg-transparent p-4 text-base text-fog placeholder:text-fog-3 focus:outline-none font-sans"
             autoFocus
           />
-          <kbd className="hidden sm:inline-block border border-rule bg-white px-2 py-0.5 font-mono text-[10px] text-ink-3">
+          <kbd className="hidden sm:inline-block border border-line bg-night-2 px-2 py-0.5 font-mono text-[10px] text-fog-3">
             ESC
           </kbd>
         </div>
 
-        <div className="p-4 overflow-y-auto divide-y divide-rule/60 space-y-4">
+        <div className="p-4 overflow-y-auto divide-y divide-line/60 space-y-4">
           {filteredProjects.length > 0 && (
             <div>
-              <p className="label text-ink-3 text-[10px] mb-2 px-2">Featured Projects</p>
+              <p className="label text-fog-3 text-[10px] mb-2 px-2">Featured Projects</p>
               <div className="space-y-1">
                 {filteredProjects.map((project) => (
                   <button
@@ -89,15 +89,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       onSelectProject(project);
                       onClose();
                     }}
-                    className="w-full text-left p-3 hover:bg-paper flex items-center justify-between group transition-colors"
+                    className="w-full text-left p-3 hover:bg-night-3 flex items-center justify-between group transition-colors"
                   >
                     <div>
-                      <p className="font-display text-base font-bold text-ink group-hover:text-crimson">
+                      <p className="font-tight text-base font-bold text-fog group-hover:text-ember-soft">
                         {project.title}
                       </p>
-                      <p className="text-xs text-ink-3 line-clamp-1">{project.tagline}</p>
+                      <p className="text-xs text-fog-3 line-clamp-1">{project.tagline}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-ink-3 group-hover:text-crimson group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="w-4 h-4 text-fog-3 group-hover:text-ember-soft group-hover:translate-x-1 transition-transform" />
                   </button>
                 ))}
               </div>
@@ -106,7 +106,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
           {filteredDeployments.length > 0 && (
             <div className="pt-2">
-              <p className="label text-ink-3 text-[10px] mb-2 px-2">Live Deployments</p>
+              <p className="label text-fog-3 text-[10px] mb-2 px-2">Live Deployments</p>
               <div className="space-y-1">
                 {filteredDeployments.map((dep) => (
                   <a
@@ -114,15 +114,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     href={dep.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="block p-3 hover:bg-paper flex items-center justify-between group transition-colors"
+                    className="block p-3 hover:bg-night-3 flex items-center justify-between group transition-colors"
                   >
                     <div>
-                      <p className="font-display text-base font-bold text-ink group-hover:text-teal">
+                      <p className="font-tight text-base font-bold text-fog group-hover:text-ember-soft">
                         {dep.title}
                       </p>
-                      <p className="text-xs text-ink-3">{dep.platform} · {dep.status}</p>
+                      <p className="text-xs text-fog-3">{dep.platform} · {dep.status}</p>
                     </div>
-                    <ExternalLink className="w-4 h-4 text-ink-3 group-hover:text-teal" />
+                    <ExternalLink className="w-4 h-4 text-fog-3 group-hover:text-ember-soft" />
                   </a>
                 ))}
               </div>
@@ -131,7 +131,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
           {filteredResearch.length > 0 && (
             <div className="pt-2">
-              <p className="label text-ink-3 text-[10px] mb-2 px-2">Research & Publications</p>
+              <p className="label text-fog-3 text-[10px] mb-2 px-2">Research & Publications</p>
               <div className="space-y-1">
                 {filteredResearch.map((res) => (
                   <button
@@ -141,21 +141,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                       const el = document.getElementById('research');
                       if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }}
-                    className="w-full text-left p-3 hover:bg-paper flex items-center justify-between group transition-colors"
+                    className="w-full text-left p-3 hover:bg-night-3 flex items-center justify-between group transition-colors"
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="label bg-[#F4F4F5] text-[#B91C1C] px-1.5 py-0.5 text-[10px] font-mono border border-[#E4E4E7]">
+                        <span className="label bg-[#22201f] text-[#f87171] px-1.5 py-0.5 text-[10px] font-mono border border-[#2b2927]">
                           {res.status}
                         </span>
-                        <span className="text-[10px] text-ink-3 font-mono">{res.venue}</span>
+                        <span className="text-[10px] text-fog-3 font-mono">{res.venue}</span>
                       </div>
-                      <p className="font-display text-sm font-bold text-ink group-hover:text-[#B91C1C]">
+                      <p className="font-tight text-sm font-bold text-fog group-hover:text-[#f87171]">
                         {res.title}
                       </p>
-                      <p className="text-xs text-ink-3 line-clamp-1">{res.subtitle}</p>
+                      <p className="text-xs text-fog-3 line-clamp-1">{res.subtitle}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-ink-3 group-hover:text-[#B91C1C] group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
+                    <ArrowRight className="w-4 h-4 text-fog-3 group-hover:text-[#f87171] group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
                   </button>
                 ))}
               </div>
@@ -163,13 +163,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           )}
 
           {filteredProjects.length === 0 && filteredDeployments.length === 0 && filteredResearch.length === 0 && (
-            <div className="text-center py-12 text-ink-3">
+            <div className="text-center py-12 text-fog-3">
               <p className="text-sm">No matches found for &quot;{query}&quot;</p>
             </div>
           )}
         </div>
 
-        <div className="px-4 py-2.5 bg-paper border-t border-rule text-xs font-mono text-ink-3 flex items-center justify-between">
+        <div className="px-4 py-2.5 bg-night-3 border-t border-line text-xs font-mono text-fog-3 flex items-center justify-between">
           <span>Search portfolio items</span>
           <span>Press ESC to dismiss</span>
         </div>
