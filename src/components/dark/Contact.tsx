@@ -115,7 +115,7 @@ export const Footer: React.FC = () => {
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Full-stack · AI systems · Research</p>
           </div>
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Dhaka {time} BST</p>
-          <p className="text-right font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3">
+          <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3 sm:text-right">
             © {new Date().getFullYear()} Tanmoy Chowdhury Turjo
             <br />
             Designed &amp; built in Dhaka
