@@ -5,6 +5,7 @@ import { GithubIcon } from './Icons';
 import { Project } from '../types';
 import { projects } from '../data/projects';
 import { ProjectCover } from './dark/ProjectCover';
+import { BrowserShot } from './dark/BrowserShot';
 import { Scramble } from './dark/Scramble';
 
 interface CaseStudyModalProps {
@@ -115,7 +116,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 transition={{ delay: 0.4, duration: 0.7, ease }}
                 className="mt-8"
               >
-                <ProjectCover id={project.id} className="aspect-[200/90]" />
+                {project.screenshot ? (
+                  <BrowserShot src={project.screenshot} url={project.liveUrl} title={project.title} eager />
+                ) : (
+                  <ProjectCover id={project.id} className="aspect-[200/90]" />
+                )}
               </motion.div>
 
               <motion.div
