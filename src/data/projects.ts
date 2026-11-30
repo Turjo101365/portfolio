@@ -48,7 +48,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/fairuz-anadi/bup_hampton',
     isLive: true,
     achievement: '🏆 Finalist · Top 20 / 600 — BUP CSE Fest 2026',
-    award: 'Finalist · Top 20 / 600 · BUP CSE Fest 2026',
+    award: '🏆 Finalist · Top 20 / 600 · BUP CSE Fest 2026',
     badgeLabel: 'Hackathon · Fuel Ops AI',
     caseStudy: {
       overview: 'Our team\'s project for the BUP CSE Fest 2026 Software & AI Hackathon finals, where it placed in the top 20 of 600. FuelGuard runs against the organizer-provided BUP Fuel Supply Simulator (a simulated environment — it never touches real fuel infrastructure). Its operator UI — Overview, Intelligence, Simulation Lab and System Health — tells one story: what is happening, what is at risk, what the system recommends, why, and what happens if the operator acts.',
@@ -100,7 +100,7 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     screenshot: '/shots/agentwallet.webp',
     githubUrl: 'https://github.com/Turjo101365/AgentWallet',
     isLive: true,
-    award: '2026 Shenzhen International FinTechathon · Topic F: Agent Wallet',
+    award: '🌏 2026 Shenzhen International FinTechathon · Topic F: Agent Wallet',
     badgeLabel: 'FinTechathon · Agent Wallet',
     caseStudy: {
       overview: 'RELAY — “Finance on Autopilot” — is our team’s entry (with Samprity Haque) for the 2026 Shenzhen International FinTechathon, Topic F: Agent Wallet. It runs a crypto treasury the way a careful finance assistant would: you ask → the AI plans and drafts → code checks every number → you sign → the contract enforces → the receipt is verified. Everything ran on the Ethereum Sepolia testnet; the live site is now read-only evidence, and RELAY has never handled real money.',
