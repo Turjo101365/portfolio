@@ -50,7 +50,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
               </div>
               {p.award && (
                 <p className="mt-3 inline-flex items-center gap-2 border border-ember/40 bg-ember/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-soft">
-                  🏆 {p.award}
+                  {p.award}
                 </p>
               )}
             </div>
