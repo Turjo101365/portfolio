@@ -1,76 +1,109 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { Trophy, Medal, FlaskConical, Layers } from 'lucide-react';
 import { awards } from '../data/awards';
 import { SectionHeading } from './fx/SectionHeading';
-import { Stagger, StaggerItem } from './fx/Reveal';
 
+const ease = [0.16, 1, 0.3, 1] as const;
+
+const iconFor = (type: string, i: number) => {
+  if (type === 'hackathon') return i === 0 ? Trophy : Medal;
+  if (type === 'academic' && i === 2) return FlaskConical;
+  return Layers;
+};
+
+/** Vertical timeline whose spine draws itself as you scroll. */
 export const AwardsSection: React.FC = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 60%'] });
+  const spine = useSpring(scrollYProgress, { stiffness: 120, damping: 24 });
+
   return (
     <section id="awards" className="relative border-t border-rule py-16 sm:py-24">
       <SectionHeading
         index="05"
         title="Honors & Hackathons"
         color="#B45309"
-        className="mb-12"
-        aside={
-          <>
-      <p className="label text-ink-3">
-        Verified academic and competition results
-      </p>
-          </>
-        }
+        className="mb-14"
+        aside={<p className="label text-ink-3">Verified academic and competition results</p>}
       />
 
-      <Stagger className="grid gap-4 sm:grid-cols-2">
-        {awards.map((award) => {
-          const isChampion = award.position.toLowerCase().includes('champion');
+      <div ref={ref} className="relative">
+        {/* spine */}
+        <div aria-hidden="true" className="absolute bottom-0 left-6 top-0 w-[3px] -translate-x-1/2 rounded-full bg-rule lg:left-1/2" />
+        <motion.div
+          aria-hidden="true"
+          style={{ scaleY: spine, x: '-50%' }}
+          className="absolute bottom-0 left-6 top-0 w-[3px] origin-top -translate-x-1/2 rounded-full bg-gradient-to-b from-amber-500 via-red-600 to-red-600 shadow-[0_0_12px_rgba(220,38,38,0.6)] lg:left-1/2"
+        />
 
-          return (
-            <StaggerItem
-              key={award.id}
-              className="relative overflow-hidden rounded-2xl border border-rule bg-white p-7 flex flex-col justify-between group shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(180,83,9,0.35)]"
-            >
-              <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-amber-100/60 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
-              <span aria-hidden="true" className="pointer-events-none absolute -right-4 -top-4 text-7xl opacity-10 transition-all duration-700 group-hover:rotate-12 group-hover:scale-125 group-hover:opacity-25">🏆</span>
-              <span
-                aria-hidden="true"
-                className={`absolute inset-y-0 left-0 w-1 ${isChampion ? 'bg-amber' : 'bg-indigo'}`}
-              />
+        <ol className="space-y-10 lg:space-y-14">
+          {awards.map((award, i) => {
+            const Icon = iconFor(award.type, i);
+            const right = i % 2 === 1;
+            const hackathon = award.type === 'hackathon';
+            return (
+              <li key={award.id} className="relative pl-16 lg:grid lg:grid-cols-2 lg:gap-16 lg:pl-0">
+                {/* medallion */}
+                <motion.span
+                  initial={{ scale: 0, rotate: -90 }}
+                  whileInView={{ scale: 1, rotate: 0 }}
+                  viewport={{ once: true, margin: '0px 0px -120px 0px' }}
+                  transition={{ type: 'spring', stiffness: 220, damping: 14 }}
+                  style={{ x: '-50%' }}
+                  className={`absolute left-6 top-6 z-10 flex h-12 w-12 -translate-x-1/2 items-center justify-center rounded-full text-white shadow-lg ring-4 ring-background lg:left-1/2 ${
+                    hackathon
+                      ? 'bg-gradient-to-br from-amber-400 to-orange-600 shadow-orange-700/40'
+                      : 'bg-gradient-to-br from-red-500 to-red-700 shadow-red-800/40'
+                  }`}
+                >
+                  <Icon className="h-5 w-5" />
+                  <span className="absolute inset-0 animate-ping rounded-full bg-current opacity-10" />
+                </motion.span>
 
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className={`label px-2.5 py-1 font-semibold ${
-                    isChampion
-                      ? 'bg-amber-wash text-amber border border-amber'
-                      : 'bg-indigo-wash text-indigo border border-indigo'
-                  }`}>
-                    {award.position}
-                  </span>
-                  <span className="label text-ink-3 font-mono text-xs">
-                    {award.date}
-                  </span>
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, x: right ? 60 : -60, y: 20 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={{ once: true, margin: '0px 0px -100px 0px' }}
+                  transition={{ duration: 0.8, ease }}
+                  className={right ? 'lg:col-start-2' : 'lg:col-start-1 lg:text-right'}
+                >
+                  <div className="group relative overflow-hidden rounded-2xl border border-rule bg-white p-7 shadow-sm transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_50px_-20px_rgba(180,83,9,0.4)]">
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-amber-100/70 to-transparent transition-transform duration-1000 group-hover:translate-x-full" />
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-y-0 w-1 ${right ? 'left-0' : 'left-0 lg:left-auto lg:right-0'} ${hackathon ? 'bg-gradient-to-b from-amber-400 to-orange-600' : 'bg-gradient-to-b from-red-500 to-red-700'}`}
+                    />
 
-                <h3 className="mt-4 font-display text-2xl font-bold text-ink group-hover:text-crimson transition-colors">
-                  {award.title}
-                </h3>
+                    <div className={`flex flex-wrap items-center gap-3 ${right ? '' : 'lg:flex-row-reverse'}`}>
+                      <span
+                        className={`label rounded-full border px-3 py-1 font-semibold ${
+                          hackathon ? 'border-amber/40 bg-amber-wash text-amber' : 'border-red-200 bg-red-50 text-red-700'
+                        }`}
+                      >
+                        {award.position}
+                      </span>
+                      <span className="label font-mono text-xs text-ink-3">{award.date}</span>
+                    </div>
 
-                <p className="mt-2 text-sm text-ink-2 leading-relaxed">
-                  {award.event}
-                </p>
-              </div>
+                    <h3 className="mt-4 font-display text-2xl font-bold text-ink transition-colors group-hover:text-crimson">
+                      {award.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-ink-2">{award.event}</p>
 
-              {award.project && (
-                <div className="mt-6 pt-3 border-t border-rule/50 flex items-center justify-between text-xs font-mono text-ink-3">
-                  <span>Project</span>
-                  <span className="font-semibold text-ink font-sans">
-                    {award.project}
-                  </span>
-                </div>
-              )}
-            </StaggerItem>
-          );
-        })}
-      </Stagger>
+                    {award.project && (
+                      <p className={`mt-5 inline-flex items-center gap-2 rounded-full bg-paper px-3 py-1.5 font-mono text-xs text-ink-3`}>
+                        Project
+                        <span className="font-sans font-semibold text-ink">{award.project}</span>
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
     </section>
   );
 };

@@ -150,9 +150,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
       {/* ── Animated background (full-bleed) ── */}
       <div aria-hidden="true" className="pointer-events-none absolute -top-28 bottom-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden">
         <div className="aurora absolute inset-0" />
-        <div className="blob absolute -left-32 -top-10 h-[460px] w-[460px] rounded-full bg-red-300/30 blur-3xl" />
-        <div className="blob blob-2 absolute -right-24 top-24 h-[420px] w-[420px] rounded-full bg-rose-200/40 blur-3xl" />
-        <div className="blob blob-3 absolute bottom-0 left-1/3 h-[380px] w-[380px] rounded-full bg-orange-200/40 blur-3xl" />
+        <div className="blob absolute -left-32 -top-10 h-[460px] w-[460px] rounded-full bg-red-500/10 blur-3xl" />
+        <div className="blob blob-2 absolute -right-24 top-24 h-[420px] w-[420px] rounded-full bg-zinc-300/40 blur-3xl" />
+        <div className="blob blob-3 absolute bottom-0 left-1/3 h-[380px] w-[380px] rounded-full bg-red-400/10 blur-3xl" />
         <div className="grid-field absolute inset-0 opacity-40" />
         <NetworkCanvas className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
@@ -266,7 +266,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
               <Magnetic>
                 <a
                   href="#work"
-                  className="btn-shine group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#7f1d1d] via-[#b91c1c] to-[#e11d48] bg-[length:200%_100%] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-red-950/20 transition-[background-position,box-shadow] duration-500 hover:bg-[position:100%_0] hover:shadow-xl hover:shadow-red-900/30"
+                  className="btn-shine group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#7f1d1d] via-[#b91c1c] to-[#dc2626] bg-[length:200%_100%] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-red-950/20 transition-[background-position,box-shadow] duration-500 hover:bg-[position:100%_0] hover:shadow-xl hover:shadow-red-900/30"
                 >
                   View selected work
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -313,7 +313,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             transition={{ delay: D + 0.2, duration: 1, ease }}
             className="relative mx-auto hidden w-full max-w-md md:block"
           >
-            <div aria-hidden="true" className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-red-400/30 via-rose-300/20 to-orange-300/30 blur-2xl" />
+            <div aria-hidden="true" className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-red-600/25 via-zinc-400/20 to-red-500/20 blur-2xl" />
             <div className="relative animate-float-slow">
               <CodeCard />
             </div>

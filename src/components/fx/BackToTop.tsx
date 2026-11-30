@@ -24,7 +24,7 @@ export const BackToTop: React.FC = () => {
           className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-forest-700 shadow-lg shadow-forest-900/15 backdrop-blur"
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="21" fill="none" stroke="#fee2e2" strokeWidth="3" />
+            <circle cx="24" cy="24" r="21" fill="none" stroke="#f4f4f5" strokeWidth="3" />
             <motion.circle
               cx="24"
               cy="24"

@@ -32,7 +32,7 @@ export const TiltCard: React.FC<TiltCardProps> = ({
   const mx = useTransform(px, (v) => `${v * 100}%`);
   const my = useTransform(py, (v) => `${v * 100}%`);
   const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mx} ${my}, ${glow}, transparent 45%)`;
-  const borderGlow = useMotionTemplate`radial-gradient(360px circle at ${mx} ${my}, rgba(239,68,68,0.85), rgba(225,29,72,0.35) 35%, transparent 60%)`;
+  const borderGlow = useMotionTemplate`radial-gradient(360px circle at ${mx} ${my}, rgba(239,68,68,0.85), rgba(220,38,38,0.35) 35%, transparent 60%)`;
 
   const onMove = (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse' || !ref.current) return;
