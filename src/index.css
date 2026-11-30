@@ -221,3 +221,9 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
+.pulse-line { stroke-dashoffset: 160; animation: pulse-line 2.4s ease-in-out infinite; }
+@keyframes pulse-line {
+  0% { stroke-dashoffset: 160; opacity: 0.2; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -160; opacity: 0.2; }
+}

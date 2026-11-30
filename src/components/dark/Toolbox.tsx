@@ -6,7 +6,7 @@ import { Section } from './Section';
 export const Toolbox: React.FC = () => {
   const all = skills.flatMap((g) => g.items.map((i) => i.name));
   return (
-    <Section id="stack" index="05" name="Toolbox" title="The tools I reach for." intro={`${all.length} tools across ${skills.length} domains — chosen for the problem, not the hype.`}>
+    <Section id="stack" index="06" name="Toolbox" title="The tools I reach for." intro={`${all.length} tools across ${skills.length} domains — chosen for the problem, not the hype.`}>
       {/* marquee of names */}
       <div className="marquee -mx-5 mb-10 overflow-hidden border-y border-line py-4 sm:-mx-8">
         <div className="marquee-track flex w-max gap-10" style={{ animationDuration: '50s' }}>
