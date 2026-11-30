@@ -8,6 +8,7 @@ import { deployments } from '../../data/deployments';
 import { researchItems } from '../../data/research';
 import { skills } from '../../data/skills';
 import { CountUp } from './CountUp';
+import { Magnetic } from './Magnetic';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const D = 1.7; // after preloader
@@ -79,6 +80,7 @@ export const Hero: React.FC = () => (
             transition={{ delay: D + 0.85, duration: 0.7, ease }}
             className="mt-9 flex flex-wrap gap-3"
           >
+            <Magnetic>
             <a
               href="#work"
               className="group inline-flex items-center gap-2 bg-fog px-5 py-3 text-sm font-medium text-night transition-colors hover:bg-ember hover:text-white"
@@ -86,6 +88,8 @@ export const Hero: React.FC = () => (
               View my work
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
+            </Magnetic>
+            <Magnetic>
             <a
               href="#contact"
               className="group inline-flex items-center gap-2 border border-line-strong px-5 py-3 text-sm font-medium text-fog transition-colors hover:border-ember hover:text-ember-soft"
@@ -93,6 +97,7 @@ export const Hero: React.FC = () => (
               Let&apos;s talk
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
+            </Magnetic>
           </motion.div>
         </div>
 

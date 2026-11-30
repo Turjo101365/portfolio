@@ -1,153 +1,216 @@
 import React, { useEffect } from 'react';
-import { X, Globe, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { X, ArrowUpRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { Project } from '../types';
+import { projects } from '../data/projects';
+import { ProjectCover } from './dark/ProjectCover';
+import { Scramble } from './dark/Scramble';
 
 interface CaseStudyModalProps {
   project: Project | null;
   onClose: () => void;
+  onNavigate?: (p: Project) => void;
 }
 
-export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose }) => {
+const ease = [0.16, 1, 0.3, 1] as const;
+
+const Block: React.FC<{ n: string; title: string; children: React.ReactNode; delay: number }> = ({ n, title, children, delay }) => (
+  <motion.section
+    initial={{ opacity: 0, y: 18 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay, duration: 0.6, ease }}
+    className="grid gap-3 border-t border-line py-7 sm:grid-cols-[140px_1fr] sm:gap-6"
+  >
+    <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em]">
+      <span className="text-ember-soft">[{n}]</span>
+      <br />
+      <span className="text-fog-3">{title}</span>
+    </p>
+    <div className="text-[15px] leading-relaxed text-fog-2">{children}</div>
+  </motion.section>
+);
+
+/** Full-height editorial case-study drawer. */
+export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose, onNavigate }) => {
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    if (project) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    }
+    if (!project) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    document.body.style.overflow = 'hidden';
+    window.__lenis?.stop();
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = 'auto';
-      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = '';
+      window.__lenis?.start();
+      window.removeEventListener('keydown', onKey);
     };
   }, [project, onClose]);
 
-  if (!project) return null;
+  const idx = project ? projects.findIndex((p) => p.id === project.id) : -1;
+  const next = idx >= 0 ? projects[(idx + 1) % projects.length] : null;
 
   return (
-    <div className="fixed inset-0 z-[100] flex justify-end bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="absolute inset-0" onClick={onClose} />
+    <AnimatePresence>
+      {project && (
+        <motion.div
+          key="cs"
+          className="fixed inset-0 z-[100] flex justify-end"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative z-10 w-full max-w-2xl bg-night-2 h-full overflow-y-auto shadow-2xl border-l border-line flex flex-col">
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-night-2/95 px-8 py-5 backdrop-blur-md">
-          <div className="flex items-center gap-3">
-            <span className="label text-ember-soft font-mono bg-ember/10 px-2.5 py-1 border border-ember/50">
-              Case Study
-            </span>
-            <span className="label text-fog-3">{project.year}</span>
-          </div>
-
-          <button
-            onClick={onClose}
-            aria-label="Close"
-            className="border border-line-strong p-2 text-fog-2 hover:border-ember/50 hover:text-ember-soft transition-colors"
+          <motion.aside
+            key={project.id}
+            data-lenis-prevent
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${project.title} case study`}
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.65, ease }}
+            className="relative z-10 flex h-full w-full max-w-3xl flex-col overflow-y-auto border-l border-line bg-night"
           >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        <div className="p-8 sm:p-10 flex-1 space-y-8">
-          <div>
-            <h2 className="font-tight text-3xl sm:text-4xl font-bold tracking-tight text-fog">
-              {project.title}
-            </h2>
-            <p className="mt-2 text-lg font-medium text-fog-3 font-tight">
-              {project.tagline}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            {project.liveUrl && (
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 bg-ember text-white px-4 py-2 text-sm font-medium hover:bg-accent-hover transition-colors shadow-sm"
+            <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-night/90 px-6 py-4 backdrop-blur sm:px-10">
+              <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
+                <span className="text-ember-soft">Case study</span> · P/{String(idx + 1).padStart(3, '0')} · {project.year}
+              </p>
+              <button
+                onClick={onClose}
+                aria-label="Close"
+                className="group flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-2 transition-colors hover:border-ember hover:text-fog"
               >
-                <Globe className="w-4 h-4" />
-                <span>Visit Live Application</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-            )}
+                Esc <X className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-90" />
+              </button>
+            </header>
 
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 border border-line-strong bg-night-2 px-4 py-2 text-sm font-medium text-fog hover:border-fog transition-colors"
-            >
-              <GithubIcon className="w-4 h-4" />
-              <span>GitHub Repository</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
+            <div className="flex-1 px-6 pb-10 sm:px-10">
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.25 }}
+                className="mt-10 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-soft"
+              >
+                {project.category}
+              </motion.p>
+              <h2 className="mt-3 overflow-hidden font-tight text-4xl font-medium leading-[1] tracking-[-0.04em] text-fog sm:text-6xl">
+                <motion.span className="block" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ delay: 0.2, duration: 0.8, ease }}>
+                  {project.title}
+                </motion.span>
+              </h2>
+              <motion.p
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.35, duration: 0.6 }}
+                className="mt-4 max-w-xl text-lg leading-relaxed text-fog-2"
+              >
+                {project.tagline}
+              </motion.p>
 
-          {project.caseStudy.metrics && (
-            <div className="grid grid-cols-3 gap-3 border border-line bg-night-3 p-4 text-center">
-              {project.caseStudy.metrics.map((m) => (
-                <div key={m.label}>
-                  <p className="font-tight text-xl font-bold text-fog">{m.value}</p>
-                  <p className="label text-[10px] text-fog-3 mt-1">{m.label}</p>
-                </div>
-              ))}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.4, duration: 0.7, ease }}
+                className="mt-8"
+              >
+                <ProjectCover id={project.id} className="aspect-[200/90]" />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.5 }}
+                className="mt-6 flex flex-wrap gap-3"
+              >
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group inline-flex items-center gap-2 bg-fog px-4 py-2.5 text-sm font-medium text-night transition-colors hover:bg-ember hover:text-white"
+                  >
+                    Open live app <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+                  </a>
+                )}
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 text-sm font-medium text-fog transition-colors hover:border-ember"
+                >
+                  <GithubIcon className="h-4 w-4" /> Source <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+                </a>
+              </motion.div>
+
+              {project.caseStudy.metrics && (
+                <motion.dl
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.55, duration: 0.6 }}
+                  className="mt-10 grid border-l border-t border-line sm:grid-cols-3"
+                >
+                  {project.caseStudy.metrics.map((m) => (
+                    <div key={m.label} className="border-b border-r border-line p-4">
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{m.label}</dt>
+                      <dd className="mt-2 font-tight text-xl font-medium tracking-tight text-fog">{m.value}</dd>
+                    </div>
+                  ))}
+                </motion.dl>
+              )}
+
+              <div className="mt-10">
+                <Block n="01" title="Overview" delay={0.6}>
+                  {project.caseStudy.overview}
+                </Block>
+                <Block n="02" title="Problem" delay={0.66}>
+                  {project.caseStudy.problem}
+                </Block>
+                <Block n="03" title="Solution" delay={0.72}>
+                  {project.caseStudy.technicalSolution}
+                </Block>
+                <Block n="04" title="Highlights" delay={0.78}>
+                  <ul className="space-y-2.5">
+                    {project.caseStudy.keyHighlights.map((h, i) => (
+                      <li key={i} className="flex gap-3">
+                        <span className="mt-[9px] h-1 w-3 shrink-0 bg-ember" />
+                        <span>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </Block>
+                <Block n="05" title="Stack" delay={0.84}>
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((t) => (
+                      <span key={t} className="border border-line px-2.5 py-1 font-mono text-[11px] text-fog-2">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </Block>
+              </div>
             </div>
-          )}
 
-          <div className="space-y-3">
-            <h3 className="label text-ember-soft font-bold text-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-ember" />
-              Problem & Context
-            </h3>
-            <p className="text-base text-fog-2 leading-relaxed font-sans">
-              {project.caseStudy.problem}
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="label text-fog-2 font-bold text-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-ember" />
-              Technical Implementation
-            </h3>
-            <p className="text-base text-fog-2 leading-relaxed font-sans">
-              {project.caseStudy.technicalSolution}
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="label text-ember-soft font-bold text-xs flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-ember" />
-              Key Architectural Highlights
-            </h3>
-            <ul className="space-y-2.5">
-              {project.caseStudy.keyHighlights.map((highlight, idx) => (
-                <li key={idx} className="flex items-start gap-3 text-sm text-fog-2">
-                  <CheckCircle2 className="w-4 h-4 text-ember-soft shrink-0 mt-0.5" />
-                  <span>{highlight}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="pt-4 border-t border-line space-y-3">
-            <h3 className="label text-fog-3 text-xs">Technologies Deployed</h3>
-            <div className="flex flex-wrap gap-2">
-              {project.technologies.map((tech) => (
-                <span key={tech} className="label border border-line bg-night-3 px-2.5 py-1 text-fog-2 font-mono">
-                  {tech}
+            {next && onNavigate && (
+              <button
+                onClick={() => onNavigate(next)}
+                className="group flex items-center justify-between border-t border-line px-6 py-8 text-left transition-colors hover:bg-night-2 sm:px-10"
+              >
+                <span>
+                  <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
+                    <Scramble text="Next project →" />
+                  </span>
+                  <span className="mt-2 block font-tight text-3xl font-medium tracking-[-0.03em] text-fog transition-colors group-hover:text-ember-soft">
+                    {next.title}
+                  </span>
                 </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="p-6 border-t border-line bg-night-3 flex items-center justify-between text-xs font-mono text-fog-3">
-          <span>Tanmoy Chowdhury Turjo Portfolio</span>
-          <button onClick={onClose} className="hover:text-fog font-semibold">
-            Press ESC to close
-          </button>
-        </div>
-      </div>
-    </div>
+                <ArrowUpRight className="h-8 w-8 text-fog-3 transition-all duration-300 group-hover:rotate-45 group-hover:text-ember" />
+              </button>
+            )}
+          </motion.aside>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
