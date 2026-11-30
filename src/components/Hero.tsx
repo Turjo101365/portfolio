@@ -51,32 +51,32 @@ const Typewriter: React.FC<{ words: string[] }> = ({ words }) => {
   return (
     <span className="font-semibold text-forest-700">
       {text}
-      <span className="ml-0.5 inline-block h-[1em] w-[3px] translate-y-[3px] animate-blink rounded-full bg-emerald-500" />
+      <span className="ml-0.5 inline-block h-[1em] w-[3px] translate-y-[3px] animate-blink rounded-full bg-red-500" />
     </span>
   );
 };
 
 const codeLines: [string, string][][] = [
   [['text-purple-300', 'const '], ['text-sky-300', 'turjo'], ['text-white/70', ' = {']],
-  [['text-white/70', '  '], ['text-emerald-300', 'role'], ['text-white/70', ': '], ['text-amber-200', "'Full-Stack & AI'"], ['text-white/70', ',']],
-  [['text-white/70', '  '], ['text-emerald-300', 'base'], ['text-white/70', ': '], ['text-amber-200', "'Dhaka, BD'"], ['text-white/70', ',']],
-  [['text-white/70', '  '], ['text-emerald-300', 'studies'], ['text-white/70', ': '], ['text-amber-200', "'CSE @ AUST'"], ['text-white/70', ',']],
-  [['text-white/70', '  '], ['text-emerald-300', 'stack'], ['text-white/70', ': ['], ['text-amber-200', "'TS'"], ['text-white/70', ', '], ['text-amber-200', "'Py'"], ['text-white/70', ', '], ['text-amber-200', "'C#'"], ['text-white/70', '],']],
-  [['text-white/70', '  '], ['text-emerald-300', 'loves'], ['text-white/70', ': ['], ['text-amber-200', "'graphs'"], ['text-white/70', ', '], ['text-amber-200', "'LP'"], ['text-white/70', ', '], ['text-amber-200', "'LLMs'"], ['text-white/70', '],']],
-  [['text-white/70', '  '], ['text-emerald-300', 'shipping'], ['text-white/70', ': '], ['text-purple-300', 'true'], ['text-white/70', ',']],
+  [['text-white/70', '  '], ['text-red-300', 'role'], ['text-white/70', ': '], ['text-amber-200', "'Full-Stack & AI'"], ['text-white/70', ',']],
+  [['text-white/70', '  '], ['text-red-300', 'base'], ['text-white/70', ': '], ['text-amber-200', "'Dhaka, BD'"], ['text-white/70', ',']],
+  [['text-white/70', '  '], ['text-red-300', 'studies'], ['text-white/70', ': '], ['text-amber-200', "'CSE @ AUST'"], ['text-white/70', ',']],
+  [['text-white/70', '  '], ['text-red-300', 'stack'], ['text-white/70', ': ['], ['text-amber-200', "'TS'"], ['text-white/70', ', '], ['text-amber-200', "'Py'"], ['text-white/70', ', '], ['text-amber-200', "'C#'"], ['text-white/70', '],']],
+  [['text-white/70', '  '], ['text-red-300', 'loves'], ['text-white/70', ': ['], ['text-amber-200', "'graphs'"], ['text-white/70', ', '], ['text-amber-200', "'LP'"], ['text-white/70', ', '], ['text-amber-200', "'LLMs'"], ['text-white/70', '],']],
+  [['text-white/70', '  '], ['text-red-300', 'shipping'], ['text-white/70', ': '], ['text-purple-300', 'true'], ['text-white/70', ',']],
   [['text-white/70', '};']],
 ];
 
 const CodeCard: React.FC = () => (
-  <TiltCard className="shadow-2xl shadow-forest-900/25" glow="rgba(16,185,129,0.18)" max={9}>
-    <div className="relative z-10 bg-gradient-to-br from-[#0b1f14] via-[#0d2618] to-[#102e1d] text-[13px]">
+  <TiltCard className="shadow-2xl shadow-forest-900/25" glow="rgba(239,68,68,0.18)" max={9}>
+    <div className="relative z-10 bg-gradient-to-br from-[#1a0a0c] via-[#220c0f] to-[#2a0f12] text-[13px]">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
         <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
         <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
         <span className="h-3 w-3 rounded-full bg-[#28c840]" />
         <span className="ml-3 font-mono text-[11px] text-white/40">turjo.config.ts</span>
-        <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] text-emerald-400">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" /> live
+        <span className="ml-auto flex items-center gap-1.5 font-mono text-[10px] text-red-400">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-400" /> live
         </span>
       </div>
       <pre className="overflow-hidden px-5 py-5 font-mono leading-7">
@@ -103,8 +103,8 @@ const CodeCard: React.FC = () => (
           className="mt-1 whitespace-pre text-white/50"
         >
           <span className="mr-4 select-none text-white/20">9</span>
-          <span className="text-emerald-400">❯</span> npm run ship
-          <span className="ml-1 inline-block h-4 w-2 translate-y-[3px] animate-blink bg-emerald-400" />
+          <span className="text-red-400">❯</span> npm run ship
+          <span className="ml-1 inline-block h-4 w-2 translate-y-[3px] animate-blink bg-red-400" />
         </motion.div>
       </pre>
     </div>
@@ -150,9 +150,9 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
       {/* ── Animated background (full-bleed) ── */}
       <div aria-hidden="true" className="pointer-events-none absolute -top-28 bottom-0 left-1/2 w-screen -translate-x-1/2 overflow-hidden">
         <div className="aurora absolute inset-0" />
-        <div className="blob absolute -left-32 -top-10 h-[460px] w-[460px] rounded-full bg-emerald-300/30 blur-3xl" />
-        <div className="blob blob-2 absolute -right-24 top-24 h-[420px] w-[420px] rounded-full bg-teal-200/40 blur-3xl" />
-        <div className="blob blob-3 absolute bottom-0 left-1/3 h-[380px] w-[380px] rounded-full bg-lime-200/40 blur-3xl" />
+        <div className="blob absolute -left-32 -top-10 h-[460px] w-[460px] rounded-full bg-red-300/30 blur-3xl" />
+        <div className="blob blob-2 absolute -right-24 top-24 h-[420px] w-[420px] rounded-full bg-rose-200/40 blur-3xl" />
+        <div className="blob blob-3 absolute bottom-0 left-1/3 h-[380px] w-[380px] rounded-full bg-orange-200/40 blur-3xl" />
         <div className="grid-field absolute inset-0 opacity-40" />
         <NetworkCanvas className="absolute inset-0 h-full w-full" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
@@ -231,8 +231,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
               </span>
               <span className="label flex items-center gap-2 rounded-md border border-rule bg-white/90 px-3 py-1.5 text-ink-2 shadow-sm backdrop-blur">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-600" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-red-600" />
                 </span>
                 Available for software & AI engineering
               </span>
@@ -266,7 +266,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
               <Magnetic>
                 <a
                   href="#work"
-                  className="btn-shine group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#1c3c18] via-[#2e5d26] to-[#0f766e] bg-[length:200%_100%] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-emerald-950/20 transition-[background-position,box-shadow] duration-500 hover:bg-[position:100%_0] hover:shadow-xl hover:shadow-emerald-900/30"
+                  className="btn-shine group relative inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-full bg-gradient-to-r from-[#7f1d1d] via-[#b91c1c] to-[#e11d48] bg-[length:200%_100%] px-7 py-3.5 text-sm font-semibold tracking-tight text-white shadow-lg shadow-red-950/20 transition-[background-position,box-shadow] duration-500 hover:bg-[position:100%_0] hover:shadow-xl hover:shadow-red-900/30"
                 >
                   View selected work
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -313,7 +313,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
             transition={{ delay: D + 0.2, duration: 1, ease }}
             className="relative mx-auto hidden w-full max-w-md md:block"
           >
-            <div aria-hidden="true" className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-emerald-400/30 via-teal-300/20 to-lime-300/30 blur-2xl" />
+            <div aria-hidden="true" className="absolute -inset-6 rounded-[2rem] bg-gradient-to-tr from-red-400/30 via-rose-300/20 to-orange-300/30 blur-2xl" />
             <div className="relative animate-float-slow">
               <CodeCard />
             </div>
@@ -350,7 +350,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenContact }) => {
               whileHover={{ y: -6 }}
               className="group relative overflow-hidden rounded-2xl border border-rule bg-white/80 px-5 py-5 shadow-sm backdrop-blur transition-shadow hover:shadow-xl hover:shadow-forest-900/10"
             >
-              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-forest-700 to-emerald-400 transition-transform duration-500 group-hover:scale-x-100" />
+              <span aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-forest-700 to-red-400 transition-transform duration-500 group-hover:scale-x-100" />
               <p className="font-display text-4xl font-bold text-ink sm:text-5xl">
                 <CountUp to={s.value} />
               </p>

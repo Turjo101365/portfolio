@@ -8,7 +8,7 @@ export const AboutSection: React.FC = () => {
       <SectionHeading
         index="06"
         title="Engineering approach"
-        color="#2E5D26"
+        color="#B91C1C"
         className="mb-12"
         aside={
           <>
@@ -45,7 +45,7 @@ export const AboutSection: React.FC = () => {
               <h4 className="font-display text-lg font-bold text-ink mb-1">Active Roles</h4>
               <p className="text-sm font-medium text-ink-2">Full-Stack & AI Systems Engineering</p>
               <p className="text-xs text-ink-3 mt-1 font-mono">Backend Architecture · Model Quantization · Optimization</p>
-              <p className="text-xs text-emerald-700 mt-2 font-mono"><span className="inline-block animate-pulse">●</span> Open for Engineering Roles</p>
+              <p className="text-xs text-red-700 mt-2 font-mono"><span className="inline-block animate-pulse">●</span> Open for Engineering Roles</p>
             </StaggerItem>
           </Stagger>
         </Reveal>

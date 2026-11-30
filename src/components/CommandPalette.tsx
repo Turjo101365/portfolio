@@ -145,17 +145,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   >
                     <div>
                       <div className="flex items-center gap-2 mb-0.5">
-                        <span className="label bg-[#EEF6ED] text-[#2E5D26] px-1.5 py-0.5 text-[10px] font-mono border border-[#DBE6D6]">
+                        <span className="label bg-[#FEF2F2] text-[#B91C1C] px-1.5 py-0.5 text-[10px] font-mono border border-[#EEDCDC]">
                           {res.status}
                         </span>
                         <span className="text-[10px] text-ink-3 font-mono">{res.venue}</span>
                       </div>
-                      <p className="font-display text-sm font-bold text-ink group-hover:text-[#2E5D26]">
+                      <p className="font-display text-sm font-bold text-ink group-hover:text-[#B91C1C]">
                         {res.title}
                       </p>
                       <p className="text-xs text-ink-3 line-clamp-1">{res.subtitle}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-ink-3 group-hover:text-[#2E5D26] group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
+                    <ArrowRight className="w-4 h-4 text-ink-3 group-hover:text-[#B91C1C] group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
                   </button>
                 ))}
               </div>

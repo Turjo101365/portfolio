@@ -11,7 +11,7 @@ interface SelectedWorkProps {
 
 export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onOpenCaseStudy }) => {
   return (
-    <section id="work" className="relative border-t border-rule py-16 sm:py-24">
+    <section id="work" className="relative py-16 sm:py-24">
       <SectionHeading
         index="01"
         title="Selected work"
@@ -24,6 +24,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onOpenCase
             project={projects[0]}
             onOpenCaseStudy={onOpenCaseStudy}
             isFeatured={true}
+            index={0}
           />
         </Reveal>
 
@@ -33,6 +34,7 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ projects, onOpenCase
               project={project}
               onOpenCaseStudy={onOpenCaseStudy}
               isFeatured={false}
+              index={i + 1}
             />
           </Reveal>
         ))}
