@@ -197,7 +197,7 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     technologies: ['YOLOv8n (fine-tuned)', 'YOLO-World', 'FastAPI', 'Python', 'Laravel 10', 'React 19', 'Tailwind 4', 'PWA', 'Docker'],
     liveUrl: 'https://fridgemama.vercel.app',
     screenshot: '/shots/fridgemama.webp',
-    githubUrl: 'https://github.com/fairuz-anadi/leftover-chef',
+    githubUrl: 'https://github.com/Turjo101365/leftover-chef',
     isLive: true,
     badgeLabel: 'Team project · Vision AI',
     caseStudy: {
