@@ -85,12 +85,12 @@ export const Live: React.FC = () => (
                 </span>
                 <span className="mt-1 block pl-7 font-mono text-[11px] text-fog-3">{host(d.url)}</span>
                 <span className="mt-2 flex flex-wrap items-center gap-x-3 pl-7 font-mono text-[11px] text-fog-2 md:hidden">
-                  {d.platform} · {d.latency}
+                  {d.platform} · {d.latency ?? '—'}
                   <Pulse delay={i * 0.35} />
                 </span>
               </span>
               <span className="hidden font-mono text-[11px] text-fog-2 md:block">{d.platform}</span>
-              <span className="hidden font-mono text-[11px] text-fog-2 md:block">{d.latency}</span>
+              <span className="hidden font-mono text-[11px] text-fog-2 md:block">{d.latency ?? '—'}</span>
               <span className="hidden md:block">
                 <Pulse delay={i * 0.35} />
               </span>
