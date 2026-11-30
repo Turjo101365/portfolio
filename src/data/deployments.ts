@@ -23,6 +23,16 @@ export const deployments: Deployment[] = [
     accent: 'amber'
   },
   {
+    id: 'agentwallet',
+    title: 'RELAY · AgentWallet',
+    description: 'Read-only on-chain evidence for an AI treasury agent on Ethereum Sepolia.',
+    url: 'https://agentwallet-judge.vercel.app/evidence',
+    githubUrl: 'https://github.com/Turjo101365/AgentWallet',
+    platform: 'Vercel + Sepolia',
+    status: 'Operational',
+    accent: 'teal'
+  },
+  {
     id: 'gridwise',
     title: 'GridWise Dispatch API',
     description: 'LLM semantic directive parser and SciPy HiGHS linear programming campus microgrid optimization service.',
