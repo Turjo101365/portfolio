@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { Label, Rule, Plus } from './Section';
+import { Magnetic } from './Magnetic';
+import { Scramble } from './Scramble';
 
 const EMAIL = 'turjo5892@gmail.com';
 
@@ -39,6 +41,7 @@ export const Contact: React.FC = () => {
                 collaborations — especially around distributed systems, graph optimization or LLM evaluation.
               </p>
               <div className="flex flex-wrap items-center gap-3">
+                <Magnetic>
                 <a
                   href={`mailto:${EMAIL}`}
                   className="group inline-flex items-center gap-2 bg-fog px-5 py-3 text-sm font-medium text-night transition-colors hover:bg-ember hover:text-white"
@@ -46,6 +49,7 @@ export const Contact: React.FC = () => {
                   Get in touch
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
+                </Magnetic>
                 <button
                   onClick={copy}
                   className="inline-flex items-center gap-2 border border-line-strong px-4 py-3 font-mono text-xs text-fog-2 transition-colors hover:border-ember hover:text-fog"
@@ -64,7 +68,7 @@ export const Contact: React.FC = () => {
                 ['Email', `mailto:${EMAIL}`],
               ].map(([n, h]) => (
                 <a key={n} href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-fog-2 transition-colors hover:text-ember-soft">
-                  [ {n} ]
+                  [ <Scramble text={n} onView={false} /> ]
                 </a>
               ))}
             </div>
