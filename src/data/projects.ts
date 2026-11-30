@@ -187,6 +187,39 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     }
   },
   {
+    id: 'fridgemama',
+    title: 'FridgeMama (Leftover Chef)',
+    tagline: 'Smart fridge companion — detect, track and cook before it spoils',
+    summary: 'Photograph the inside of your fridge and a YOLO vision model names what is in it; the app estimates shelf life, warns before food spoils, and ranks recipes by what you already own — in Bangla and English, running entirely on the laptop with no cloud.',
+    category: 'Computer Vision · Full-Stack',
+    year: '2026',
+    accent: 'purple',
+    technologies: ['YOLOv8n (fine-tuned)', 'YOLO-World', 'FastAPI', 'Python', 'Laravel 10', 'React 19', 'Tailwind 4', 'PWA', 'Docker'],
+    liveUrl: 'https://fridgemama.vercel.app',
+    screenshot: '/shots/fridgemama.webp',
+    githubUrl: 'https://github.com/fairuz-anadi/leftover-chef',
+    isLive: true,
+    badgeLabel: 'Team project · Vision AI',
+    caseStudy: {
+      overview: 'A team project (Easteak Ahmed, Saleh Mahmud Sami, Fairuz Anadi and me) that closes the whole loop: detect → track → warn → cook → measure waste saved. My part was the vision sidecar: integrating our fine-tuned YOLOv8n checkpoint (best.pt), mapping its predictions to the app’s ingredient catalogue, and adding Adminer to the dev stack. The public site is an online preview — fully clickable, with the detector replaced by a recording.',
+      problem: 'People stand in front of the fridge unsure what to cook, while food quietly expires at the back. Expiry-tracker apps make you type every item and date, so they are abandoned within a week — the camera should do the logging.',
+      technicalSolution: 'A React 19 + Tailwind 4 front end talks to a Laravel 10 API, which proxies images to a stateless FastAPI vision sidecar ("image in, boxes out"). The sidecar loads a fine-tuned 30-class YOLOv8n model first and falls back to open-vocabulary YOLO-World and then COCO weights, normalising raw labels to canonical ingredients through a vocabulary map. Laravel assigns shelf life from a food-science table, computes tiered freshness, and ranks recipes with transparent arithmetic (0.6 × match + 0.4 × urgency + a local-cuisine bonus).',
+      keyHighlights: [
+        'Fine-tuned YOLOv8n (30 food classes, ~6 MB) with automatic fallback: fine-tuned → YOLO-World → COCO',
+        'Vocabulary map that turns raw detector labels into the exact ingredient rows in the database',
+        'Auto shelf-life and tiered freshness (Fresh · Use soon · Use today) with countdown bars',
+        'Recipe ranking by match and urgency, with Bangladeshi dishes weighted up and Bengali names beside English',
+        'Runs fully offline on a laptop CPU; installable as a PWA on phones over local Wi-Fi',
+        'Fast-forward-a-day simulation, voice assistant and a food-waste-saved counter'
+      ],
+      metrics: [
+        { label: 'Detector', value: 'YOLOv8n · 30 classes' },
+        { label: 'Inference (CPU)', value: '~313 ms / photo' },
+        { label: 'Cloud needed', value: 'None — fully local' }
+      ]
+    }
+  },
+  {
     id: 'dna-simulator',
     title: 'Human Bio-Simulator 3D',
     tagline: 'On-device computer vision hand tracking & volumetric WebGL physiological simulation',
