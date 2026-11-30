@@ -5,6 +5,7 @@ import { projects } from '../../data/projects';
 import { Project } from '../../types';
 import { Section } from './Section';
 import { GithubIcon } from '../Icons';
+import { ProjectCover } from './ProjectCover';
 
 export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => (
   <Section
@@ -22,6 +23,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '0px 0px -60px 0px' }}
           transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+          data-cursor="Open ↗"
           className="group relative border-b border-line"
         >
           <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0 bg-night-2 transition-all duration-500 group-hover:w-full" />
@@ -62,6 +64,9 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
                   [ <GithubIcon className="h-3 w-3" /> Source ↗ ]
                 </a>
               </div>
+              <button onClick={() => onOpen(p)} className="mt-5 block w-full max-w-[260px] transition-transform duration-500 group-hover:-translate-y-1" aria-label={`Open ${p.title} case study`}>
+                <ProjectCover id={p.id} className="aspect-[200/130] transition-colors duration-500 group-hover:border-ember/60" />
+              </button>
             </div>
 
             <button
