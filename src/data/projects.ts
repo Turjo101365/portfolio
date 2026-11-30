@@ -11,6 +11,7 @@ export const projects: Project[] = [
     accent: 'crimson',
     technologies: ['Node.js', 'Express.js', 'React 18', 'Three.js', 'Leaflet GIS', 'MySQL 8', 'Redis', 'Zod', 'JWT'],
     liveUrl: 'https://frontend-nine-ashen-17.vercel.app',
+    screenshot: '/shots/goli-transit.webp',
     githubUrl: 'https://github.com/Turjo101365/Goli-Transit',
     isLive: true,
     
@@ -34,6 +35,57 @@ export const projects: Project[] = [
     }
   },
   {
+    id: 'fuelguard',
+    title: 'FuelGuard',
+    tagline: 'Resilient decision-support system for fuel supply operations',
+    summary: 'A decision-support platform built for the BUP CSE Fest 2026 hackathon finals that watches a simulated national fuel network, forecasts demand, recommends allocations through LP / greedy / reinforcement-learning policies, and keeps a human in the loop — while staying up through simulator faults, database outages and load spikes.',
+    category: 'Full-Stack · AI Decision Systems',
+    year: '2026',
+    accent: 'amber',
+    technologies: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'PostgreSQL', 'LangGraph', 'LightGBM', 'Gymnasium RL', 'Prometheus', 'Grafana', 'k6', 'Docker'],
+    githubUrl: 'https://github.com/fairuz-anadi/bup_hampton',
+    isLive: false,
+    achievement: '🏆 Finalist · Top 20 / 600 — BUP CSE Fest 2026',
+    award: 'Finalist · Top 20 / 600 · BUP CSE Fest 2026',
+    badgeLabel: 'Hackathon · Fuel Ops AI',
+    caseStudy: {
+      overview: 'Our team\'s project for the BUP CSE Fest 2026 Software & AI Hackathon finals, where it placed in the top 20 of 600. FuelGuard runs against the organizer-provided BUP Fuel Supply Simulator (a simulated environment — it never touches real fuel infrastructure). Its operator UI — Overview, Intelligence, Simulation Lab and System Health — tells one story: what is happening, what is at risk, what the system recommends, why, and what happens if the operator acts.',
+      architectureDiagram: `official simulator ──REST + SSE──► simulator client ──► state store ──► /api/state ──► UI / intelligence
+   (never modified)       timeouts, retries,       last-good snapshot,
+                          circuit breaker,         in-transit ledger,
+                          validation               freshness per resource
+        ▲
+        │ POST /v1/allocations (idempotent)
+ allocation writer ◄── decision service ◄── human approve / modify / reject ◄── recommendation
+  pre-checks that          ├──► Postgres (decisions, policy runs; buffered when down)
+  prevent fuel loss        └──► outcome check: actual vs Twin projection
+
+Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs ─► stdout`,
+      problem: 'Fuel operators must move diesel, petrol and octane from depots to stations under shifting demand, route disruptions and strict reserve rules — and the decision tooling itself has to keep working when its data source times out, returns bad data or goes down.',
+      technicalSolution: 'A FastAPI backend wraps the simulator with timeouts, jittered retries, a circuit breaker, validation and a last-known-good state store. Each tick a decision engine runs detect → forecast (LightGBM) → risk → LP / greedy optimisation → digital-twin projection, with an RL agent acting only as a candidate generator behind deterministic guardrails. Recommendations go through a confidence gate and human approve / modify / reject, are written with idempotency keys and pre-checks that block fuel-destroying shipments, and are verified against the twin afterwards. A LangGraph copilot and a RAG knowledge base explain decisions; Prometheus, Grafana and k6 cover observability and load testing.',
+      keyHighlights: [
+        'Resilient simulator client: retries, circuit breaker, stale-data marking and validation with a last-good snapshot',
+        'Decision engine: detect → forecast → risk → LP / greedy → digital-twin projection, plus a Policy Gauntlet comparing policies on every crisis scenario',
+        'Safety-first RL: 58-dim Gymnasium environment, 25 discrete actions, reward that enforces the 10% depot reserve — never dispatches autonomously',
+        'Human-in-the-loop approvals with confidence gate, autonomy modes, idempotent writes and pre-checks that block shipments that would destroy fuel',
+        'LangGraph copilot with faithfulness checks and a RAG knowledge base of policies, specs and historical reports',
+        'Chaos Lab, Prometheus alerts, Grafana dashboards, k6 load tests and a CI pipeline with smoke tests including a database outage',
+        'Snapshot cache shields the simulator: at 600 simulated operators the simulator stayed at 12–15% CPU',
+        'Fixed the submit path under load: approve → PENDING allocation went from p95 1.55 s to p95 483 ms',
+        'Policy Gauntlet reports results honestly — including the crisis scenarios where the LP policy lost to a naive rule',
+        'Fail-closed operator-key auth on every write; mock-first UI that keeps the last snapshot and pauses approvals if the backend drops'
+      ],
+      metrics: [
+        { label: 'Hackathon result', value: 'Top 20 / 600' },
+        { label: 'Read throughput @ 600 VUs', value: '594 req/s · 0% errors' },
+        { label: 'Operator errors @ 25% sim faults', value: '0 / 7,913 req' },
+        { label: 'Approve → submitted (p95)', value: '1.55 s → 483 ms' },
+        { label: 'Crisis scenarios in Gauntlet', value: '10' },
+        { label: 'RL environment', value: '58-dim · 25 actions' }
+      ]
+    }
+  },
+  {
     id: 'gridwise',
     title: 'GridWise',
     tagline: 'Plain-English operator directives translated into provably optimal microgrid schedules',
@@ -43,6 +95,7 @@ export const projects: Project[] = [
     accent: 'amber',
     technologies: ['Python 3.12', 'FastAPI', 'SciPy (HiGHS LP)', 'NumPy', 'Pydantic v2', 'OpenAI', 'Groq', 'React 19', 'TypeScript', 'Docker'],
     liveUrl: 'https://gridwise-hampton.onrender.com',
+    screenshot: '/shots/gridwise.webp',
     githubUrl: 'https://github.com/fairuz-anadi/gridWise',
     isLive: true,
     achievement: '🚀 BUP CSE Fest 2026 Software & AI Hackathon',
@@ -75,6 +128,7 @@ export const projects: Project[] = [
     accent: 'indigo',
     technologies: ['TypeScript 5.5', 'Node.js', 'Express', 'React 18', 'Prisma ORM', 'MySQL 8', 'Ollama', 'Docker Compose', 'Chart.js'],
     liveUrl: 'https://acadiq-platform.onrender.com',
+    screenshot: '/shots/acadiq.webp',
     githubUrl: 'https://github.com/Turjo101365/AcadIQ',
     isLive: true,
     achievement: '🚀 AUST CSE Carnival AI Build Hackathon',
@@ -107,6 +161,7 @@ export const projects: Project[] = [
     accent: 'teal',
     technologies: ['C# 12', '.NET 8', 'ASP.NET Core MVC', 'SQL Server 2022', 'Dapper', 'Entity Framework Core', 'Docker', 'Tailwind CSS', 'GitHub Actions'],
     liveUrl: 'https://mela.runasp.net',
+    screenshot: '/shots/mela.webp',
     githubUrl: 'https://github.com/Turjo101365/MELA',
     isLive: true,
     achievement: '🏛️ High-Throughput Relational Architecture Showcase',
@@ -139,6 +194,7 @@ export const projects: Project[] = [
     accent: 'purple',
     technologies: ['JavaScript', 'Three.js (WebGL 2.0)', 'MediaPipe Vision (WASM)', 'React 18', 'Ollama LLM', 'Tailwind CSS', 'WebAssembly'],
     liveUrl: 'https://human-bio-simulator-dna.onrender.com',
+    screenshot: '/shots/dna-simulator.webp',
     githubUrl: 'https://github.com/Turjo101365/DNA',
     isLive: true,
     achievement: '🧬 Zero-Cloud Vision & Shader Architecture',
@@ -173,6 +229,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/Turjo101365/ai-chatbot-web',
     isLive: true,
     liveUrl: 'https://omnichat-ai-zqzu.onrender.com',
+    screenshot: '/shots/omnichat-ai.webp',
     achievement: '🧠 Decoupled Multi-Model Architecture',
     badgeLabel: 'LangChain · RAG Pipeline',
     caseStudy: {
