@@ -1,26 +1,27 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-/** Short branded intro screen that slides away once the page is ready. */
+const steps = ['Compiling systems', 'Solving constraints', 'Loading models', 'Ready'];
+
+/** Dark editorial intro: big counter, rolling status line, then a split wipe. */
 export const Preloader: React.FC = () => {
   const [show, setShow] = useState(true);
   const [pct, setPct] = useState(0);
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setShow(false);
       return;
     }
     document.body.style.overflow = 'hidden';
     const start = performance.now();
-    const total = 1500;
+    const total = 1450;
     let raf = 0;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / total);
       setPct(Math.round((1 - Math.pow(1 - p, 3)) * 100));
       if (p < 1) raf = requestAnimationFrame(tick);
-      else setTimeout(() => setShow(false), 200);
+      else setTimeout(() => setShow(false), 180);
     };
     raf = requestAnimationFrame(tick);
     return () => {
@@ -33,48 +34,49 @@ export const Preloader: React.FC = () => {
     if (!show) document.body.style.overflow = '';
   }, [show]);
 
+  const step = steps[Math.min(steps.length - 1, Math.floor(pct / 34))];
+
   return (
     <AnimatePresence>
       {show && (
-        <motion.div
-          key="preloader"
-          className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-gradient-to-br from-[#180405] via-[#2b0a0c] to-[#3a1216] text-white"
-          exit={{ clipPath: 'inset(0 0 100% 0)' }}
-          initial={{ clipPath: 'inset(0 0 0% 0)' }}
-          transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-        >
+        <motion.div key="pre" className="fixed inset-0 z-[200]" exit={{ opacity: 1 }} transition={{ duration: 0.9 }}>
+          {/* two shutters that split apart on exit */}
           <motion.div
-            initial={{ scale: 0.4, rotate: -90, opacity: 0 }}
-            animate={{ scale: 1, rotate: 0, opacity: 1 }}
-            transition={{ type: 'spring', stiffness: 160, damping: 14 }}
-            className="relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-tr from-red-500 to-red-400 text-4xl font-black text-[#180405] shadow-[0_0_60px_rgba(239,68,68,0.5)]"
+            className="absolute inset-x-0 top-0 h-1/2 bg-night"
+            exit={{ y: '-100%' }}
+            transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+          />
+          <motion.div
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-night"
+            exit={{ y: '100%' }}
+            transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
+          />
+          <motion.div
+            className="absolute inset-0 flex flex-col justify-between p-6 sm:p-10"
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
           >
-            T
-            <motion.span
-              className="absolute inset-0 rounded-3xl border-2 border-red-300"
-              animate={{ scale: [1, 1.6], opacity: [0.8, 0] }}
-              transition={{ duration: 1.2, repeat: Infinity, ease: 'easeOut' }}
-            />
+            <div className="flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
+              <span>
+                <span className="text-ember-soft">TT/</span> Tanmoy Chowdhury Turjo
+              </span>
+              <span>Dhaka · BD</span>
+            </div>
+
+            <div className="h-px w-full bg-line">
+              <div className="h-px bg-ember shadow-[0_0_12px_#ef4444]" style={{ width: `${pct}%` }} />
+            </div>
+
+            <div className="flex items-end justify-between">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-fog-2">
+                <span className="text-ember">❯</span> {step}
+                <span className="animate-blink text-ember">_</span>
+              </p>
+              <p className="font-tight text-[22vw] font-medium leading-[0.8] tracking-[-0.06em] text-fog sm:text-[11rem]">
+                {String(pct).padStart(3, '0')}
+              </p>
+            </div>
           </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25, duration: 0.6 }}
-            className="mt-8 font-display text-2xl font-bold tracking-tight"
-          >
-            Tanmoy Chowdhury Turjo
-          </motion.p>
-
-          <div className="mt-6 h-[3px] w-56 overflow-hidden rounded-full bg-white/10">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-red-400 to-red-300"
-              style={{ width: `${pct}%` }}
-            />
-          </div>
-          <p className="mt-3 font-mono text-xs tracking-widest text-red-300/80">
-            {String(pct).padStart(3, '0')}%
-          </p>
         </motion.div>
       )}
     </AnimatePresence>

@@ -4,8 +4,9 @@ import { Search } from 'lucide-react';
 import { Scramble } from './Scramble';
 
 const links = [
-  { id: 'work', label: 'Work' },
   { id: 'expertise', label: 'Expertise' },
+  { id: 'work', label: 'Work' },
+  { id: 'live', label: 'Live' },
   { id: 'research', label: 'Research' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
@@ -21,7 +22,7 @@ export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) =>
     const onScroll = () => {
       let cur = '';
       // walk sections in page order so the lowest one past the threshold wins
-      for (const id of ['expertise', 'work', 'research', 'about', 'contact']) {
+      for (const id of ['expertise', 'work', 'live', 'research', 'about', 'contact']) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) cur = id;
       }

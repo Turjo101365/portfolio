@@ -5,6 +5,7 @@ import { Hero } from './components/dark/Hero';
 import { Expertise } from './components/dark/Expertise';
 import { Work } from './components/dark/Work';
 import { Research } from './components/dark/Research';
+import { Live } from './components/dark/Live';
 import { Achievements } from './components/dark/Achievements';
 import { Toolbox } from './components/dark/Toolbox';
 import { About } from './components/dark/About';
@@ -31,6 +32,7 @@ export const App: React.FC = () => {
           <Hero />
           <Expertise />
           <Work onOpen={setSelectedProject} />
+          <Live />
           <Research />
           <Achievements />
           <Toolbox />
