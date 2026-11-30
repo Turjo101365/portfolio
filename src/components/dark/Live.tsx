@@ -75,7 +75,7 @@ export const Live: React.FC = () => (
               target="_blank"
               rel="noreferrer"
               data-cursor="Launch ↗"
-              className="group grid gap-2 border-b border-line px-5 py-5 transition-colors last:border-0 hover:bg-night-3 md:grid-cols-[1.4fr_1fr_0.6fr_auto_auto] md:items-center md:gap-6"
+              className="group relative grid gap-2 border-b border-line px-5 py-5 transition-colors last:border-0 hover:bg-night-3 md:grid-cols-[1.4fr_1fr_0.6fr_auto_auto] md:items-center md:gap-6"
             >
               <span>
                 <span className="flex items-center gap-3">
@@ -83,13 +83,17 @@ export const Live: React.FC = () => (
                   <span className="font-tight text-lg font-medium tracking-tight text-fog transition-colors group-hover:text-ember-soft">{d.title}</span>
                 </span>
                 <span className="mt-1 block pl-7 font-mono text-[11px] text-fog-3">{host(d.url)}</span>
+                <span className="mt-2 flex flex-wrap items-center gap-x-3 pl-7 font-mono text-[11px] text-fog-2 md:hidden">
+                  {d.platform} · {d.latency}
+                  <Pulse delay={i * 0.35} />
+                </span>
               </span>
-              <span className="pl-7 font-mono text-[11px] text-fog-2 md:pl-0">{d.platform}</span>
-              <span className="pl-7 font-mono text-[11px] text-fog-2 md:pl-0">{d.latency}</span>
-              <span className="pl-7 md:pl-0">
+              <span className="hidden font-mono text-[11px] text-fog-2 md:block">{d.platform}</span>
+              <span className="hidden font-mono text-[11px] text-fog-2 md:block">{d.latency}</span>
+              <span className="hidden md:block">
                 <Pulse delay={i * 0.35} />
               </span>
-              <span className="flex w-16 justify-end pl-7 md:pl-0">
+              <span className="absolute right-5 top-5 flex justify-end md:static md:w-16">
                 <span className="flex h-9 w-9 items-center justify-center border border-line text-fog-2 transition-all duration-300 group-hover:border-ember group-hover:bg-ember group-hover:text-white">
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
                 </span>

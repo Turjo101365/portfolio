@@ -1,6 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Trophy, Medal, FlaskConical, Layers } from 'lucide-react';
 import { awards } from '../../data/awards';
+
+const icons = [Trophy, Medal, FlaskConical, Layers];
 import { Section } from './Section';
 
 export const Achievements: React.FC = () => (
@@ -18,7 +21,21 @@ export const Achievements: React.FC = () => (
             className="group relative flex min-h-[230px] flex-col overflow-hidden border-b border-r border-line p-6 sm:p-8"
           >
             <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-ember/[0.07] transition-transform duration-700 ease-out group-hover:translate-y-0" />
-            <span className="relative font-mono text-[11px] text-fog-3">[ 0{i + 1} ]</span>
+            <div className="relative flex items-start justify-between">
+              <span className="font-mono text-[11px] text-fog-3">[ 0{i + 1} ]</span>
+              <span className="relative flex h-16 w-16 items-center justify-center">
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute inset-0 rounded-full border border-dashed border-line-strong transition-colors duration-500 group-hover:border-ember"
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 18 + i * 3, repeat: Infinity, ease: 'linear' }}
+                />
+                <span className="absolute inset-2 rounded-full bg-night-3 transition-colors duration-500 group-hover:bg-ember/15" />
+                {React.createElement(icons[i % icons.length], {
+                  className: 'relative h-5 w-5 text-fog-2 transition-all duration-500 group-hover:scale-110 group-hover:text-ember',
+                })}
+              </span>
+            </div>
             <motion.p
               initial={{ y: 30, opacity: 0 }}
               whileInView={{ y: 0, opacity: 1 }}

@@ -38,7 +38,7 @@ export const Label: React.FC<{ index: string; name: string; className?: string }
 const Word: React.FC<{ progress: MotionValue<number>; range: [number, number]; children: string }> = ({ progress, range, children }) => {
   const opacity = useTransform(progress, range, [0.18, 1]);
   return (
-    <motion.span style={{ opacity }} className="inline-block">
+    <motion.span style={{ opacity }} className="inline-block transition-colors duration-300 hover:text-ember-soft">
       {children}&nbsp;
     </motion.span>
   );
