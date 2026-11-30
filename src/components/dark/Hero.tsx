@@ -118,6 +118,8 @@ export const Hero: React.FC = () => (
             <HalftoneOrb className="rounded-full" />
           </div>
           <p className="mt-5 text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3">
+            <span className="text-ember-soft">[ Hover / tap to reveal ]</span>
+            <br />
             Based in Dhaka · CSE @ AUST
             <br />
             Building at the intersection of systems &amp; AI
