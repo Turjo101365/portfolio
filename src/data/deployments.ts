@@ -54,5 +54,15 @@ export const deployments: Deployment[] = [
     status: 'Operational',
     latency: '55ms',
     accent: 'purple'
+  },
+  {
+    id: 'electromart',
+    title: 'ElectroMart Store',
+    description: 'Bilingual electronics storefront with an Express + PostgreSQL order API.',
+    url: 'https://electromart700.onrender.com',
+    githubUrl: 'https://github.com/Turjo101365/Electromart',
+    platform: 'Render (DB + API + Web)',
+    status: 'Operational',
+    accent: 'crimson'
   }
 ];
