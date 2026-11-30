@@ -21,10 +21,10 @@ export const BackToTop: React.FC = () => {
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
-          className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-forest-700 shadow-lg shadow-forest-900/15 backdrop-blur"
+          className="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-night-2/90 text-ember-soft shadow-lg shadow-black/40 backdrop-blur"
         >
           <svg className="absolute inset-0 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
-            <circle cx="24" cy="24" r="21" fill="none" stroke="#f4f4f5" strokeWidth="3" />
+            <circle cx="24" cy="24" r="21" fill="none" stroke="#2b2927" strokeWidth="3" />
             <motion.circle
               cx="24"
               cy="24"

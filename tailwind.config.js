@@ -7,6 +7,10 @@ export default {
   theme: {
     extend: {
       colors: {
+        night: { DEFAULT: '#131211', 2: '#1a1918', 3: '#22201f' },
+        line: { DEFAULT: '#2b2927', strong: '#3a3734' },
+        fog: { DEFAULT: '#ecebe9', 2: '#a9a5a0', 3: '#6e6a65' },
+        ember: { DEFAULT: '#ef4444', soft: '#f87171', deep: '#b91c1c' },
         background: '#FAFAFA',
         paper: '#F4F4F5',
         ink: {
@@ -63,6 +67,7 @@ export default {
       },
       fontFamily: {
         display: ['Fraunces', 'Georgia', 'serif'],
+        tight: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
