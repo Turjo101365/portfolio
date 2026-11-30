@@ -26,6 +26,7 @@ const Pulse: React.FC<{ delay: number }> = ({ delay }) => (
 export const Live: React.FC = () => (
   <Section
     id="live"
+    grid="12% 15%"
     index="03"
     name="Live"
     title="Don't take my word for it — open them yourself."
