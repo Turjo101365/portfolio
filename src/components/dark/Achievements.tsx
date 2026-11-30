@@ -55,6 +55,17 @@ export const Achievements: React.FC = () => (
           </motion.div>
         );
       })}
+      {awards.length % 2 === 1 && (
+        <div className="relative hidden min-h-[230px] flex-col border-b border-r border-line p-6 sm:flex sm:p-8">
+          <span className="font-mono text-[11px] text-fog-3">[ 0{awards.length + 1} ]</span>
+          <p className="mt-auto pt-10 font-tight text-4xl font-medium uppercase leading-[0.95] tracking-[-0.04em] text-line-strong sm:text-5xl">
+            Next
+            <br />
+            loading<span className="animate-blink text-ember">_</span>
+          </p>
+          <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Still building</p>
+        </div>
+      )}
     </div>
   </Section>
 );

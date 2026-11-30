@@ -8,9 +8,13 @@ export interface Project {
   accent: 'crimson' | 'indigo' | 'teal' | 'amber' | 'purple' | 'cyan';
   technologies: string[];
   liveUrl?: string;
+  /** Real screenshot of the live site (in /public) */
+  screenshot?: string;
   githubUrl: string;
   isLive: boolean;
   achievement?: string;
+  /** Short award line shown on the work row */
+  award?: string;
   badgeLabel?: string;
   caseStudy: {
     overview: string;

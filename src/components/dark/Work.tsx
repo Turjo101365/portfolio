@@ -6,6 +6,7 @@ import { Project } from '../../types';
 import { Section } from './Section';
 import { GithubIcon } from '../Icons';
 import { ProjectCover } from './ProjectCover';
+import { BrowserShot } from './BrowserShot';
 
 export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => (
   <Section
@@ -47,6 +48,11 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
                 <span className="text-fog-3">{p.year}</span>
                 {p.badgeLabel && <span className="text-fog-3">· {p.badgeLabel}</span>}
               </div>
+              {p.award && (
+                <p className="mt-3 inline-flex items-center gap-2 border border-ember/40 bg-ember/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-soft">
+                  🏆 {p.award}
+                </p>
+              )}
             </div>
 
             <div>
@@ -64,8 +70,12 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
                   [ <GithubIcon className="h-3 w-3" /> Source ↗ ]
                 </a>
               </div>
-              <button onClick={() => onOpen(p)} className="mt-5 block w-full max-w-[260px] transition-transform duration-500 group-hover:-translate-y-1" aria-label={`Open ${p.title} case study`}>
-                <ProjectCover id={p.id} className="aspect-[200/130] transition-colors duration-500 group-hover:border-ember/60" />
+              <button onClick={() => onOpen(p)} className="mt-5 block w-full max-w-[360px] transition-transform duration-500 group-hover:-translate-y-1" aria-label={`Open ${p.title} case study`}>
+                {p.screenshot ? (
+                  <BrowserShot src={p.screenshot} url={p.liveUrl} title={p.title} className="transition-colors duration-500 group-hover:border-ember/60" />
+                ) : (
+                  <ProjectCover id={p.id} className="aspect-[200/130] transition-colors duration-500 group-hover:border-ember/60" />
+                )}
               </button>
             </div>
 
