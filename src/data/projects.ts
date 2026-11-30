@@ -45,9 +45,21 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/fairuz-anadi/bup_hampton',
     isLive: false,
     achievement: '🏆 Finalist · Top 20 / 600 — BUP CSE Fest 2026',
+    award: 'Finalist · Top 20 / 600 · BUP CSE Fest 2026',
     badgeLabel: 'Hackathon · Fuel Ops AI',
     caseStudy: {
-      overview: 'FuelGuard runs against the organizer-provided BUP Fuel Supply Simulator (a simulated environment — it never touches real fuel infrastructure). An operator UI tells one story: what is happening, what is at risk, what the system recommends, why, and what happens if the operator acts.',
+      overview: 'Our team\'s project for the BUP CSE Fest 2026 Software & AI Hackathon finals, where it placed in the top 20 of 600. FuelGuard runs against the organizer-provided BUP Fuel Supply Simulator (a simulated environment — it never touches real fuel infrastructure). Its operator UI — Overview, Intelligence, Simulation Lab and System Health — tells one story: what is happening, what is at risk, what the system recommends, why, and what happens if the operator acts.',
+      architectureDiagram: `official simulator ──REST + SSE──► simulator client ──► state store ──► /api/state ──► UI / intelligence
+   (never modified)       timeouts, retries,       last-good snapshot,
+                          circuit breaker,         in-transit ledger,
+                          validation               freshness per resource
+        ▲
+        │ POST /v1/allocations (idempotent)
+ allocation writer ◄── decision service ◄── human approve / modify / reject ◄── recommendation
+  pre-checks that          ├──► Postgres (decisions, policy runs; buffered when down)
+  prevent fuel loss        └──► outcome check: actual vs Twin projection
+
+Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs ─► stdout`,
       problem: 'Fuel operators must move diesel, petrol and octane from depots to stations under shifting demand, route disruptions and strict reserve rules — and the decision tooling itself has to keep working when its data source times out, returns bad data or goes down.',
       technicalSolution: 'A FastAPI backend wraps the simulator with timeouts, jittered retries, a circuit breaker, validation and a last-known-good state store. Each tick a decision engine runs detect → forecast (LightGBM) → risk → LP / greedy optimisation → digital-twin projection, with an RL agent acting only as a candidate generator behind deterministic guardrails. Recommendations go through a confidence gate and human approve / modify / reject, are written with idempotency keys and pre-checks that block fuel-destroying shipments, and are verified against the twin afterwards. A LangGraph copilot and a RAG knowledge base explain decisions; Prometheus, Grafana and k6 cover observability and load testing.',
       keyHighlights: [
@@ -56,12 +68,19 @@ export const projects: Project[] = [
         'Safety-first RL: 58-dim Gymnasium environment, 25 discrete actions, reward that enforces the 10% depot reserve — never dispatches autonomously',
         'Human-in-the-loop approvals with confidence gate, autonomy modes, idempotent writes and pre-checks that block shipments that would destroy fuel',
         'LangGraph copilot with faithfulness checks and a RAG knowledge base of policies, specs and historical reports',
-        'Chaos Lab, Prometheus alerts, Grafana dashboards, k6 load tests and a CI pipeline with smoke tests including a database outage'
+        'Chaos Lab, Prometheus alerts, Grafana dashboards, k6 load tests and a CI pipeline with smoke tests including a database outage',
+        'Snapshot cache shields the simulator: at 600 simulated operators the simulator stayed at 12–15% CPU',
+        'Fixed the submit path under load: approve → PENDING allocation went from p95 1.55 s to p95 483 ms',
+        'Policy Gauntlet reports results honestly — including the crisis scenarios where the LP policy lost to a naive rule',
+        'Fail-closed operator-key auth on every write; mock-first UI that keeps the last snapshot and pauses approvals if the backend drops'
       ],
       metrics: [
         { label: 'Hackathon result', value: 'Top 20 / 600' },
+        { label: 'Read throughput @ 600 VUs', value: '594 req/s · 0% errors' },
         { label: 'Operator errors @ 25% sim faults', value: '0 / 7,913 req' },
-        { label: 'RL state space', value: '58-dim · 25 actions' }
+        { label: 'Approve → submitted (p95)', value: '1.55 s → 483 ms' },
+        { label: 'Crisis scenarios in Gauntlet', value: '10' },
+        { label: 'RL environment', value: '58-dim · 25 actions' }
       ]
     }
   },

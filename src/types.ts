@@ -11,6 +11,8 @@ export interface Project {
   githubUrl: string;
   isLive: boolean;
   achievement?: string;
+  /** Short award line shown on the work row */
+  award?: string;
   badgeLabel?: string;
   caseStudy: {
     overview: string;
