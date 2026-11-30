@@ -140,21 +140,6 @@ const motifs: Record<string, React.ReactNode> = {
       })}
     </>
   ),
-  // chat bubbles routed to providers
-  'omnichat-ai': (
-    <>
-      {[
-        [20, 22, 90, RED],
-        [90, 50, 90, '#22201f'],
-        [20, 78, 70, RED],
-        [110, 104, 70, '#22201f'],
-      ].map(([x, y, w, f], i) => (
-        <rect key={i} x={x as number} y={y as number} width={w as number} height="18" rx="9" fill={f as string} stroke={DIM}>
-          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="4s" begin={`${i * 0.6}s`} repeatCount="indefinite" />
-        </rect>
-      ))}
-    </>
-  ),
 };
 
 export const ProjectCover: React.FC<{ id: string; className?: string }> = ({ id, className = '' }) => (
