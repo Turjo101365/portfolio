@@ -35,7 +35,7 @@ const disciplines: Discipline[] = [
     practices: [
       { name: 'Multi-LLM evaluation', body: 'Jury pipelines that cross-check Qwen2.5, Phi3.5 and Mistral to flag scoring discrepancies.' },
       { name: 'RAG pipelines', body: 'Zero-cloud Ollama retrieval over PDFs, and a policy knowledge base with grounded answers.' },
-      { name: 'Computer vision', body: 'YOLO ingredient detection and MediaPipe hand tracking compiled to WebAssembly.' },
+      { name: 'Computer vision', body: 'Fine-tuned YOLOv8n ingredient detection with open-vocabulary YOLO-World fallback, running on CPU.' },
       { name: 'On-device AI', body: 'Local Ollama endpoints that keep sensitive data and telemetry off the cloud.' },
     ],
   },
