@@ -254,39 +254,6 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     }
   },
   {
-    id: 'dna-simulator',
-    title: 'Human Bio-Simulator 3D',
-    tagline: 'On-device computer vision hand tracking & volumetric WebGL physiological simulation',
-    summary: 'A browser-native biomedical simulation platform integrating touchless Google MediaPipe hand gesture tracking, Three.js WebGL procedural shaders, biophysical telemetry HUD, and a local Ollama AI medical assistant in English and Bengali.',
-    category: 'Visual Computing · Edge AI',
-    year: '2026',
-    accent: 'purple',
-    technologies: ['JavaScript', 'Three.js (WebGL 2.0)', 'MediaPipe Vision (WASM)', 'React 18', 'Ollama LLM', 'Tailwind CSS', 'WebAssembly'],
-    liveUrl: 'https://human-bio-simulator-dna.onrender.com',
-    screenshot: '/shots/dna-simulator.webp',
-    githubUrl: 'https://github.com/Turjo101365/DNA',
-    isLive: true,
-    achievement: '🧬 Zero-Cloud Vision & Shader Architecture',
-    badgeLabel: 'Edge Vision · WebGL 2.0',
-    caseStudy: {
-      overview: 'Medical education and sterile surgical theaters require spatial comprehension that 2D diagrams cannot convey, but physical mice/keyboards create cross-contamination risks and cloud-based vision streaming compromises patient privacy.',
-      problem: 'Executing real-time 60 FPS 3D volumetric anatomical rendering while concurrently running 21-point hand tracking directly in consumer browsers without cloud dependencies.',
-      technicalSolution: 'Compiled Google MediaPipe Vision to WebAssembly with GPU acceleration to extract 21 hand landmarks locally. Developed a kinematic smoothing layer that transforms hand gestures into 3D camera orbital navigation, controlling 5 physiological shader models and an Ollama medical assistant.',
-      keyHighlights: [
-        'Zero-cloud privacy: MediaPipe WASM runs locally on GPU at 60 FPS directly from webcam',
-        '5 anatomical systems: 4-chamber heart, synaptic EEG brain, lungs, visceral tract, 36-bp DNA',
-        'Deterministic gesture engine with LERP inertia smoothing and tremor filtering',
-        'Real-time biophysical telemetry HUD with Latin taxonomy raycast inspection',
-        'Context-aware local Ollama AI assistant with complete bilingual English/Bangla localization'
-      ],
-      metrics: [
-        { label: 'Vision Tracking', value: '21 3D Landmarks' },
-        { label: 'Frame Rate', value: '60 FPS on GPU' },
-        { label: 'Cloud Dependencies', value: '0 (100% Offline)' }
-      ]
-    }
-  },
-  {
     id: 'electromart',
     title: 'ElectroMart',
     tagline: 'Bilingual online electronics store for Bangladesh with a real order pipeline',
