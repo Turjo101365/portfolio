@@ -118,28 +118,6 @@ const motifs: Record<string, React.ReactNode> = {
       )}
     </>
   ),
-  // DNA double helix
-  'dna-simulator': (
-    <>
-      {Array.from({ length: 18 }, (_, i) => {
-        const x = 15 + i * 10;
-        return (
-          <g key={i}>
-            <line x1={x} y1="40" x2={x} y2="90" stroke={DIM}>
-              <animate attributeName="y1" values="40;90;40" dur="3s" begin={`${-i * 0.18}s`} repeatCount="indefinite" />
-              <animate attributeName="y2" values="90;40;90" dur="3s" begin={`${-i * 0.18}s`} repeatCount="indefinite" />
-            </line>
-            <circle cx={x} r="3.2" fill={RED}>
-              <animate attributeName="cy" values="40;90;40" dur="3s" begin={`${-i * 0.18}s`} repeatCount="indefinite" />
-            </circle>
-            <circle cx={x} r="3.2" fill={FOG}>
-              <animate attributeName="cy" values="90;40;90" dur="3s" begin={`${-i * 0.18}s`} repeatCount="indefinite" />
-            </circle>
-          </g>
-        );
-      })}
-    </>
-  ),
 };
 
 export const ProjectCover: React.FC<{ id: string; className?: string }> = ({ id, className = '' }) => (
