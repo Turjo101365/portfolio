@@ -130,9 +130,10 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     year: '2026',
     accent: 'crimson',
     technologies: ['Python', 'FastAPI', 'CesiumJS', 'NASA FIRMS', 'scikit-learn', 'PyTorch (GRU)', 'Gymnasium RL', 'LangGraph', 'H3', 'MediaPipe (WASM)', 'Prometheus', 'Docker'],
+    liveUrl: 'https://earthpulse-ae81.onrender.com',
     screenshot: '/shots/earthpulse.webp',
     githubUrl: 'https://github.com/Turjo101365/EarthPulse',
-    isLive: false,
+    isLive: true,
     award: '🏆 Finalist · NASA Space Apps Challenge 2026',
     badgeLabel: 'NASA Space Apps · Finalist',
     caseStudy: {
