@@ -74,5 +74,15 @@ export const deployments: Deployment[] = [
     platform: 'Render (DB + API + Web)',
     status: 'Operational',
     accent: 'crimson'
+  },
+  {
+    id: 'agroorbit',
+    title: 'AgroOrbit Planner',
+    description: 'Bilingual crop-rotation planner and rainfall stress test for Bangladeshi farmers.',
+    url: 'https://agroorbit-ljio.onrender.com',
+    githubUrl: 'https://github.com/Turjo101365/AgroOrbit',
+    platform: 'Render (static)',
+    status: 'Operational',
+    accent: 'teal'
   }
 ];
