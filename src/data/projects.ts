@@ -163,9 +163,10 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     year: '2026',
     accent: 'teal',
     technologies: ['React 19', 'TypeScript', 'Vite', 'React Router 7', 'NASA POWER data', 'i18n (Bangla / English)', 'CSS animation'],
+    liveUrl: 'https://agroorbit-ljio.onrender.com',
     screenshot: '/shots/agroorbit.webp',
     githubUrl: 'https://github.com/Turjo101365/AgroOrbit',
-    isLive: false,
+    isLive: true,
     award: '🌱 Aethermind 2026 · BRAC University',
     badgeLabel: 'Aethermind 2026 · Team Lead',
     caseStudy: {
