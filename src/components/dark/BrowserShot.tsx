@@ -15,7 +15,7 @@ export const BrowserShot: React.FC<{ src: string; url?: string; title: string; c
       <span className="h-2 w-2 rounded-full bg-line-strong" />
       <span className="h-2 w-2 rounded-full bg-line-strong" />
       <span className="h-2 w-2 rounded-full bg-ember/80" />
-      <span className="ml-2 truncate font-mono text-[9px] text-fog-3">{host(url)}</span>
+      <span className="ml-2 truncate font-mono text-[9px] text-fog-3">{url ? host(url) : 'local demo · not deployed'}</span>
     </div>
     <div className="relative aspect-[16/10] overflow-hidden">
       <img
