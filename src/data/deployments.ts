@@ -76,6 +76,16 @@ export const deployments: Deployment[] = [
     accent: 'crimson'
   },
   {
+    id: 'earthpulse',
+    title: 'EarthPulse 3D',
+    description: 'Harmonized NASA MODIS + VIIRS wildfire hotspots on a 3D globe with ML forecasts and an AI copilot.',
+    url: 'https://earthpulse-ae81.onrender.com',
+    githubUrl: 'https://github.com/Turjo101365/EarthPulse',
+    platform: 'Render',
+    status: 'Operational',
+    accent: 'crimson'
+  },
+  {
     id: 'agroorbit',
     title: 'AgroOrbit Planner',
     description: 'Bilingual crop-rotation planner and rainfall stress test for Bangladeshi farmers.',
