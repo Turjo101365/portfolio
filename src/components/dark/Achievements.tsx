@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Trophy, Medal, FlaskConical, Layers, Globe2 } from 'lucide-react';
 import { awards } from '../../data/awards';
 
-const icons = [Trophy, Medal, FlaskConical, Layers];
 /** Awards shown as a full-width spotlight card */
 const FEATURED = new Set(['shenzhen-fintechathon-2026']);
 const slots = awards.length + awards.filter((a) => FEATURED.has(a.id)).length;
@@ -15,7 +14,7 @@ export const Achievements: React.FC = () => (
       {awards.map((a, i) => {
         const [first, ...rest] = a.position.split(' ');
         const featured = FEATURED.has(a.id);
-        const Icon = featured ? Globe2 : icons[i % icons.length];
+        const Icon = featured ? Globe2 : /finalist|top/i.test(a.position) ? Trophy : a.type === 'academic' ? (a.id.includes('research') ? FlaskConical : Layers) : Medal;
         return (
           <motion.div
             key={a.id}

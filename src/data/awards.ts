@@ -12,6 +12,26 @@ export const awards: Award[] = [
     accent: 'crimson'
   },
   {
+    id: 'nasa-space-apps-2026',
+    title: 'NASA Space Apps Challenge',
+    event: 'NASA Space Apps Challenge 2026 · Harmonization of MODIS and VIIRS Hot Spots',
+    date: '2026',
+    position: 'Finalist',
+    project: 'EarthPulse 3D',
+    type: 'hackathon',
+    accent: 'crimson'
+  },
+  {
+    id: 'aethermind-2026',
+    title: 'Aethermind 2026',
+    event: 'Aethermind 2026 · BRAC University',
+    date: '2026',
+    position: 'Team Lead',
+    project: 'AgroOrbit',
+    type: 'hackathon',
+    accent: 'teal'
+  },
+  {
     id: 'bup-cse-fest-2026',
     title: 'Hackathon Finalist & Showcase',
     event: 'BUP CSE Fest 2026 Software & AI Hackathon',

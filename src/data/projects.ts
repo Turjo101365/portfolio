@@ -122,6 +122,72 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     }
   },
   {
+    id: 'earthpulse',
+    title: 'EarthPulse 3D',
+    tagline: 'Harmonizing NASA MODIS & VIIRS fire hotspots into one wildfire intelligence platform',
+    summary: 'Built for the NASA Space Apps Challenge 2026 (Harmonization of MODIS and VIIRS Hot Spots), where it was a finalist. EarthPulse ingests NASA FIRMS near-real-time fire detections from Terra, Aqua, Suomi-NPP and NOAA-20/21, links the two sensor families into single fire events, and layers ML forecasting, anomaly detection, RL response planning and a multi-agent AI copilot on a 3D CesiumJS globe.',
+    category: 'Earth Observation · AI',
+    year: '2026',
+    accent: 'crimson',
+    technologies: ['Python', 'FastAPI', 'CesiumJS', 'NASA FIRMS', 'scikit-learn', 'PyTorch (GRU)', 'Gymnasium RL', 'LangGraph', 'H3', 'MediaPipe (WASM)', 'Prometheus', 'Docker'],
+    screenshot: '/shots/earthpulse.webp',
+    githubUrl: 'https://github.com/Turjo101365/EarthPulse',
+    isLive: false,
+    award: '🏆 Finalist · NASA Space Apps Challenge 2026',
+    badgeLabel: 'NASA Space Apps · Finalist',
+    caseStudy: {
+      overview: 'EarthPulse was our project for the NASA Space Apps Challenge 2026, challenge “Harmonization of MODIS and VIIRS Hot Spots”, and reached the finals. The core deliverable is a harmonized burning-activity calendar; on top of it sit ML, reinforcement-learning and agentic-AI layers, all shown on a camera-driven 3D globe with an Overview, a Fire Intel dashboard and Earth Impact, Architecture and RL pages in English and Bangla.',
+      problem: 'MODIS and VIIRS see the same fires at different resolutions, times and footprints, so their hotspot feeds disagree and double-count. Hundreds of thousands of raw points also overwhelm a browser globe.',
+      technicalSolution: 'A footprint-aware matcher links every VIIRS pixel to the MODIS pixel whose footprint contains it (distance and ±120-minute time window), never dropping an observation, and fits an FRP calibration on matched pairs. The FastAPI backend re-downloads the FIRMS 24-hour and 7-day feeds on a schedule, builds daily, monthly and hour-of-day calendars, and serves viewport-bounded queries with altitude-driven level-of-detail clustering to CesiumJS. A Random Forest classifies hotspots, a GRU forecasts next-24-hour activity per H3 region, an Isolation Forest flags unusual cell-days, DQN/PPO agents plan fire-team response in a Gymnasium environment, and a LangGraph supervisor with satellite, prediction, RL and research agents writes evidence-based reports.',
+      keyHighlights: [
+        'Footprint-aware MODIS ↔ VIIRS matcher: precision 0.996, recall 0.998 on a controlled benchmark',
+        'Live 24 h harmonization: 122,522 detections → 64,762 fire events (measured 25 Nov – 2 Dec 2026)',
+        'Random Forest hotspot classifier (vegetation-fire F1 0.95) and GRU 24 h forecaster that beats persistence',
+        'RL fire-response planning: PPO / DQN match the strongest heuristic and beat FIFO and random by ~35%',
+        'LangGraph multi-agent copilot that also works without an LLM key (evidence-only reports)',
+        'Camera-driven 3D globe with LOD clustering, 2D GIS view and MediaPipe hand-gesture navigation'
+      ],
+      metrics: [
+        { label: 'NASA Space Apps 2026', value: 'Finalist' },
+        { label: 'Matcher F1 (benchmark)', value: '0.997' },
+        { label: 'Detections harmonized (24 h)', value: '122,522' }
+      ]
+    }
+  },
+  {
+    id: 'agroorbit',
+    title: 'AgroOrbit',
+    tagline: 'Test next season before you plant it — crop-rotation planner for Bangladeshi farmers',
+    summary: 'Built by Team Last Call (which I led) for Aethermind 2026 at BRAC University. AgroOrbit lets a farmer compare crop rotations for their own field, weight what matters to them, and stress-test each plan against rainfall drops using 30 years of NASA POWER climate data — in Bangla and English.',
+    category: 'AgriTech · Frontend',
+    year: '2026',
+    accent: 'teal',
+    technologies: ['React 19', 'TypeScript', 'Vite', 'React Router 7', 'NASA POWER data', 'i18n (Bangla / English)', 'CSS animation'],
+    screenshot: '/shots/agroorbit.webp',
+    githubUrl: 'https://github.com/Turjo101365/AgroOrbit',
+    isLive: false,
+    award: '🌱 Aethermind 2026 · BRAC University',
+    badgeLabel: 'Aethermind 2026 · Team Lead',
+    caseStudy: {
+      overview: 'AgroOrbit is Team Last Call’s entry for Aethermind 2026, hosted by BRAC University. I led the team (with Prottoy Saha Dip, S.M. Sao Mio Rashid Sakin and Md. Thouhidul Islam). It is a frontend prototype: rotation scores, stress drops and plots are sample values, while climate figures are real NASA POWER data for Sunamganj (25.07 N, 91.40 E, 1995–2024).',
+      problem: 'Farmers in flood- and drought-prone districts choose next season’s crops on habit, without a simple way to compare rotations or see which plan still holds up if the rain changes.',
+      technicalSolution: 'A React 19 + TypeScript single-page app with eight screens — Overview, Field, Climate, Planner, Compare, Stress test, Crop health and Ask AgroOrbit. Rotations are scored on five factors (climate, water, soil, crop fit, income) that the farmer can re-weight; a season planner places crops on a half-month calendar; the stress test shows the yield loss of each rotation under 10–40% rainfall drops and an “Adaptation Margin”; an illustrated field swipe compares the current crop with the alternative. Everything is bilingual with light and dark themes.',
+      keyHighlights: [
+        'Compare rotations on 5 weighted factors and see which one wins for your priorities',
+        'Rainfall stress test (−10% to −40%) with an Adaptation Margin for each plan',
+        'Real NASA POWER climate history (1995–2024) for the sample district',
+        'Season planner on a half-month crop calendar (Aman, Boro, Aus, mustard, mungbean, wheat)',
+        'Illustrated before/after field swipe, crop-health mock-up and scripted “Ask AgroOrbit” answers',
+        'Full Bangla / English switch with light and dark themes'
+      ],
+      metrics: [
+        { label: 'Event', value: 'Aethermind 2026 · BRAC University' },
+        { label: 'My role', value: 'Team lead' },
+        { label: 'Screens', value: '8 · Bangla / English' }
+      ]
+    }
+  },
+  {
     id: 'gridwise',
     title: 'GridWise',
     tagline: 'Plain-English operator directives translated into provably optimal microgrid schedules',
