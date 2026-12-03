@@ -1,12 +1,37 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Check, Copy } from 'lucide-react';
+import { ContactForm } from './ContactForm';
 import { Label, Rule, Plus } from './Section';
 import { Magnetic } from './Magnetic';
 import { GridPatch } from './GridPatch';
 import { Scramble } from './Scramble';
 
 const EMAIL = 'turjo5892@gmail.com';
+
+const LINKEDIN = 'https://www.linkedin.com/in/tanmoy-chowdhury-turjo-62386644a/';
+const GITHUB = 'https://github.com/Turjo101365';
+
+const CHANNELS: { name: string; handle: string; href: string; best: string }[] = [
+  { name: 'Contact form', handle: 'Right here, below', href: '#contact-form', best: 'The fastest way. Your message lands in my inbox as an email and is saved, so it never gets lost.' },
+  { name: 'Email', handle: EMAIL, href: `mailto:${EMAIL}`, best: 'Job and internship offers, research ideas, or anything with attachments (CV, brief, paper).' },
+  { name: 'LinkedIn', handle: 'Tanmoy Chowdhury Turjo', href: LINKEDIN, best: 'Recruiters and professional introductions. Add a line about why you are connecting.' },
+  { name: 'GitHub', handle: '@Turjo101365', href: GITHUB, best: 'Questions about my code — open an issue on the repository, or star and follow to keep up.' },
+];
+
+const OPEN_TO = [
+  'Software engineering internships',
+  'Backend / full-stack roles',
+  'AI & ML research collaborations',
+  'Hackathon teams',
+  'Freelance and project work',
+];
+
+const STEPS: [string, string][] = [
+  ['Say who you are', 'Your name, and your company, lab or team.'],
+  ['Say what you need', 'The role, project or idea, with any links (job post, repo, paper).'],
+  ['Say when', 'Your timeline or deadline, so I can tell you honestly if I can help.'],
+];
 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false);
@@ -23,7 +48,7 @@ export const Contact: React.FC = () => {
         <GridPatch at="80% 45%" size="32% 44%" />
         <Rule />
         <div className="relative grid gap-8 py-20 sm:py-28 lg:grid-cols-[220px_1fr] lg:gap-10">
-          <Label index="08" name="Let's talk" />
+          <Label index="09" name="Let's talk" />
           <div>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
@@ -45,10 +70,10 @@ export const Contact: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3">
                 <Magnetic>
                 <a
-                  href={`mailto:${EMAIL}`}
-                  className="group inline-flex items-center gap-2 bg-fog px-5 py-3 text-sm font-medium text-night transition-colors hover:bg-ember hover:text-white"
+                  href="#contact-form"
+                  className="group inline-flex items-center gap-2 bg-ember px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-ember-deep"
                 >
-                  Get in touch
+                  Send me a message
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 </Magnetic>
@@ -62,10 +87,73 @@ export const Contact: React.FC = () => {
               </div>
             </div>
 
+            {/* How to reach me */}
+            <div className="mt-16">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">How to reach me</p>
+              <ul className="mt-4 grid gap-px border border-line bg-line sm:grid-cols-2" role="list">
+                {CHANNELS.map((c, i) => (
+                  <motion.li
+                    key={c.name}
+                    initial={{ opacity: 0, y: 16 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: i * 0.06 }}
+                    className="bg-night"
+                  >
+                    <a
+                      href={c.href}
+                      target={c.href.startsWith('http') ? '_blank' : undefined}
+                      rel="noreferrer"
+                      className="group block h-full p-5 transition-colors hover:bg-night-2"
+                    >
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="font-tight text-xl font-medium tracking-tight text-fog transition-colors group-hover:text-ember-soft">{c.name}</span>
+                        <ArrowRight className="h-4 w-4 flex-none -rotate-45 text-fog-3 transition-all group-hover:rotate-0 group-hover:text-ember" />
+                      </span>
+                      <span className="mt-1 block break-all font-mono text-[11px] text-ember-soft">{c.handle}</span>
+                      <span className="mt-3 block text-sm leading-relaxed text-fog-2">{c.best}</span>
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-10 grid gap-8 md:grid-cols-2">
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">What to put in your message</p>
+                <ol className="mt-4 space-y-4">
+                  {STEPS.map(([t, d], i) => (
+                    <li key={t} className="grid grid-cols-[2rem_1fr] gap-2">
+                      <span className="font-mono text-sm text-ember">0{i + 1}</span>
+                      <span>
+                        <span className="block font-medium text-fog">{t}</span>
+                        <span className="block text-sm leading-relaxed text-fog-2">{d}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">Good to know</p>
+                <dl className="mt-4 space-y-3 text-sm">
+                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">Based in</dt><dd className="text-fog">Dhaka, Bangladesh</dd></div>
+                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">Time zone</dt><dd className="text-fog">GMT+6 (Bangladesh Standard Time)</dd></div>
+                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">Languages</dt><dd className="text-fog">English, বাংলা</dd></div>
+                  <div className="flex flex-wrap gap-x-3"><dt className="w-28 text-fog-3">Open to</dt>
+                    <dd className="flex flex-1 flex-wrap gap-1.5">
+                      {OPEN_TO.map((o) => <span key={o} className="border border-ember/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-fog-2">{o}</span>)}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+
+            <ContactForm email={EMAIL} />
+
             <div className="mt-10 flex flex-wrap gap-5 font-mono text-[11px] uppercase tracking-[0.14em]">
               {[
-                ['GitHub', 'https://github.com/Turjo101365'],
-                ['LinkedIn', 'https://www.linkedin.com/in/tanmoy-chowdhury-turjo-62386644a/'],
+                ['GitHub', GITHUB],
+                ['LinkedIn', LINKEDIN],
                 ['Portfolio', 'https://turjo-portfolio.onrender.com'],
                 ['Email', `mailto:${EMAIL}`],
               ].map(([n, h]) => (
