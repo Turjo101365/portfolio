@@ -13,7 +13,7 @@ const principles = [
 export const About: React.FC = () => (
   <Section
     id="about"
-    index="07"
+    index="08"
     name="A little about me"
     tone="raised"
     title="I care about what happens between a clever idea and a system you can trust."

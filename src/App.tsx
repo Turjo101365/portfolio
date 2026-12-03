@@ -9,6 +9,7 @@ import { Live } from './components/dark/Live';
 import { BackgroundField } from './components/dark/BackgroundField';
 import { Achievements } from './components/dark/Achievements';
 import { Toolbox } from './components/dark/Toolbox';
+import { Stats } from './components/dark/Stats';
 import { About } from './components/dark/About';
 import { Contact, Footer } from './components/dark/Contact';
 import { CaseStudyModal } from './components/CaseStudyModal';
@@ -37,6 +38,7 @@ export const App: React.FC = () => {
           <Live />
           <Research />
           <Achievements />
+          <Stats />
           <Toolbox />
           <About />
           <Contact />
