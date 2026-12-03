@@ -81,7 +81,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
 
             <button
               onClick={() => onOpen(p)}
-              className="inline-flex items-center gap-1.5 self-start whitespace-nowrap border border-line px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fog transition-all duration-300 hover:border-ember hover:bg-ember hover:text-white"
+              className="inline-flex items-center gap-1.5 self-start whitespace-nowrap border border-ember bg-ember px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-white shadow-[0_0_0_0_rgba(239,68,68,0.45)] transition-all duration-300 hover:border-ember-deep hover:bg-ember-deep hover:shadow-[0_6px_24px_-6px_rgba(239,68,68,0.6)]"
             >
               Case study
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-45" />

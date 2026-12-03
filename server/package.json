@@ -1,0 +1,18 @@
+{
+  "name": "turjo-portfolio-api",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Contact-form backend for turjo-portfolio: stores every message and emails a notification.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20.12" },
+  "dependencies": {
+    "express": "^4.21.2",
+    "nodemailer": "^6.9.16",
+    "pg": "^8.13.1"
+  }
+}
