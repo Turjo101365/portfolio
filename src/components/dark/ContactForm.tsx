@@ -1,0 +1,215 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, CheckCircle2, Loader2, TriangleAlert } from 'lucide-react';
+
+const API = (import.meta.env.VITE_CONTACT_API || 'https://turjo-portfolio-api.onrender.com').replace(/\/+$/, '');
+
+/* Must match TOPICS in server/app.js */
+const TOPICS = ['Internship / job', 'Research collaboration', 'Freelance / project', 'Hackathon team', 'Question about a project', 'Something else'];
+
+type Fields = { name: string; email: string; topic: string; subject: string; message: string };
+type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent'; name: string } | { kind: 'error'; text: string };
+
+const EMPTY: Fields = { name: '', email: '', topic: '', subject: '', message: '' };
+
+const check = (f: Fields) => {
+  const e: Partial<Record<keyof Fields, string>> = {};
+  if (f.name.trim().length < 2) e.name = 'Please enter your name.';
+  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(f.email.trim())) e.email = 'Please enter a valid email address.';
+  if (!f.topic) e.topic = 'Please choose a topic.';
+  if (f.subject.trim().length < 3) e.subject = 'Please add a short subject.';
+  if (f.message.trim().length < 20) e.message = 'Please write at least 20 characters.';
+  return e;
+};
+
+const inputCls =
+  'mt-1.5 w-full border border-line-strong bg-night/70 px-3.5 py-3 text-[15px] text-fog placeholder:text-fog-3 outline-none transition-colors focus:border-ember focus:bg-night';
+
+export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
+  const [f, setF] = useState<Fields>(EMPTY);
+  const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
+  const [status, setStatus] = useState<Status>({ kind: 'idle' });
+  const [honey, setHoney] = useState('');
+  const startedAt = useRef<number>(Date.now());
+  const box = useRef<HTMLDivElement>(null);
+
+  // Wake the free-tier API as soon as the form scrolls near, so the first send is quick.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) {
+        fetch(`${API}/api/health`, { mode: 'cors' }).catch(() => {});
+        io.disconnect();
+      }
+    }, { rootMargin: '600px 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setF((p) => ({ ...p, [k]: e.target.value }));
+    if (errors[k]) setErrors((p) => ({ ...p, [k]: undefined }));
+  };
+
+  const mailto = `mailto:${email}?subject=${encodeURIComponent(f.subject || 'Hello from your portfolio')}&body=${encodeURIComponent(
+    `${f.message}\n\n— ${f.name}${f.email ? ` (${f.email})` : ''}`,
+  )}`;
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const found = check(f);
+    setErrors(found);
+    if (Object.keys(found).length) return;
+    setStatus({ kind: 'sending' });
+    try {
+      const ctrl = new AbortController();
+      // Free hosting can take up to a minute to wake the API.
+      const timer = setTimeout(() => ctrl.abort(), 75_000);
+      const r = await fetch(`${API}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...f, website: honey, startedAt: startedAt.current }),
+        signal: ctrl.signal,
+      });
+      clearTimeout(timer);
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.ok) {
+        setStatus({ kind: 'sent', name: f.name.trim().split(/\s+/)[0] });
+        setF(EMPTY);
+        startedAt.current = Date.now();
+        return;
+      }
+      if (j.errors) setErrors(j.errors);
+      setStatus({ kind: 'error', text: j.error || (j.errors ? 'Please fix the highlighted fields.' : 'The message could not be sent.') });
+    } catch {
+      setStatus({ kind: 'error', text: 'The message service is not reachable right now.' });
+    }
+  };
+
+  const field = (k: keyof Fields, label: string, el: React.ReactNode) => (
+    <label className="block">
+      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-2">
+        {label} <span className="text-ember">*</span>
+      </span>
+      {el}
+      {errors[k] && (
+        <span id={`${k}-err`} role="alert" className="mt-1 block text-xs text-ember-soft">
+          {errors[k]}
+        </span>
+      )}
+    </label>
+  );
+  const aria = (k: keyof Fields) => ({ 'aria-invalid': Boolean(errors[k]), 'aria-describedby': errors[k] ? `${k}-err` : undefined });
+
+  return (
+    <motion.div
+      ref={box}
+      id="contact-form"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="relative mt-14 scroll-mt-24 border border-line bg-night-2/70 p-5 backdrop-blur-[2px] sm:p-8"
+    >
+      <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-ember via-ember-soft to-transparent" aria-hidden="true" />
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">Contact form</p>
+          <h3 className="mt-2 font-tight text-3xl font-medium tracking-[-0.03em] text-fog">Write to me directly</h3>
+        </div>
+        <p className="max-w-xs text-sm leading-relaxed text-fog-2">
+          Your message is saved and arrives in my inbox as an email. I reply to the address you enter.
+        </p>
+      </div>
+
+      <AnimatePresence mode="wait">
+        {status.kind === 'sent' ? (
+          <motion.div
+            key="sent"
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            className="mt-8 flex flex-col items-start gap-4 border border-ember/40 bg-ember/10 p-6"
+            role="status"
+          >
+            <CheckCircle2 className="h-8 w-8 text-ember" />
+            <div>
+              <p className="font-tight text-2xl font-medium text-fog">Thanks{status.name ? `, ${status.name}` : ''} — message received.</p>
+              <p className="mt-1 text-fog-2">It&apos;s saved and on its way to my inbox. I&apos;ll reply by email.</p>
+            </div>
+            <button onClick={() => setStatus({ kind: 'idle' })} className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft hover:text-fog">
+              [ Send another ]
+            </button>
+          </motion.div>
+        ) : (
+          <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-8 grid gap-5 sm:grid-cols-2">
+            {field('name', 'Your name', <input className={inputCls} value={f.name} onChange={set('name')} autoComplete="name" maxLength={80} placeholder="Jane Doe" {...aria('name')} />)}
+            {field('email', 'Your email', <input className={inputCls} type="email" value={f.email} onChange={set('email')} autoComplete="email" maxLength={160} placeholder="jane@company.com" {...aria('email')} />)}
+            {field(
+              'topic',
+              'Topic',
+              <select className={`${inputCls} appearance-none`} value={f.topic} onChange={set('topic')} {...aria('topic')}>
+                <option value="" disabled>Choose one…</option>
+                {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
+              </select>,
+            )}
+            {field('subject', 'Subject', <input className={inputCls} value={f.subject} onChange={set('subject')} maxLength={140} placeholder="Backend internship, summer 2027" {...aria('subject')} />)}
+            <div className="sm:col-span-2">
+              {field(
+                'message',
+                'Message',
+                <textarea
+                  className={`${inputCls} min-h-[160px] resize-y`}
+                  value={f.message}
+                  onChange={set('message')}
+                  maxLength={5000}
+                  placeholder="Who you are, what you need, any links, and your timeline."
+                  {...aria('message')}
+                />,
+              )}
+              <span className="mt-1 block text-right font-mono text-[10px] text-fog-3">{f.message.length} / 5000</span>
+            </div>
+            {/* Honeypot: hidden from people, tempting to bots. */}
+            <label className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+              Website
+              <input tabIndex={-1} autoComplete="off" value={honey} onChange={(e) => setHoney(e.target.value)} />
+            </label>
+
+            {status.kind === 'error' && (
+              <div role="alert" className="flex items-start gap-3 border border-ember/50 bg-ember/10 p-4 text-sm text-fog sm:col-span-2">
+                <TriangleAlert className="mt-0.5 h-4 w-4 flex-none text-ember" />
+                <span>
+                  {status.text}{' '}
+                  <a href={mailto} className="text-ember-soft underline underline-offset-2 hover:text-fog">
+                    Send it by email instead
+                  </a>{' '}
+                  — your text is filled in for you.
+                </span>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
+              <p className="text-xs text-fog-3">Fields marked * are required. Your details are used only to reply to you.</p>
+              <button
+                type="submit"
+                disabled={status.kind === 'sending'}
+                className="group inline-flex items-center gap-2 bg-ember px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-ember-deep disabled:cursor-wait disabled:opacity-70"
+              >
+                {status.kind === 'sending' ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" /> Sending…
+                  </>
+                ) : (
+                  <>
+                    Send message <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </>
+                )}
+              </button>
+            </div>
+          </motion.form>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
