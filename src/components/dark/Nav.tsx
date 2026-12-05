@@ -4,12 +4,12 @@ import { Search } from 'lucide-react';
 import { Scramble } from './Scramble';
 
 const links = [
+  { id: 'journey', label: 'Path' },
   { id: 'expertise', label: 'Expertise' },
   { id: 'work', label: 'Work' },
   { id: 'live', label: 'Live' },
   { id: 'research', label: 'Research' },
   { id: 'numbers', label: 'Numbers' },
-  { id: 'journey', label: 'Path' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];

@@ -27,7 +27,7 @@ export const Live: React.FC = () => (
   <Section
     id="live"
     grid="12% 15%"
-    index="03"
+    index="04"
     bigWord="Live"
     count={{ n: deployments.length, label: 'online now', note: 'Public URLs, open any of them' }}
     name="Live"
