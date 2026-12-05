@@ -2,23 +2,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { skills } from '../../data/skills';
 import { Section } from './Section';
-import { CodeStream } from './Effects';
+import { TechWarp } from './TechWarp';
 
 export const Toolbox: React.FC = () => {
   const all = skills.flatMap((g) => g.items.map((i) => i.name));
   return (
-    <Section id="stack" index="08" backdrop={<CodeStream className="opacity-70" />} accent="chosen, not collected." name="Toolbox" title="The tools I reach for." intro={`${all.length} tools across ${skills.length} domains — chosen for the problem, not the hype.`}>
-      {/* marquee of names */}
-      <div className="marquee -mx-5 mb-10 overflow-hidden border-y border-line py-4 sm:-mx-8">
-        <div className="marquee-track flex w-max gap-10" style={{ animationDuration: '50s' }}>
-          {[...all, ...all].map((n, i) => (
-            <span key={i} className="flex items-center gap-10 whitespace-nowrap font-tight text-3xl font-medium tracking-tight text-fog-3 transition-colors hover:text-fog">
-              {n}
-              <span className="text-base text-ember">✦</span>
-            </span>
-          ))}
-        </div>
-      </div>
+    <Section id="stack" index="08" accent="chosen, not collected." name="Toolbox" title="The tools I reach for." intro={`${all.length} tools across ${skills.length} domains — chosen for the problem, not the hype.`}>
+      <TechWarp />
 
       <ul className="mb-16 border-t border-line">
         {skills.map((g, gi) => (
