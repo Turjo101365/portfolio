@@ -28,6 +28,8 @@ export const Live: React.FC = () => (
     id="live"
     grid="12% 15%"
     index="03"
+    bigWord="Live"
+    count={{ n: deployments.length, label: 'online now', note: 'Public URLs, open any of them' }}
     name="Live"
     title="Don't take my word for it — open them yourself."
     intro={`${deployments.length} systems are deployed and running on the public web right now.`}

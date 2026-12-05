@@ -8,6 +8,7 @@ import { Section } from './Section';
 import { GithubIcon } from '../Icons';
 import { ProjectCover } from './ProjectCover';
 import { BrowserShot } from './BrowserShot';
+import { Tilt } from './Effects';
 
 /** Filters for the project list; a project can sit under more than one. */
 const FILTERS: { id: string; label: string; test: (p: Project) => boolean }[] = [
@@ -27,6 +28,9 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
   <Section
     id="work"
     index="02"
+    bigWord="Work"
+    accent="built to ship."
+    count={{ n: projects.length, label: 'projects', note: 'Full-stack, AI, geo and Web3' }}
     name="Selected work"
     title="Things I've engineered, shipped and kept improving."
     intro="A collection of systems where software, data and AI meet real constraints — most of them live on the web right now."
@@ -114,7 +118,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
               </div>
               <button onClick={() => onOpen(p)} className="mt-5 block w-full max-w-[360px] transition-transform duration-500 group-hover:-translate-y-1" aria-label={`Open ${p.title} case study`}>
                 {p.screenshot ? (
-                  <BrowserShot src={p.screenshot} url={p.liveUrl} title={p.title} className="transition-colors duration-500 group-hover:border-ember/60" />
+                  <Tilt max={6}><BrowserShot src={p.screenshot} url={p.liveUrl} title={p.title} className="transition-colors duration-500 group-hover:border-ember/60" /></Tilt>
                 ) : (
                   <ProjectCover id={p.id} className="aspect-[200/130] transition-colors duration-500 group-hover:border-ember/60" />
                 )}

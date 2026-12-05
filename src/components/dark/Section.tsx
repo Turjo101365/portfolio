@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, MotionValue } from 'framer-motion';
 import { Scramble } from './Scramble';
 import { GridPatch } from './GridPatch';
+import { BigWord, BigCount } from './Effects';
 
 /** Small "+" registration marks used at the corners of frame lines. */
 export const Plus: React.FC<{ className?: string }> = ({ className = '' }) => (
@@ -77,15 +78,25 @@ interface SectionProps {
   tone?: 'base' | 'raised';
   /** Mask centre for an optional grid texture patch, e.g. '85% 20%' */
   grid?: string;
+  /** Huge outlined word that drifts behind the header. */
+  bigWord?: string;
+  /** Short italic serif line under the title, e.g. "in motion." */
+  accent?: string;
+  /** Big counter beside the title. */
+  count?: { n: number; label: string; note?: string };
+  /** Extra backdrop layer (e.g. a code stream) behind the whole section. */
+  backdrop?: React.ReactNode;
 }
 
 /** Framed editorial section: label column + scroll-lit title, then content. */
-export const Section: React.FC<SectionProps> = ({ id, index, name, title, intro, children, className = '', tone = 'base', grid }) => (
+export const Section: React.FC<SectionProps> = ({ id, index, name, title, intro, children, className = '', tone = 'base', grid, bigWord, accent, count, backdrop }) => (
   <section id={id} className={`relative scroll-mt-20 ${tone === 'raised' ? 'bg-night-2/70 backdrop-blur-[2px]' : ''} ${className}`}>
     <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
+      {backdrop}
       {grid && <GridPatch at={grid} size="36% 32%" />}
+      {bigWord && <BigWord text={bigWord} className="top-6 sm:top-10" />}
       <Rule />
-      <div className="relative grid gap-6 pb-10 pt-16 sm:pt-24 lg:grid-cols-[220px_1fr] lg:gap-10">
+      <div className={`relative grid gap-6 pb-10 pt-16 sm:pt-24 lg:gap-10 ${count ? 'lg:grid-cols-[220px_1fr_auto]' : 'lg:grid-cols-[220px_1fr]'}`}>
         <motion.div
           initial={{ opacity: 0, x: -16 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -99,6 +110,17 @@ export const Section: React.FC<SectionProps> = ({ id, index, name, title, intro,
             text={title}
             className="max-w-3xl font-tight text-4xl font-medium leading-[1.04] tracking-[-0.035em] text-fog sm:text-5xl lg:text-[3.4rem]"
           />
+          {accent && (
+            <motion.p
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-2 font-display text-4xl font-light italic leading-none tracking-[-0.02em] text-ember-soft sm:text-5xl lg:text-[3.4rem]"
+            >
+              {accent}
+            </motion.p>
+          )}
           {intro && (
             <motion.p
               initial={{ opacity: 0, y: 14 }}
@@ -111,6 +133,17 @@ export const Section: React.FC<SectionProps> = ({ id, index, name, title, intro,
             </motion.p>
           )}
         </div>
+        {count && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="lg:pt-2"
+          >
+            <BigCount n={count.n} label={count.label} note={count.note} />
+          </motion.div>
+        )}
       </div>
       {children}
     </div>
