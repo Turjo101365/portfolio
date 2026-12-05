@@ -328,8 +328,8 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
     summary: 'A full e-commerce site for electronics in Bangladesh — React storefront in Bangla and English, an Express + PostgreSQL API with accounts, server-checked orders, public order tracking and an admin status flow, deployed on Render as database + API + static site.',
     category: 'Full-Stack · E-commerce',
     year: '2026',
-    accent: 'crimson',
-    technologies: ['React 19', 'React Router 7', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'bcrypt', 'i18n (Bangla / English)', 'Render'],
+    accent: 'teal',
+    technologies: ['React 19', 'React Router 7', 'Node.js', 'Express', 'PostgreSQL', 'JWT', 'bcrypt', 'i18n (Bangla / English)', 'Light / dark themes', 'Render'],
     liveUrl: 'https://electromart700.onrender.com',
     screenshot: '/shots/electromart.webp',
     githubUrl: 'https://github.com/Turjo101365/Electromart',
@@ -341,6 +341,7 @@ Prometheus ◄── /metrics      Grafana ◄── Prometheus      JSON logs �
       technicalSolution: 'A React 19 single-page app (19 routes) talks to an Express REST API backed by PostgreSQL. The API owns the truth: it re-checks prices and stock when an order is placed, restores stock when an order is cancelled, hashes passwords with bcrypt and issues JWTs for sessions. Customers can track an order by code without exposing personal details, and an admin key moves orders through Processing → Confirmed → Shipped → Out for delivery → Delivered. The product catalogue lives in a JSON file that is synced into the database on every start, and a Render blueprint provisions the database, API and static site together.',
       keyHighlights: [
         'Bangla / English language switch across the whole storefront',
+        'Redesigned storefront with light and dark themes, a glass header and a rotating product showcase',
         'Server-side price and stock validation on checkout; stock restored on cancellation',
         'JWT + bcrypt accounts with profile, password change and order history',
         'Public order tracking by code without personal details; admin-key status updates',

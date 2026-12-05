@@ -73,7 +73,7 @@ export const deployments: Deployment[] = [
     githubUrl: 'https://github.com/Turjo101365/Electromart',
     platform: 'Render (DB + API + Web)',
     status: 'Operational',
-    accent: 'crimson'
+    accent: 'teal'
   },
   {
     id: 'earthpulse',
