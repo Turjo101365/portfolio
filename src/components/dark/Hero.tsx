@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { HalftoneOrb } from './HalftoneOrb';
 import { Plus, Rule } from './Section';
 import { projects } from '../../data/projects';
 import { deployments } from '../../data/deployments';
@@ -136,19 +135,18 @@ export const Hero: React.FC = () => (
           transition={{ delay: D + 0.3, duration: 1.1, ease }}
           className="mx-auto w-full max-w-[380px]"
         >
-          <div className="relative rounded-full p-3">
-            <motion.div
-              aria-hidden="true"
-              className="absolute inset-0 rounded-full border border-dashed border-line-strong"
-              animate={{ rotate: 360 }}
-              transition={{ duration: 60, repeat: Infinity, ease: 'linear' }}
-            />
-            <span aria-hidden="true" className="absolute -right-1 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-ember shadow-[0_0_12px_#ef4444]" />
-            <HalftoneOrb className="rounded-full" />
+          <div className="group relative aspect-[1/1.08] w-full">
+            {/* offset glow card: a blurred, saturated copy of the photo */}
+            <div className="absolute bottom-0 left-[9%] right-0 top-[9%] overflow-hidden rounded-[2rem] shadow-[0_30px_70px_-30px_rgba(239,68,68,0.45)]">
+              <img src="/turjo.jpg" alt="" aria-hidden="true" className="h-full w-full scale-125 object-cover blur-2xl saturate-200 transition-transform duration-[1200ms] group-hover:scale-[1.35]" />
+            </div>
+            {/* the photo itself, sharp */}
+            <div className="absolute bottom-[9%] left-0 right-[9%] top-0 overflow-hidden rounded-[1.6rem] border-[3px] border-fog/85 bg-night-2 shadow-[0_24px_50px_-22px_rgba(0,0,0,0.8)]">
+              <img src="/turjo.jpg" alt="Tanmoy Chowdhury Turjo" width={640} height={640} className="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.04]" />
+            </div>
+            <span aria-hidden="true" className="absolute right-[4%] top-[4%] h-2.5 w-2.5 rounded-full bg-ember shadow-[0_0_14px_#ef4444]" />
           </div>
           <p className="mt-5 text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3">
-            <span className="text-ember-soft">[ Hover / tap to reveal ]</span>
-            <br />
             Based in Dhaka · CSE @ AUST
             <br />
             Building at the intersection of systems &amp; AI

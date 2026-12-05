@@ -1,53 +1,174 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 
 /**
- * Page-wide backdrop: a soft ember tint plus a few faint topographic
- * contour rings tucked into two corners, drifting slowly on scroll.
- * The centre, where the text sits, stays clear.
+ * Page-wide backdrop:
+ *  - a canvas "network" of slow drifting points, joined by faint lines when they come close
+ *    (and to the cursor), with a dot grid underneath;
+ *  - vector decorations at the edges: wireframe glass cubes, plus marks, dot clusters and dashed rings,
+ *    floating gently and moving at different speeds on scroll.
  */
 
-// Small seeded random so the shapes never change between renders.
-const rng = (seed: number) => () => {
-  seed = (seed * 16807) % 2147483647;
-  return (seed - 1) / 2147483646;
+const Network: React.FC = () => {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    let w = 0, h = 0, raf = 0;
+    type P = { x: number; y: number; vx: number; vy: number; r: number; hot: boolean };
+    let pts: P[] = [];
+    const mouse = { x: -9999, y: -9999 };
+    const LINK = 150;
+
+    const resize = () => {
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(90, Math.round((w * h) / 17000));
+      pts = Array.from({ length: n }, (_, i) => ({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22,
+        r: Math.random() * 1.2 + 0.8, hot: i % 9 === 0,
+      }));
+    };
+
+    const frame = () => {
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        if (!reduce) {
+          p.x += p.vx; p.y += p.vy;
+          if (p.x < -20) p.x = w + 20; else if (p.x > w + 20) p.x = -20;
+          if (p.y < -20) p.y = h + 20; else if (p.y > h + 20) p.y = -20;
+        }
+      }
+      for (let i = 0; i < pts.length; i++) {
+        const a = pts[i];
+        for (let j = i + 1; j < pts.length; j++) {
+          const b = pts[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const d = dx * dx + dy * dy;
+          if (d < LINK * LINK) {
+            const k = 1 - Math.sqrt(d) / LINK;
+            ctx.strokeStyle = a.hot || b.hot ? `rgba(239,68,68,${0.22 * k})` : `rgba(236,235,233,${0.1 * k})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        }
+        // link to cursor
+        const mx = a.x - mouse.x, my = a.y - mouse.y;
+        const md = Math.sqrt(mx * mx + my * my);
+        if (md < 190) {
+          ctx.strokeStyle = `rgba(239,68,68,${0.35 * (1 - md / 190)})`;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      for (const p of pts) {
+        ctx.fillStyle = p.hot ? 'rgba(248,113,113,0.7)' : 'rgba(236,235,233,0.35)';
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+      }
+      if (!reduce && !document.hidden) raf = requestAnimationFrame(frame);
+    };
+
+    const onMove = (e: PointerEvent) => { if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; } };
+    const onLeave = () => { mouse.x = mouse.y = -9999; };
+    const onVis = () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(frame); };
+    resize();
+    raf = requestAnimationFrame(frame);
+    window.addEventListener('resize', resize);
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', onLeave);
+    document.addEventListener('visibilitychange', onVis);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', resize);
+      window.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerleave', onLeave);
+      document.removeEventListener('visibilitychange', onVis);
+    };
+  }, []);
+  return <canvas ref={ref} className="absolute inset-0 h-full w-full" />;
 };
 
-/** Concentric, wobbly closed rings around (cx, cy), like contour lines on a map. */
-const contours = (cx: number, cy: number, rings: number, step: number, seed: number) => {
-  const r = rng(seed);
-  const waves = Array.from({ length: 3 }, (_, i) => ({ k: i + 2, a: 0.04 + r() * 0.06, p: r() * Math.PI * 2 }));
-  return Array.from({ length: rings }, (_, ring) => {
-    const base = 50 + ring * step;
-    const pts = Array.from({ length: 73 }, (_, i) => {
-      const t = (i / 72) * Math.PI * 2;
-      const wob = waves.reduce((s, w) => s + w.a * Math.sin(w.k * t + w.p + ring * 0.2), 0);
-      const rad = base * (1 + wob);
-      return [cx + Math.cos(t) * rad * 1.25, cy + Math.sin(t) * rad];
-    });
-    return 'M' + pts.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join('L') + 'Z';
-  });
-};
-
-export const BackgroundField: React.FC = () => {
-  const { scrollYProgress } = useScroll();
-  const y = useTransform(scrollYProgress, [0, 1], [0, -80]);
-  const topoA = useMemo(() => contours(1540, 60, 6, 48, 7), []);
-  const topoB = useMemo(() => contours(60, 960, 5, 52, 23), []);
-
+/** Wireframe glass cube drawn in simple oblique projection. */
+const Cube: React.FC<{ size: number; color: string }> = ({ size, color }) => {
+  const o = size * 0.32;
+  const s = size - o;
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(45rem_30rem_at_15%_10%,rgba(239,68,68,0.06),transparent_70%),radial-gradient(40rem_28rem_at_90%_90%,rgba(239,68,68,0.05),transparent_70%)]" />
-      <svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-        <motion.g style={{ y }} fill="none" strokeWidth="1">
-          {topoA.map((d, i) => (
-            <path key={'a' + i} d={d} stroke={i === 2 ? 'rgba(239,68,68,0.12)' : 'rgba(236,235,233,0.05)'} />
-          ))}
-          {topoB.map((d, i) => (
-            <path key={'b' + i} d={d} stroke={i === 3 ? 'rgba(239,68,68,0.1)' : 'rgba(236,235,233,0.045)'} />
-          ))}
-        </motion.g>
-      </svg>
-    </div>
+    <svg width={size} height={size} viewBox={`-1 -1 ${size + 2} ${size + 2}`} fill="none" stroke={color} strokeWidth="1">
+      {/* back face */}
+      <rect x={o} y={0} width={s} height={s} strokeOpacity="0.45" fill={color} fillOpacity="0.04" />
+      {/* front face */}
+      <rect x={0} y={o} width={s} height={s} strokeOpacity="0.9" fill={color} fillOpacity="0.07" />
+      <path d={`M0,${o} L${o},0 M${s},${o} L${size},0 M${s},${size} L${size},${s} M0,${size} L${o},${s}`} strokeOpacity="0.7" />
+      {/* glass sheen */}
+      <path d={`M${s * 0.15},${o + s * 0.85} L${s * 0.85},${o + s * 0.15}`} strokeOpacity="0.25" />
+    </svg>
   );
 };
+
+const Plus: React.FC<{ color: string }> = ({ color }) => (
+  <svg width="16" height="16" viewBox="0 0 16 16" stroke={color} strokeWidth="1.5" strokeLinecap="round"><path d="M8 2v12M2 8h12" /></svg>
+);
+
+const Dots: React.FC = () => (
+  <svg width="64" height="48" viewBox="0 0 64 48" fill="rgba(236,235,233,0.22)">
+    {Array.from({ length: 24 }, (_, i) => <circle key={i} cx={4 + (i % 6) * 11} cy={4 + Math.floor(i / 6) * 13} r="1.3" />)}
+  </svg>
+);
+
+const Ring: React.FC<{ size: number; color: string }> = ({ size, color }) => (
+  <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} fill="none" stroke={color} strokeWidth="1">
+    <circle cx={size / 2} cy={size / 2} r={size / 2 - 1} strokeDasharray="3 6" />
+    <path d={`M${size * 0.12},${size * 0.72} A${size / 2 - 1},${size / 2 - 1} 0 0 0 ${size * 0.78},${size * 0.9}`} strokeWidth="2" strokeOpacity="0.8" />
+  </svg>
+);
+
+type Deco = { el: React.ReactNode; left?: string; right?: string; top: string; speed: number; bob: number; dur: number; rot?: number };
+
+const DECOS: Deco[] = [
+  { el: <Cube size={92} color="#a78bfa" />, left: '2%', top: '18%', speed: -60, bob: 10, dur: 7, rot: -6 },
+  { el: <Cube size={54} color="#5eead4" />, left: '6%', top: '42%', speed: -120, bob: 8, dur: 6 },
+  { el: <Cube size={64} color="#86efac" />, left: '1.5%', top: '78%', speed: -40, bob: 9, dur: 8, rot: 8 },
+  { el: <Cube size={78} color="#7dd3fc" />, right: '3%', top: '12%', speed: -90, bob: 12, dur: 7.5, rot: 6 },
+  { el: <Cube size={60} color="#7dd3fc" />, right: '7%', top: '30%', speed: -150, bob: 7, dur: 6.5 },
+  { el: <Cube size={104} color="#fb923c" />, right: '1.5%', top: '66%', speed: -70, bob: 11, dur: 9, rot: -8 },
+  { el: <Plus color="rgba(167,139,250,0.6)" />, left: '13%', top: '10%', speed: -30, bob: 4, dur: 5 },
+  { el: <Plus color="rgba(239,68,68,0.6)" />, right: '14%', top: '20%', speed: -50, bob: 4, dur: 5.5 },
+  { el: <Plus color="rgba(94,234,212,0.6)" />, right: '18%', top: '88%', speed: -20, bob: 4, dur: 6 },
+  { el: <Plus color="rgba(236,235,233,0.35)" />, left: '22%', top: '58%', speed: -80, bob: 3, dur: 4.5 },
+  { el: <Dots />, left: '3%', top: '60%', speed: -100, bob: 0, dur: 1 },
+  { el: <Dots />, right: '10%', top: '48%', speed: -45, bob: 0, dur: 1 },
+  { el: <Ring size={86} color="rgba(239,68,68,0.35)" />, left: '8%', top: '88%', speed: -25, bob: 6, dur: 8 },
+  { el: <Ring size={120} color="rgba(167,139,250,0.3)" />, left: '1%', top: '4%', speed: -15, bob: 0, dur: 1 },
+];
+
+const Floater: React.FC<{ d: Deco; i: number }> = ({ d, i }) => {
+  const { scrollYProgress } = useScroll();
+  const y = useTransform(scrollYProgress, [0, 1], [0, d.speed]);
+  return (
+    <motion.div style={{ y, left: d.left, right: d.right, top: d.top, rotate: d.rot ?? 0 }} className="absolute">
+      <motion.div
+        animate={d.bob ? { y: [0, -d.bob, 0] } : undefined}
+        transition={{ duration: d.dur, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 }}
+      >
+        {d.el}
+      </motion.div>
+    </motion.div>
+  );
+};
+
+export const BackgroundField: React.FC = () => (
+  <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    {/* soft colour washes */}
+    <div className="absolute inset-0 bg-[radial-gradient(45rem_30rem_at_12%_10%,rgba(167,139,250,0.07),transparent_70%),radial-gradient(40rem_28rem_at_90%_88%,rgba(239,68,68,0.07),transparent_70%),radial-gradient(36rem_26rem_at_70%_40%,rgba(94,234,212,0.035),transparent_70%)]" />
+    {/* dot grid */}
+    <div className="absolute inset-0 bg-[radial-gradient(rgba(236,235,233,0.07)_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,transparent_30%,#000_85%)]" />
+    <Network />
+    <div className="absolute inset-0 hidden opacity-70 md:block">
+      {DECOS.map((d, i) => <Floater key={i} d={d} i={i} />)}
+    </div>
+  </div>
+);
