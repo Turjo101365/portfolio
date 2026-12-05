@@ -160,7 +160,7 @@ export const Expertise: React.FC = () => {
     <Section
       id="expertise"
       grid="90% 12%"
-      index="01"
+      index="02"
       name="Expertise"
       title="What I work across"
       intro="I like owning the full stack of a problem — from the interface people touch, down to the solver, the database lock or the model underneath it."
