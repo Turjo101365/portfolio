@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
  * Page-wide backdrop:
  *  - a canvas "network" of slow drifting points, joined by faint lines when they come close
  *    (and to the cursor), with a dot grid underneath;
- *  - vector decorations at the edges: wireframe glass cubes, plus marks, dot clusters and dashed rings,
+ *  - vector decorations at the edges: glass orbs with orbiting moons, twinkling sparkles, plus marks, dot clusters and dashed rings,
  *    floating gently and moving at different speeds on scroll.
  */
 
@@ -92,22 +92,50 @@ const Network: React.FC = () => {
   return <canvas ref={ref} className="absolute inset-0 h-full w-full" />;
 };
 
-/** Wireframe glass cube drawn in simple oblique projection. */
-const Cube: React.FC<{ size: number; color: string }> = ({ size, color }) => {
-  const o = size * 0.32;
-  const s = size - o;
+let orbId = 0;
+
+/** Glass orb with a tilted orbit ring and a small moon travelling round it. */
+const Orb: React.FC<{ size: number; color: string; tilt?: number; dur?: number }> = ({ size, color, tilt = -18, dur = 14 }) => {
+  const id = React.useMemo(() => `orb${orbId++}`, []);
+  const c = size / 2;
+  const r = size * 0.22;
+  const rx = size * 0.46;
+  const ry = size * 0.14;
   return (
-    <svg width={size} height={size} viewBox={`-1 -1 ${size + 2} ${size + 2}`} fill="none" stroke={color} strokeWidth="1">
-      {/* back face */}
-      <rect x={o} y={0} width={s} height={s} strokeOpacity="0.45" fill={color} fillOpacity="0.04" />
-      {/* front face */}
-      <rect x={0} y={o} width={s} height={s} strokeOpacity="0.9" fill={color} fillOpacity="0.07" />
-      <path d={`M0,${o} L${o},0 M${s},${o} L${size},0 M${s},${size} L${size},${s} M0,${size} L${o},${s}`} strokeOpacity="0.7" />
-      {/* glass sheen */}
-      <path d={`M${s * 0.15},${o + s * 0.85} L${s * 0.85},${o + s * 0.15}`} strokeOpacity="0.25" />
+    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} fill="none">
+      <defs>
+        <radialGradient id={id} cx="35%" cy="30%" r="75%">
+          <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
+          <stop offset="0.35" stopColor={color} stopOpacity="0.55" />
+          <stop offset="1" stopColor={color} stopOpacity="0.05" />
+        </radialGradient>
+      </defs>
+      <circle cx={c} cy={c} r={r * 2.2} fill={color} fillOpacity="0.06" />
+      <g transform={`rotate(${tilt} ${c} ${c})`}>
+        {/* back half of the orbit, behind the orb */}
+        <path d={`M${c - rx},${c} A${rx},${ry} 0 0 1 ${c + rx},${c}`} stroke={color} strokeOpacity="0.35" strokeDasharray="2 5" />
+      </g>
+      <circle cx={c} cy={c} r={r} fill={`url(#${id})`} stroke={color} strokeOpacity="0.5" />
+      <g transform={`rotate(${tilt} ${c} ${c})`}>
+        <path d={`M${c - rx},${c} A${rx},${ry} 0 0 0 ${c + rx},${c}`} stroke={color} strokeOpacity="0.7" />
+        <circle r="3" fill={color}>
+          <animateMotion dur={`${dur}s`} repeatCount="indefinite" path={`M${c - rx},${c} A${rx},${ry} 0 1 0 ${c + rx},${c} A${rx},${ry} 0 1 0 ${c - rx},${c}`} />
+        </circle>
+      </g>
     </svg>
   );
 };
+
+/** Four-point sparkle that twinkles. */
+const Sparkle: React.FC<{ size: number; color: string; dur?: number }> = ({ size, color, dur = 3 }) => (
+  <motion.svg
+    width={size} height={size} viewBox="0 0 24 24" fill={color}
+    animate={{ scale: [0.75, 1.1, 0.75], opacity: [0.45, 1, 0.45], rotate: [0, 45, 0] }}
+    transition={{ duration: dur, repeat: Infinity, ease: 'easeInOut' }}
+  >
+    <path d="M12 0C12.6 7.2 16.8 11.4 24 12 16.8 12.6 12.6 16.8 12 24 11.4 16.8 7.2 12.6 0 12 7.2 11.4 11.4 7.2 12 0Z" />
+  </motion.svg>
+);
 
 const Plus: React.FC<{ color: string }> = ({ color }) => (
   <svg width="16" height="16" viewBox="0 0 16 16" stroke={color} strokeWidth="1.5" strokeLinecap="round"><path d="M8 2v12M2 8h12" /></svg>
@@ -129,12 +157,12 @@ const Ring: React.FC<{ size: number; color: string }> = ({ size, color }) => (
 type Deco = { el: React.ReactNode; left?: string; right?: string; top: string; speed: number; bob: number; dur: number; rot?: number };
 
 const DECOS: Deco[] = [
-  { el: <Cube size={92} color="#a78bfa" />, left: '2%', top: '18%', speed: -60, bob: 10, dur: 7, rot: -6 },
-  { el: <Cube size={54} color="#5eead4" />, left: '6%', top: '42%', speed: -120, bob: 8, dur: 6 },
-  { el: <Cube size={64} color="#86efac" />, left: '1.5%', top: '78%', speed: -40, bob: 9, dur: 8, rot: 8 },
-  { el: <Cube size={78} color="#7dd3fc" />, right: '3%', top: '12%', speed: -90, bob: 12, dur: 7.5, rot: 6 },
-  { el: <Cube size={60} color="#7dd3fc" />, right: '7%', top: '30%', speed: -150, bob: 7, dur: 6.5 },
-  { el: <Cube size={104} color="#fb923c" />, right: '1.5%', top: '66%', speed: -70, bob: 11, dur: 9, rot: -8 },
+  { el: <Orb size={120} color="#a78bfa" />, left: '1%', top: '16%', speed: -60, bob: 10, dur: 7 },
+  { el: <Sparkle size={22} color="#5eead4" dur={3.2} />, left: '7%', top: '44%', speed: -120, bob: 8, dur: 6 },
+  { el: <Orb size={90} color="#86efac" tilt={14} dur={11} />, left: '2%', top: '76%', speed: -40, bob: 9, dur: 8 },
+  { el: <Orb size={104} color="#7dd3fc" tilt={20} dur={16} />, right: '2%', top: '11%', speed: -90, bob: 12, dur: 7.5 },
+  { el: <Sparkle size={18} color="#f9a8d4" dur={2.6} />, right: '8%', top: '34%', speed: -150, bob: 7, dur: 6.5 },
+  { el: <Orb size={136} color="#fb923c" tilt={-24} dur={18} />, right: '0.5%', top: '64%', speed: -70, bob: 11, dur: 9 },
   { el: <Plus color="rgba(167,139,250,0.6)" />, left: '13%', top: '10%', speed: -30, bob: 4, dur: 5 },
   { el: <Plus color="rgba(239,68,68,0.6)" />, right: '14%', top: '20%', speed: -50, bob: 4, dur: 5.5 },
   { el: <Plus color="rgba(94,234,212,0.6)" />, right: '18%', top: '88%', speed: -20, bob: 4, dur: 6 },
@@ -142,6 +170,8 @@ const DECOS: Deco[] = [
   { el: <Dots />, left: '3%', top: '60%', speed: -100, bob: 0, dur: 1 },
   { el: <Dots />, right: '10%', top: '48%', speed: -45, bob: 0, dur: 1 },
   { el: <Ring size={86} color="rgba(239,68,68,0.35)" />, left: '8%', top: '88%', speed: -25, bob: 6, dur: 8 },
+  { el: <Sparkle size={14} color="#fde68a" dur={2.2} />, left: '18%', top: '30%', speed: -60, bob: 0, dur: 1 },
+  { el: <Sparkle size={16} color="#a78bfa" dur={3.6} />, right: '20%', top: '76%', speed: -35, bob: 0, dur: 1 },
   { el: <Ring size={120} color="rgba(167,139,250,0.3)" />, left: '1%', top: '4%', speed: -15, bob: 0, dur: 1 },
 ];
 
