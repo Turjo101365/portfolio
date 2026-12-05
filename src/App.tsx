@@ -35,6 +35,7 @@ export const App: React.FC = () => {
         <Nav onOpenSearch={() => setSearchOpen(true)} />
         <main className="relative z-10">
           <Hero />
+          <Journey />
           <Expertise />
           <Work onOpen={setSelectedProject} />
           <Ribbon words={['Systems into reality', 'Ideas into interfaces', 'Built to be used', 'Shipped, not just sketched', 'Live on the web']} />
@@ -43,7 +44,6 @@ export const App: React.FC = () => {
           <Achievements />
           <Stats />
           <Toolbox />
-          <Journey />
           <About />
           <Ribbon reverse words={['Open to internships', 'Backend & AI systems', 'Research collaborations', 'Hackathon teams', 'Dhaka, Bangladesh']} />
           <Contact />

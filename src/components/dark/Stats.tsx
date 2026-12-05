@@ -202,7 +202,7 @@ export const Stats: React.FC = () => {
   return (
     <Section
       id="numbers"
-      index="06"
+      index="07"
       name="By the numbers"
       title="My work, in charts."
       intro="Every number here is counted from the projects, awards and tools on this page, plus my GitHub activity — which refreshes on its own every day."
