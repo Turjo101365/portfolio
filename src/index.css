@@ -247,3 +247,8 @@ html.lenis, html.lenis body { height: auto; }
 .code-stream { animation: code-up linear infinite; }
 @keyframes code-up { to { transform: translateY(-50%); } }
 @media (prefers-reduced-motion: reduce) { .code-stream { animation: none; } }
+
+/* Background route: a slow ping on the start node. */
+.bg-ping { transform-box: fill-box; transform-origin: center; animation: bg-ping 2.8s ease-out infinite; }
+@keyframes bg-ping { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bg-ping { animation: none; } }
