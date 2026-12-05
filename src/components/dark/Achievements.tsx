@@ -9,7 +9,7 @@ const slots = awards.length + awards.filter((a) => FEATURED.has(a.id)).length;
 import { Section } from './Section';
 
 export const Achievements: React.FC = () => (
-  <Section id="awards" index="06" bigWord="Proof" count={{ n: awards.length, label: 'recognitions' }} name="Achievements" title="A few things I've done along the way.">
+  <Section id="awards" index="07" bigWord="Proof" count={{ n: awards.length, label: 'recognitions' }} name="Achievements" title="A few things I've done along the way.">
     <div className="mb-16 grid border-l border-t border-line sm:grid-cols-2">
       {awards.map((a, i) => {
         const [first, ...rest] = a.position.split(' ');

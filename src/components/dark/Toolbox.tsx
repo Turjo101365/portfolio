@@ -7,7 +7,7 @@ import { TechWarp } from './TechWarp';
 export const Toolbox: React.FC = () => {
   const all = skills.flatMap((g) => g.items.map((i) => i.name));
   return (
-    <Section id="stack" index="08" accent="chosen, not collected." name="Toolbox" title="The tools I reach for." intro={`${all.length} tools across ${skills.length} domains — chosen for the problem, not the hype.`}>
+    <Section id="stack" index="02" accent="chosen, not collected." name="Toolbox" title="The tools I reach for." intro={`${all.length} tools across ${skills.length} domains — chosen for the problem, not the hype.`}>
       <TechWarp />
 
       <ul className="mb-16 border-t border-line">
