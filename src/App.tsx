@@ -36,6 +36,7 @@ export const App: React.FC = () => {
         <main className="relative z-10">
           <Hero />
           <Journey />
+          <Toolbox />
           <Expertise />
           <Work onOpen={setSelectedProject} />
           <Ribbon words={['Systems into reality', 'Ideas into interfaces', 'Built to be used', 'Shipped, not just sketched', 'Live on the web']} />
@@ -43,7 +44,6 @@ export const App: React.FC = () => {
           <Research />
           <Achievements />
           <Stats />
-          <Toolbox />
           <About />
           <Ribbon reverse words={['Open to internships', 'Backend & AI systems', 'Research collaborations', 'Hackathon teams', 'Dhaka, Bangladesh']} />
           <Contact />
