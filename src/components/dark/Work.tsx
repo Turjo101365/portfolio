@@ -27,7 +27,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
   return (
   <Section
     id="work"
-    index="03"
+    index="04"
     bigWord="Work"
     accent="built to ship."
     count={{ n: projects.length, label: 'projects', note: 'Full-stack, AI, geo and Web3' }}
