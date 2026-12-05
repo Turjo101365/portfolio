@@ -7,6 +7,8 @@ export const Research: React.FC = () => (
   <Section
     id="research"
     index="04"
+    bigWord="Research"
+    accent="asked honestly."
     name="Research"
     title="Where I've been asking harder questions."
     intro="Status is stated as it stands. A submitted paper is listed as submitted, and a proposal as a proposal — neither is described as published work."

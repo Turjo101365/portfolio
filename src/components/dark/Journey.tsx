@@ -69,6 +69,7 @@ export const Journey: React.FC = () => (
   <Section
     id="journey"
     index="08"
+    bigWord="Path"
     name="The path so far"
     title="Where I learned, and where I led."
     intro="A short chronology — the schools behind the work, and the team I led to build something real."

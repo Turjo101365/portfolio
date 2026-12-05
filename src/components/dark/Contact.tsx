@@ -6,6 +6,7 @@ import { Label, Rule, Plus } from './Section';
 import { Magnetic } from './Magnetic';
 import { GridPatch } from './GridPatch';
 import { Scramble } from './Scramble';
+import { BigWord } from './Effects';
 
 const EMAIL = 'turjo5892@gmail.com';
 
@@ -46,6 +47,7 @@ export const Contact: React.FC = () => {
     <section id="contact" className="relative scroll-mt-20">
       <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
         <GridPatch at="80% 45%" size="32% 44%" />
+        <BigWord text="Connect" className="bottom-6" from={-10} to={14} />
         <Rule />
         <div className="relative grid gap-8 py-20 sm:py-28 lg:grid-cols-[220px_1fr] lg:gap-10">
           <Label index="10" name="Let's talk" />
