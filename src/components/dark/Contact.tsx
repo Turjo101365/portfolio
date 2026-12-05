@@ -48,7 +48,7 @@ export const Contact: React.FC = () => {
         <GridPatch at="80% 45%" size="32% 44%" />
         <Rule />
         <div className="relative grid gap-8 py-20 sm:py-28 lg:grid-cols-[220px_1fr] lg:gap-10">
-          <Label index="09" name="Let's talk" />
+          <Label index="10" name="Let's talk" />
           <div>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
