@@ -11,6 +11,8 @@ import { Achievements } from './components/dark/Achievements';
 import { Toolbox } from './components/dark/Toolbox';
 import { Stats } from './components/dark/Stats';
 import { About } from './components/dark/About';
+import { Journey } from './components/dark/Journey';
+import { Ribbon } from './components/dark/Ribbon';
 import { Contact, Footer } from './components/dark/Contact';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { CommandPalette } from './components/CommandPalette';
@@ -35,12 +37,15 @@ export const App: React.FC = () => {
           <Hero />
           <Expertise />
           <Work onOpen={setSelectedProject} />
+          <Ribbon words={['Systems into reality', 'Ideas into interfaces', 'Built to be used', 'Shipped, not just sketched', 'Live on the web']} />
           <Live />
           <Research />
           <Achievements />
           <Stats />
           <Toolbox />
+          <Journey />
           <About />
+          <Ribbon reverse words={['Open to internships', 'Backend & AI systems', 'Research collaborations', 'Hackathon teams', 'Dhaka, Bangladesh']} />
           <Contact />
         </main>
         <div className="relative z-10">

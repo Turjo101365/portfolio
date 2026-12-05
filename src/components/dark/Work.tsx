@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/projects';
@@ -8,7 +9,21 @@ import { GithubIcon } from '../Icons';
 import { ProjectCover } from './ProjectCover';
 import { BrowserShot } from './BrowserShot';
 
-export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => (
+/** Filters for the project list; a project can sit under more than one. */
+const FILTERS: { id: string; label: string; test: (p: Project) => boolean }[] = [
+  { id: 'all', label: 'All projects', test: () => true },
+  { id: 'fullstack', label: 'Full-stack', test: (p) => /Full-Stack/i.test(p.category) },
+  { id: 'ai', label: 'AI & ML', test: (p) => /\bAI\b|LLM|Vision/i.test(p.category) },
+  { id: 'geo', label: 'Geo & Earth', test: (p) => /GIS|Earth|Agri/i.test(p.category) },
+  { id: 'backend', label: 'Backend', test: (p) => /Backend|Optimization/i.test(p.category) },
+  { id: 'web3', label: 'Web3', test: (p) => /Web3/i.test(p.category) },
+];
+
+export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => {
+  const [filter, setFilter] = useState('all');
+  const active = FILTERS.find((f) => f.id === filter) ?? FILTERS[0];
+  const shown = projects.filter(active.test);
+  return (
   <Section
     id="work"
     index="02"
@@ -16,9 +31,36 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
     title="Things I've engineered, shipped and kept improving."
     intro="A collection of systems where software, data and AI meet real constraints — most of them live on the web right now."
   >
+    <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects">
+      <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Filter the archive /</span>
+      {FILTERS.map((f) => {
+        const n = projects.filter(f.test).length;
+        if (!n) return null;
+        const on = f.id === filter;
+        return (
+          <button
+            key={f.id}
+            onClick={() => setFilter(f.id)}
+            aria-pressed={on}
+            className={`inline-flex items-center gap-2 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors duration-300 ${
+              on ? 'border-ember bg-ember text-white' : 'border-line text-fog-2 hover:border-ember/60 hover:text-fog'
+            }`}
+          >
+            {f.label}
+            <span className={on ? 'text-white/80' : 'text-fog-3'}>{String(n).padStart(2, '0')}</span>
+          </button>
+        );
+      })}
+      <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3" aria-live="polite">
+        Showing {String(shown.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+      </span>
+    </div>
     <ul className="mb-16 border-t border-line">
-      {projects.map((p, i) => (
+      <AnimatePresence initial={false} mode="popLayout">
+      {shown.map((p) => (
         <motion.li
+          layout
+          exit={{ opacity: 0, y: -10, transition: { duration: 0.2 } }}
           key={p.id}
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -30,7 +72,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
           <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0 bg-night-2 transition-all duration-500 group-hover:w-full" />
           <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[2px] origin-top scale-y-0 bg-ember transition-transform duration-500 group-hover:scale-y-100" />
           <div className="relative grid gap-4 px-1 py-8 sm:px-4 lg:grid-cols-[80px_1.1fr_1.3fr_auto] lg:items-start lg:gap-8">
-            <span className="font-mono text-[11px] text-fog-3">P/{String(i + 1).padStart(3, '0')}</span>
+            <span className="font-mono text-[11px] text-fog-3">P/{String(projects.indexOf(p) + 1).padStart(3, '0')}</span>
 
             <div>
               <button
@@ -89,6 +131,8 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
           </div>
         </motion.li>
       ))}
+      </AnimatePresence>
     </ul>
   </Section>
-);
+  );
+};
