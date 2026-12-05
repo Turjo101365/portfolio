@@ -6,7 +6,7 @@ import { Section } from './Section';
 export const Research: React.FC = () => (
   <Section
     id="research"
-    index="05"
+    index="06"
     bigWord="Research"
     accent="asked honestly."
     name="Research"
