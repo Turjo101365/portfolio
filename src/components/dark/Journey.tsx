@@ -68,7 +68,7 @@ const Track: React.FC<{ title: string; icon: React.ReactNode; stops: Stop[] }> =
 export const Journey: React.FC = () => (
   <Section
     id="journey"
-    index="08"
+    index="01"
     bigWord="Path"
     name="The path so far"
     title="Where I learned, and where I led."
