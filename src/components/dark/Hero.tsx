@@ -142,7 +142,7 @@ export const Hero: React.FC = () => (
             </div>
             {/* the photo itself, sharp */}
             <div className="absolute bottom-[9%] left-0 right-[9%] top-0 overflow-hidden rounded-[1.6rem] border-[3px] border-fog/85 bg-night-2 shadow-[0_24px_50px_-22px_rgba(0,0,0,0.8)]">
-              <img src="/turjo.jpg" alt="Tanmoy Chowdhury Turjo" width={640} height={640} className="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.04]" />
+              <img src="/turjo.jpg" alt="Tanmoy Chowdhury Turjo" width={900} height={900} className="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.04]" />
             </div>
             <span aria-hidden="true" className="absolute right-[4%] top-[4%] h-2.5 w-2.5 rounded-full bg-ember shadow-[0_0_14px_#ef4444]" />
           </div>
