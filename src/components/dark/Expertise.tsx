@@ -12,7 +12,7 @@ interface Discipline {
   practices: { name: string; body: string }[];
 }
 
-const disciplines: Discipline[] = [
+export const disciplines: Discipline[] = [
   {
     title: 'Full-Stack Systems',
     hint: 'Ship the whole product',
