@@ -9,6 +9,7 @@ import { GithubIcon } from '../Icons';
 import { ProjectCover } from './ProjectCover';
 import { BrowserShot } from './BrowserShot';
 import { Tilt } from './Effects';
+import { HoverBadge, ClipReveal } from './Showcase';
 
 /** Filters for the project list; a project can sit under more than one. */
 const FILTERS: { id: string; label: string; test: (p: Project) => boolean }[] = [
@@ -118,7 +119,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
               </div>
               <button onClick={() => onOpen(p)} className="mt-5 block w-full max-w-[360px] transition-transform duration-500 group-hover:-translate-y-1" aria-label={`Open ${p.title} case study`}>
                 {p.screenshot ? (
-                  <Tilt max={6}><BrowserShot src={p.screenshot} url={p.liveUrl} title={p.title} className="transition-colors duration-500 group-hover:border-ember/60" /></Tilt>
+                  <HoverBadge><ClipReveal><Tilt max={6}><BrowserShot src={p.screenshot} url={p.liveUrl} title={p.title} className="transition-colors duration-500 group-hover:border-ember/60" /></Tilt></ClipReveal></HoverBadge>
                 ) : (
                   <ProjectCover id={p.id} className="aspect-[200/130] transition-colors duration-500 group-hover:border-ember/60" />
                 )}
