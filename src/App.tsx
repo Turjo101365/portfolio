@@ -13,6 +13,7 @@ import { Stats } from './components/dark/Stats';
 import { About } from './components/dark/About';
 import { Journey } from './components/dark/Journey';
 import { Ribbon } from './components/dark/Ribbon';
+import { ProjectReel, ScrollStatement, CallToAction } from './components/dark/Showcase';
 import { Contact, Footer } from './components/dark/Contact';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { CommandPalette } from './components/CommandPalette';
@@ -35,9 +36,11 @@ export const App: React.FC = () => {
         <Nav onOpenSearch={() => setSearchOpen(true)} />
         <main className="relative z-10">
           <Hero />
+          <ProjectReel />
           <Journey />
           <Toolbox />
           <Expertise />
+          <ScrollStatement label="How I work" text="I build backends that hold under load, AI that knows its limits, and interfaces people actually use." accentWords={["load","limits","use"]} />
           <Work onOpen={setSelectedProject} />
           <Ribbon words={['Systems into reality', 'Ideas into interfaces', 'Built to be used', 'Shipped, not just sketched', 'Live on the web']} />
           <Live />
@@ -46,6 +49,7 @@ export const App: React.FC = () => {
           <Stats />
           <About />
           <Ribbon reverse words={['Open to internships', 'Backend & AI systems', 'Research collaborations', 'Hackathon teams', 'Dhaka, Bangladesh']} />
+          <CallToAction />
           <Contact />
         </main>
         <div className="relative z-10">
