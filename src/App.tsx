@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Nav } from './components/dark/Nav';
 import { Hero } from './components/dark/Hero';
-import { Expertise } from './components/dark/Expertise';
 import { Work } from './components/dark/Work';
 import { Research } from './components/dark/Research';
 import { Live } from './components/dark/Live';
@@ -13,6 +12,7 @@ import { Stats } from './components/dark/Stats';
 import { About } from './components/dark/About';
 import { Journey } from './components/dark/Journey';
 import { Ribbon } from './components/dark/Ribbon';
+import { ExpertiseStage, BeliefStage, WorkIntro } from './components/dark/Scenes';
 import { GlassEdge } from './components/dark/Extras';
 import { ProjectReel, ScrollStatement, CallToAction } from './components/dark/Showcase';
 import { Contact, Footer } from './components/dark/Contact';
@@ -40,12 +40,14 @@ export const App: React.FC = () => {
           <ProjectReel />
           <Journey />
           <Toolbox />
-          <Expertise />
+          <ExpertiseStage />
           <ScrollStatement label="How I work" text="I build backends that hold under load, AI that knows its limits, and interfaces people actually use." accentWords={["load","limits","use"]} />
+          <WorkIntro />
           <Work onOpen={setSelectedProject} />
           <Ribbon words={['Systems into reality', 'Ideas into interfaces', 'Built to be used', 'Shipped, not just sketched', 'Live on the web']} />
           <Live />
           <Research />
+          <BeliefStage />
           <Achievements />
           <Stats />
           <About />
