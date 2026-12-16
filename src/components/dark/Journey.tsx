@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, Users } from 'lucide-react';
 import { Section } from './Section';
+import { DigitScramble, FolderTop, SpotLayers, spotMove } from './Extras';
 
 type Stop = { when: string; kind: string; place: string; detail: string; note?: string; now?: boolean };
 
@@ -23,19 +24,21 @@ const Card: React.FC<{ s: Stop; i: number; side: 'left' | 'right' }> = ({ s, i, 
     whileInView={{ opacity: 1, x: 0 }}
     viewport={{ once: true, margin: '0px 0px -60px 0px' }}
     transition={{ duration: 0.7, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
-    className={`relative md:w-[calc(50%-28px)] ${side === 'right' ? 'md:ml-auto' : ''}`}
+    className={`relative pt-7 md:w-[calc(50%-28px)] ${side === 'right' ? 'md:ml-auto' : ''}`}
   >
     {/* dot on the centre line */}
     <span
       aria-hidden="true"
-      className={`absolute top-6 hidden h-3 w-3 rounded-full border-2 border-ember bg-night md:block ${side === 'left' ? '-right-[34px]' : '-left-[34px]'} ${s.now ? 'shadow-[0_0_0_6px_rgba(239,68,68,0.18)]' : ''}`}
+      className={`absolute top-[3.25rem] hidden h-3 w-3 rounded-full border-2 border-ember bg-night md:block ${side === 'left' ? '-right-[34px]' : '-left-[34px]'} ${s.now ? 'shadow-[0_0_0_6px_rgba(239,68,68,0.18)]' : ''}`}
     />
-    <div className="group relative border border-line bg-night-2/70 p-5 backdrop-blur-[2px] transition-colors duration-300 hover:border-ember/60">
+    <div onPointerMove={spotMove} className="group group/folder group/spot relative border border-line bg-night-2/70 p-5 backdrop-blur-[2px] transition-colors duration-300 hover:border-ember/60">
+      <FolderTop />
+      <SpotLayers size={300} />
       <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gradient-to-r from-ember to-transparent transition-transform duration-500 group-hover:scale-x-100" />
       <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.14em]">
         <span className={s.now ? 'flex items-center gap-1.5 text-ember-soft' : 'text-fog-3'}>
           {s.now && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" />}
-          {s.when}
+          <DigitScramble value={s.when} />
         </span>
         <span className="text-fog-3">{String(i + 1).padStart(2, '0')}</span>
       </div>
