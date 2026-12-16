@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion, useMotionValue, useScroll, useSpring, useTransform, useVelocity, MotionValue } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/projects';
+import { DotField } from './Extras';
 
 /* ------------------------------------------------------------------ */
 /* Project reel: an auto-scrolling strip of real project screenshots. */
@@ -271,6 +272,7 @@ export const CallToAction: React.FC = () => {
         onPointerLeave={() => nx.set(0)}
         className="relative mx-auto max-w-6xl overflow-hidden border-x border-line px-5 py-24 sm:px-8 sm:py-36"
       >
+        <DotField />
         <motion.div aria-hidden="true" style={{ scale: glow }} className="pointer-events-none absolute inset-0 bg-[radial-gradient(36rem_22rem_at_50%_65%,rgba(239,68,68,0.22),transparent_70%)]" />
         {floaters.map((f, k) =>
           shots[f.i] ? <Floater key={f.i} index={k} src={shots[f.i].screenshot!} className={f.className} depth={f.depth} rotate={f.rotate} progress={scrollYProgress} nx={nx} /> : null,

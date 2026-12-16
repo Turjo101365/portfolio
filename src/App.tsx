@@ -13,6 +13,7 @@ import { Stats } from './components/dark/Stats';
 import { About } from './components/dark/About';
 import { Journey } from './components/dark/Journey';
 import { Ribbon } from './components/dark/Ribbon';
+import { GlassEdge } from './components/dark/Extras';
 import { ProjectReel, ScrollStatement, CallToAction } from './components/dark/Showcase';
 import { Contact, Footer } from './components/dark/Contact';
 import { CaseStudyModal } from './components/CaseStudyModal';
@@ -62,6 +63,7 @@ export const App: React.FC = () => {
           onClose={() => setSearchOpen(false)}
           onSelectProject={(p) => setSelectedProject(p)}
         />
+        <GlassEdge />
         <BackToTop />
         <Cursor />
         <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[80] opacity-[0.05] mix-blend-overlay" />
