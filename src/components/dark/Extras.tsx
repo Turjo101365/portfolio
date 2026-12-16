@@ -13,7 +13,12 @@ export const GlassEdge: React.FC = () => {
     const check = () => {
       raf = 0;
       const left = document.documentElement.scrollHeight - (window.scrollY + window.innerHeight);
-      setHidden(left < 260);
+      const vh = window.innerHeight;
+      const covered = Array.from(document.querySelectorAll('[data-glass-off]')).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < vh - 60 && r.bottom > vh;
+      });
+      setHidden(left < 260 || covered);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(check);
