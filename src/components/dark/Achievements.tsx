@@ -7,6 +7,7 @@ import { awards } from '../../data/awards';
 const FEATURED = new Set(['shenzhen-fintechathon-2026']);
 const slots = awards.length + awards.filter((a) => FEATURED.has(a.id)).length;
 import { Section } from './Section';
+import { SpotLayers, spotMove } from './Extras';
 
 export const Achievements: React.FC = () => (
   <Section id="awards" index="07" bigWord="Proof" count={{ n: awards.length, label: 'recognitions' }} name="Achievements" title="A few things I've done along the way.">
@@ -22,9 +23,11 @@ export const Achievements: React.FC = () => (
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: '0px 0px -60px 0px' }}
             transition={{ duration: 0.8, delay: (i % 2) * 0.12 }}
-            className={`group relative flex min-h-[230px] flex-col overflow-hidden border-b border-r border-line p-6 sm:p-8 ${featured ? 'bg-ember/[0.06] sm:col-span-2' : ''}`}
+            onPointerMove={spotMove}
+            className={`group group/spot relative flex min-h-[230px] flex-col overflow-hidden border-b border-r border-line p-6 sm:p-8 ${featured ? 'bg-ember/[0.06] sm:col-span-2' : ''}`}
           >
             <span aria-hidden="true" className="absolute inset-0 translate-y-full bg-ember/[0.07] transition-transform duration-700 ease-out group-hover:translate-y-0" />
+            <SpotLayers />
             <div className="relative flex items-start justify-between">
               <span className="flex flex-wrap items-center gap-3 font-mono text-[11px] text-fog-3">
                 [ 0{i + 1} ]
