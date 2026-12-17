@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useAnimationFrame, useMotionValue } from 'framer-motion';
+import { motion, useAnimationFrame, useMotionValue, useMotionValueEvent, useSpring, type MotionValue } from 'framer-motion';
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -164,26 +164,29 @@ export const useJelly = (count: number) => {
 export const JellyText: React.FC<{ text: string; className?: string; letterClassName?: string }> = ({ text, className = '', letterClassName = '' }) => {
   const chars = [...text];
   const { kicks, kick } = useJelly(chars.length);
+  // Keep each word on one line: letters are grouped per word, spaces sit between the groups.
+  const words: number[][] = [[]];
+  chars.forEach((c, i) => (c === ' ' ? words.push([]) : words[words.length - 1].push(i)));
   return (
     <span className={className}>
       <span className="sr-only">{text}</span>
-      {chars.map((c, i) =>
-        c === ' ' ? (
-          <span key={i} aria-hidden="true">
-            {' '}
+      {words.map((w, wi) => (
+        <React.Fragment key={wi}>
+          {wi > 0 && <span aria-hidden="true"> </span>}
+          <span aria-hidden="true" className="inline-block whitespace-nowrap">
+            {w.map((i) => (
+              <span
+                key={`${i}-${kicks[i]}`}
+                onPointerEnter={() => kick(i)}
+                className={`inline-block ${kicks[i] ? 'jelly' : ''} ${letterClassName}`}
+                style={{ ['--jr' as string]: `${i % 2 ? 7 : -7}deg` } as React.CSSProperties}
+              >
+                {chars[i]}
+              </span>
+            ))}
           </span>
-        ) : (
-          <span
-            key={`${i}-${kicks[i]}`}
-            aria-hidden="true"
-            onPointerEnter={() => kick(i)}
-            className={`inline-block ${kicks[i] ? 'jelly' : ''} ${letterClassName}`}
-            style={{ ['--jr' as string]: `${i % 2 ? 7 : -7}deg` } as React.CSSProperties}
-          >
-            {c}
-          </span>
-        ),
-      )}
+        </React.Fragment>
+      ))}
     </span>
   );
 };
@@ -220,5 +223,98 @@ export const Equalizer: React.FC<{ className?: string }> = ({ className = '' }) 
         />
       ))}
     </svg>
+  );
+};
+
+/* ------------------------------------------------------------------ */
+/* Wave text: on hover of the surrounding link, the letters hop one    */
+/* after another like a wave. Pure CSS; off for reduced motion.        */
+/* ------------------------------------------------------------------ */
+
+export const WaveText: React.FC<{ text: string; className?: string }> = ({ text, className = '' }) => (
+  <span className={`wave ${className}`}>
+    <span className="sr-only">{text}</span>
+    {[...text].map((c, i) => (
+      <span key={i} aria-hidden="true" className="wave__ch" style={{ ['--d' as string]: i } as React.CSSProperties}>
+        {c === ' ' ? '\u00a0' : c}
+      </span>
+    ))}
+  </span>
+);
+
+/* ------------------------------------------------------------------ */
+/* Dodge tags: small labels that pop in with a bounce, then lean away  */
+/* from the pointer when it comes close, and spring back after.        */
+/* ------------------------------------------------------------------ */
+
+const DodgeItem: React.FC<{ index: number; px: MotionValue<number>; py: MotionValue<number>; children: React.ReactNode; className?: string }> = ({
+  index,
+  px,
+  py,
+  children,
+  className = '',
+}) => {
+  const ref = useRef<HTMLLIElement>(null);
+  const x = useSpring(0, { stiffness: 260, damping: 14 });
+  const y = useSpring(0, { stiffness: 260, damping: 14 });
+  const r = useSpring(0, { stiffness: 260, damping: 14 });
+  const move = () => {
+    const el = ref.current;
+    if (!el || reduced()) return;
+    const b = el.getBoundingClientRect();
+    const dx = b.left + b.width / 2 - px.get();
+    const dy = b.top + b.height / 2 - py.get();
+    const d = Math.hypot(dx, dy);
+    const reach = 110;
+    if (px.get() < 0 || d > reach) {
+      x.set(0);
+      y.set(0);
+      r.set(0);
+      return;
+    }
+    const push = (1 - d / reach) * 16;
+    x.set((dx / (d || 1)) * push);
+    y.set((dy / (d || 1)) * push);
+    r.set((dx > 0 ? 1 : -1) * push * 0.5);
+  };
+  useMotionValueEvent(px, 'change', move);
+  useMotionValueEvent(py, 'change', move);
+  return (
+    <motion.li
+      ref={ref}
+      style={{ x, y, rotate: r }}
+      initial={{ opacity: 0, scale: 0.4 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ type: 'spring', stiffness: 420, damping: 11, delay: index * 0.08 }}
+      className={className}
+    >
+      {children}
+    </motion.li>
+  );
+};
+
+export const DodgeTags: React.FC<{ items: React.ReactNode[]; className?: string; itemClassName?: string }> = ({ items, className = '', itemClassName = '' }) => {
+  const px = useMotionValue(-1);
+  const py = useMotionValue(-1);
+  return (
+    <ul
+      className={className}
+      onPointerMove={(e) => {
+        if (e.pointerType !== 'mouse') return;
+        px.set(e.clientX);
+        py.set(e.clientY);
+      }}
+      onPointerLeave={() => {
+        px.set(-1);
+        py.set(-1);
+      }}
+    >
+      {items.map((it, i) => (
+        <DodgeItem key={i} index={i} px={px} py={py} className={itemClassName}>
+          {it}
+        </DodgeItem>
+      ))}
+    </ul>
   );
 };
