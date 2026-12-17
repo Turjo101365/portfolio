@@ -15,7 +15,7 @@ const LINKEDIN = 'https://www.linkedin.com/in/tanmoy-chowdhury-turjo-62386644a/'
 const GITHUB = 'https://github.com/Turjo101365';
 
 const CHANNELS: { name: string; handle: string; href: string; best: string }[] = [
-  { name: 'Contact form', handle: 'Right here, below', href: '#contact-form', best: 'The fastest way. Your message lands in my inbox as an email and is saved, so it never gets lost.' },
+  { name: 'Contact form', handle: 'Right here, below', href: '#contact-form', best: 'The fastest way. Your message lands in my inbox as an email, and I reply from there.' },
   { name: 'Email', handle: EMAIL, href: `mailto:${EMAIL}`, best: 'Job and internship offers, research ideas, or anything with attachments (CV, brief, paper).' },
   { name: 'LinkedIn', handle: 'Tanmoy Chowdhury Turjo', href: LINKEDIN, best: 'Recruiters and professional introductions. Add a line about why you are connecting.' },
   { name: 'GitHub', handle: '@Turjo101365', href: GITHUB, best: 'Questions about my code — open an issue on the repository, or star and follow to keep up.' },
