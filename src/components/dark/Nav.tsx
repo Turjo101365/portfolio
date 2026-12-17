@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { Scramble } from './Scramble';
 
@@ -15,10 +15,28 @@ const links = [
 ];
 
 export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) => {
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 30 });
   const [active, setActive] = useState('');
   const [open, setOpen] = useState(false);
+  const [tucked, setTucked] = useState(false);
+
+  // Slide the bar away while reading down the page, bring it back on any scroll up
+  // (or when the pointer reaches the top edge).
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const prev = scrollY.getPrevious() ?? y;
+    if (y < 320) setTucked(false);
+    else if (y > prev + 4) setTucked(true);
+    else if (y < prev - 4) setTucked(false);
+  });
+  useEffect(() => {
+    const peek = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && e.clientY < 64) setTucked(false);
+    };
+    window.addEventListener('pointermove', peek, { passive: true });
+    return () => window.removeEventListener('pointermove', peek);
+  }, []);
+  const hide = tucked && !open;
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,10 +55,16 @@ export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) =>
 
   return (
     <motion.header
+      animate={{ y: hide ? '-100%' : '0%' }}
+      transition={{ duration: hide ? 0.45 : 0.6, ease: [0.16, 1, 0.3, 1] }}
+      onFocusCapture={() => setTucked(false)}
+      className="fixed inset-x-0 top-0 z-50"
+    >
+    <motion.div
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ delay: 1.6, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="fixed inset-x-0 top-0 z-50 border-b border-line bg-night/80 backdrop-blur-md"
+      className="relative border-b border-line bg-night/80 backdrop-blur-md"
     >
       <motion.div style={{ scaleX: progress }} className="absolute inset-x-0 top-0 h-[2px] origin-left bg-ember" />
       <nav className="mx-auto flex h-14 max-w-6xl items-center justify-between border-x border-line px-5 sm:px-8">
@@ -112,6 +136,7 @@ export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) =>
           </motion.div>
         )}
       </AnimatePresence>
+    </motion.div>
     </motion.header>
   );
 };

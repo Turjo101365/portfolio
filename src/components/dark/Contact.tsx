@@ -7,6 +7,7 @@ import { Magnetic } from './Magnetic';
 import { GridPatch } from './GridPatch';
 import { Scramble } from './Scramble';
 import { BigWord } from './Effects';
+import { Equalizer, JellyText, RollText, floodHandlers, useJelly } from '../fx/Motion';
 
 const EMAIL = 'turjo5892@gmail.com';
 
@@ -59,9 +60,10 @@ export const Contact: React.FC = () => {
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="font-tight text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-fog sm:text-7xl lg:text-[5.5rem]"
             >
-              Got a hard problem
+              <JellyText text="Got a hard problem" />
               <br />
-              worth solving?<span className="animate-blink text-ember">_</span>
+              <JellyText text="worth solving?" />
+              <span className="animate-blink text-ember">_</span>
             </motion.h2>
 
             <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -73,9 +75,10 @@ export const Contact: React.FC = () => {
                 <Magnetic>
                 <a
                   href="#contact-form"
-                  className="group inline-flex items-center gap-2 bg-ember px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-ember-deep"
+                  {...floodHandlers}
+                  className="flood group inline-flex items-center gap-2 bg-ember px-5 py-3 text-sm font-medium text-white [--flood:#991b1b]"
                 >
-                  Send me a message
+                  <RollText text="Send me a message" />
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 </Magnetic>
@@ -172,17 +175,32 @@ export const Contact: React.FC = () => {
 };
 
 /** Huge outlined wordmark that fills with red as it scrolls into view. */
+const WORD = [...'TURJO'];
+
 const Wordmark: React.FC = () => {
   const ref = useRef<HTMLDivElement>(null);
+  // touching a letter bounces it in both the outline and the filled layer
+  const { kicks, kick } = useJelly(WORD.length);
+  const letters = (fill: boolean) =>
+    WORD.map((c, i) => (
+      <span
+        key={`${i}-${kicks[i]}`}
+        onPointerEnter={() => kick(i)}
+        className={`inline-block ${kicks[i] ? 'jelly' : ''} ${fill ? 'bg-gradient-to-b from-ember to-ember-deep bg-clip-text' : ''}`}
+        style={{ ['--jr' as string]: `${i % 2 ? 6 : -6}deg` } as React.CSSProperties}
+      >
+        {c}
+      </span>
+    ));
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end end'] });
   const clip = useTransform(scrollYProgress, [0.1, 1], ['inset(0 100% 0 0)', 'inset(0 0% 0 0)']);
   const y = useTransform(scrollYProgress, [0, 1], [60, 0]);
   const cls = 'block select-none text-center font-tight text-[26vw] font-semibold leading-[0.8] tracking-[-0.06em] lg:text-[15.5rem]';
   return (
     <motion.div ref={ref} style={{ y }} aria-hidden="true" className="relative overflow-hidden pt-6">
-      <span className={`${cls} text-transparent [-webkit-text-stroke:1px_#3a3734]`}>TURJO</span>
-      <motion.span style={{ clipPath: clip }} className={`${cls} absolute inset-x-0 top-6 bg-gradient-to-b from-ember to-ember-deep bg-clip-text text-transparent`}>
-        TURJO
+      <span className={`${cls} text-transparent [-webkit-text-stroke:1px_#3a3734]`}>{letters(false)}</span>
+      <motion.span style={{ clipPath: clip }} className={`${cls} absolute inset-x-0 top-6 text-transparent`}>
+        {letters(true)}
       </motion.span>
     </motion.div>
   );
@@ -203,7 +221,10 @@ export const Footer: React.FC = () => {
         <Rule />
         <div className="flex flex-wrap items-end justify-between gap-6 py-8">
           <div>
-            <p className="font-tight font-medium tracking-tight text-fog">Tanmoy Chowdhury Turjo</p>
+            <p className="flex items-center gap-2.5 font-tight font-medium tracking-tight text-fog">
+              <Equalizer className="h-4 w-auto" />
+              Tanmoy Chowdhury Turjo
+            </p>
             <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Full-stack · AI systems · Research</p>
           </div>
           <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Dhaka {time} BST</p>
