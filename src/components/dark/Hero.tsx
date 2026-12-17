@@ -10,7 +10,7 @@ import { CountUp } from './CountUp';
 import { Magnetic } from './Magnetic';
 import { GridPatch } from './GridPatch';
 import { HeroGlow } from './Showcase';
-import { RollText, SpinBadge, floodHandlers } from '../fx/Motion';
+import { RollText, SpinBadge, floodHandlers, JellyText } from '../fx/Motion';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const D = 1.7; // after preloader
@@ -51,7 +51,7 @@ export const Hero: React.FC = () => (
             transition={{ delay: D + 0.05, duration: 0.6, ease }}
             className="mt-6 font-tight text-xl tracking-tight text-fog-2 sm:text-2xl"
           >
-            Hi, I&apos;m <span className="text-fog">Tanmoy Chowdhury Turjo</span>
+            Hi, I&apos;m <JellyText text="Tanmoy Chowdhury Turjo" className="text-fog" />
             <motion.span
               aria-hidden="true"
               className="ml-2 inline-block origin-[70%_70%]"
