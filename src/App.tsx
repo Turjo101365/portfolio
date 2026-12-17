@@ -22,6 +22,7 @@ import { Preloader } from './components/fx/Preloader';
 import { BackToTop } from './components/fx/BackToTop';
 import { Cursor } from './components/dark/Cursor';
 import { SmoothScroll } from './components/dark/SmoothScroll';
+import { ClickSparks } from './components/fx/Motion';
 import { Project } from './types';
 
 export const App: React.FC = () => {
@@ -68,6 +69,7 @@ export const App: React.FC = () => {
         <GlassEdge />
         <BackToTop />
         <Cursor />
+        <ClickSparks />
         <div aria-hidden="true" className="grain pointer-events-none fixed inset-0 z-[80] opacity-[0.05] mix-blend-overlay" />
       </div>
     </MotionConfig>

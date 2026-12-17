@@ -10,6 +10,7 @@ import { CountUp } from './CountUp';
 import { Magnetic } from './Magnetic';
 import { GridPatch } from './GridPatch';
 import { HeroGlow } from './Showcase';
+import { RollText, SpinBadge, floodHandlers } from '../fx/Motion';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const D = 1.7; // after preloader
@@ -113,18 +114,20 @@ export const Hero: React.FC = () => (
             <Magnetic>
             <a
               href="#work"
-              className="group inline-flex items-center gap-2 bg-fog px-5 py-3 text-sm font-medium text-night transition-colors hover:bg-ember hover:text-white"
+              {...floodHandlers}
+              className="flood group inline-flex items-center gap-2 bg-fog px-5 py-3 text-sm font-medium text-night transition-colors duration-300 hover:text-white"
             >
-              View my work
+              <RollText text="View my work" />
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             </Magnetic>
             <Magnetic>
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 border border-line-strong px-5 py-3 text-sm font-medium text-fog transition-colors hover:border-ember hover:text-ember-soft"
+              {...floodHandlers}
+              className="flood group inline-flex items-center gap-2 border border-line-strong px-5 py-3 text-sm font-medium text-fog transition-colors duration-300 hover:border-ember hover:text-white"
             >
-              Let&apos;s talk
+              <RollText text="Let's talk" />
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             </Magnetic>
@@ -147,6 +150,13 @@ export const Hero: React.FC = () => (
               <img src="/turjo.jpg" alt="Tanmoy Chowdhury Turjo" width={900} height={900} className="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.04]" />
             </div>
             <span aria-hidden="true" className="absolute right-[4%] top-[4%] h-2.5 w-2.5 rounded-full bg-ember shadow-[0_0_14px_#ef4444]" />
+            <SpinBadge
+              href="#contact"
+              label="Open to internships: get in touch"
+              text="Open to internships ✦ Backend & AI ✦ "
+              delay={D + 1.3}
+              className="absolute -left-3 bottom-[4%] h-24 w-24 sm:-left-6 sm:h-28 sm:w-28"
+            />
           </div>
           <p className="mt-5 text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3">
             Based in Dhaka · CSE @ AUST
