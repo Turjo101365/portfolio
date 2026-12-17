@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform, MotionValue } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, MotionValue } from 'framer-motion';
 import { disciplines } from './Expertise';
 import { Label, Rule } from './Section';
 
@@ -190,41 +190,46 @@ export const BeliefStage: React.FC = () => {
 };
 
 /* ------------------------------------------------------------------ */
-/* Work intro: a capsule holding WORK that copies itself into a wall   */
+/* Word intro: a capsule rises, a word fills it from the bottom, then  */
+/* the word copies itself out sideways into a wall and fades. First    */
+/* made for Work; now opens other sections too.                        */
 /* ------------------------------------------------------------------ */
 
-const LETTERS = ['W', 'O', 'R', 'K'];
 const COPIES = 7;
 
-const WallRow: React.FC<{ letter: string; spread: MotionValue<number>; sway: MotionValue<number>; row: number }> = ({ letter, spread, sway, row }) => {
+const WallRow: React.FC<{ letter: string; spread: MotionValue<number>; sway: MotionValue<number>; row: number; rowVh: number }> = ({ letter, spread, sway, row, rowVh }) => {
   const x = useTransform(sway, (v) => `${Math.sin(v * 6 + row) * 1.2}vw`);
   return (
-    <motion.div style={{ x }} className="relative flex h-[15vh] items-center justify-center sm:h-[17vh]">
+    <motion.div style={{ x, height: `${rowVh}vh` }} className="relative flex items-center justify-center">
       {Array.from({ length: COPIES * 2 }, (_, k) => {
         const side = k < COPIES ? -1 : 1;
         const step = (k % COPIES) + 1;
-        return <Copy key={k} letter={letter} side={side} step={step} spread={spread} />;
+        return <Copy key={k} letter={letter} side={side} step={step} spread={spread} rowVh={rowVh} />;
       })}
     </motion.div>
   );
 };
 
-const Copy: React.FC<{ letter: string; side: number; step: number; spread: MotionValue<number> }> = ({ letter, side, step, spread }) => {
-  const x = useTransform(spread, (s) => `${side * step * s * 13}vh`);
+const Copy: React.FC<{ letter: string; side: number; step: number; spread: MotionValue<number>; rowVh: number }> = ({ letter, side, step, spread, rowVh }) => {
+  const x = useTransform(spread, (s) => `${side * step * s * rowVh * 0.78}vh`);
   const opacity = useTransform(spread, [0, 0.15, 1], [0, 0.5, 1 - step * 0.07]);
   return (
     <motion.span
       aria-hidden="true"
-      style={{ x, opacity, WebkitTextStroke: '1px rgba(236,233,228,0.28)' }}
-      className="absolute font-condensed text-[14vh] leading-none text-transparent sm:text-[16vh]"
+      style={{ x, opacity, fontSize: `${rowVh * 0.94}vh`, WebkitTextStroke: '1px rgba(236,233,228,0.28)' }}
+      className="absolute font-condensed leading-none text-transparent"
     >
       {letter}
     </motion.span>
   );
 };
 
-export const WorkIntro: React.FC = () => {
+export const WordIntro: React.FC<{ word: string; label: string; height?: string }> = ({ word, label, height = '220vh' }) => {
   const ref = useRef<HTMLDivElement>(null);
+  const still = useReducedMotion();
+  const letters = [...word.toUpperCase()];
+  // Letters stack top to bottom; longer words get shorter rows so the column always fits the screen.
+  const rowVh = Math.min(17, 66 / letters.length);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const capsuleY = useTransform(p, [0, 0.22], ['40vh', '0vh']);
   const capsuleScale = useTransform(p, [0.22, 0.45], [1, 1.6]);
@@ -233,35 +238,56 @@ export const WorkIntro: React.FC = () => {
   const clip = useTransform(clipTop, (v) => `inset(${v.toFixed(2)}% 0% 0% 0%)`);
   const spread = useTransform(p, [0.3, 0.7], [0, 1]);
   const fade = useTransform(p, [0.86, 1], [1, 0]);
+
+  const word$ = (
+    <>
+      {letters.map((l, k) => (
+        <span key={k} style={{ height: `${rowVh}vh`, fontSize: `${rowVh * 0.94}vh` }} className="flex items-center font-condensed leading-none text-ember">
+          {l}
+        </span>
+      ))}
+    </>
+  );
+
+  // Reduced motion: no pinning and no scroll-driven movement, just the word in place.
+  if (still) {
+    return (
+      <section data-glass-off aria-label={label} className="relative">
+        <div className="relative mx-auto flex max-w-6xl flex-col items-center border-x border-line py-16">
+          <p className="mb-6 font-mono text-[10px] uppercase tracking-[0.16em] text-fog-3">/ {label}</p>
+          <div aria-hidden="true" className="flex flex-col items-center [zoom:0.6]">{word$}</div>
+        </div>
+      </section>
+    );
+  }
+
   return (
-    <section ref={ref} data-glass-off aria-label="Selected work" className="relative h-[280vh]">
+    <section ref={ref} data-glass-off aria-label={label} style={{ height }} className="relative">
       <div className="sticky top-0 h-screen overflow-hidden">
         <motion.div style={{ opacity: fade }} className="relative mx-auto h-full max-w-6xl border-x border-line">
           <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(rgba(248,113,113,0.18)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
           {/* wall */}
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            {LETTERS.map((l, r) => (
-              <WallRow key={l} letter={l} row={r} spread={spread} sway={p} />
+            {letters.map((l, r) => (
+              <WallRow key={r} letter={l} row={r} spread={spread} sway={p} rowVh={rowVh} />
             ))}
           </div>
           {/* capsule */}
           <div aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
             <motion.div
-              style={{ y: capsuleY, scale: capsuleScale, opacity: capsuleOpacity }}
-              className="h-[72vh] w-[20vh] rounded-full border border-ember/40 bg-night/70 shadow-[0_0_80px_rgba(239,68,68,0.12)]"
+              style={{ y: capsuleY, scale: capsuleScale, opacity: capsuleOpacity, width: `${Math.max(20, rowVh * 1.2)}vh` }}
+              className="h-[72vh] rounded-full border border-ember/40 bg-night/70 shadow-[0_0_80px_rgba(239,68,68,0.12)]"
             />
           </div>
           {/* the word */}
-          <motion.div style={{ clipPath: clip }} className="absolute inset-0 flex flex-col items-center justify-center">
-            {LETTERS.map((l) => (
-              <span key={l} className="flex h-[15vh] items-center font-condensed text-[14vh] leading-none text-ember sm:h-[17vh] sm:text-[16vh]">
-                {l}
-              </span>
-            ))}
+          <motion.div aria-hidden="true" style={{ clipPath: clip }} className="absolute inset-0 flex flex-col items-center justify-center">
+            {word$}
           </motion.div>
-          <p className="absolute left-5 top-24 font-mono text-[10px] uppercase tracking-[0.16em] text-fog-3 sm:left-8">/ Selected work</p>
+          <p className="absolute left-5 top-24 font-mono text-[10px] uppercase tracking-[0.16em] text-fog-3 sm:left-8">/ {label}</p>
         </motion.div>
       </div>
     </section>
   );
 };
+
+export const WorkIntro: React.FC = () => <WordIntro word="Work" label="Selected work" height="280vh" />;

@@ -145,6 +145,7 @@ sequenceDiagram
 | Achievements | Awards and recognitions | Medals, count-up |
 | Numbers | GitHub stats and charts | Charts |
 | About, Contact | Bio and the contact form | Scramble text, big outlined word, jelly letters on the heading and the footer wordmark, live equalizer mark, channel names that wave and arrows that hop on hover |
+| Section intros | Before the path, toolbox, work, live, research, achievements, about and contact sections | The Work intro, now shared: a capsule rises, the section word fills it from the bottom, then copies itself out into a wall and fades as you scroll |
 | Everywhere | Navigation and ribbons | Nav slides away while scrolling down and returns on scroll up; ribbons follow scroll speed and direction; cursor ring with press squish; click sparks on empty space; mobile menu opens with a curtain wipe and links rising from a mask |
 
 All motion respects reduced-motion settings; the canvas background pauses when the tab is hidden.
