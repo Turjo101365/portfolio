@@ -5,7 +5,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
  * Page-wide backdrop:
  *  - a canvas "network" of slow drifting points, joined by faint lines when they come close
  *    (and to the cursor), with a dot grid underneath;
- *  - vector decorations at the edges: glass orbs with orbiting moons, twinkling sparkles, plus marks, dot clusters and dashed rings,
+ *  - vector decorations at the edges: twinkling sparkles, plus marks, dot clusters and dashed rings,
  *    floating gently and moving at different speeds on scroll.
  */
 
@@ -92,40 +92,6 @@ const Network: React.FC = () => {
   return <canvas ref={ref} className="absolute inset-0 h-full w-full" />;
 };
 
-let orbId = 0;
-
-/** Glass orb with a tilted orbit ring and a small moon travelling round it. */
-const Orb: React.FC<{ size: number; color: string; tilt?: number; dur?: number }> = ({ size, color, tilt = -18, dur = 14 }) => {
-  const id = React.useMemo(() => `orb${orbId++}`, []);
-  const c = size / 2;
-  const r = size * 0.22;
-  const rx = size * 0.46;
-  const ry = size * 0.14;
-  return (
-    <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} fill="none">
-      <defs>
-        <radialGradient id={id} cx="35%" cy="30%" r="75%">
-          <stop offset="0" stopColor="#fff" stopOpacity="0.85" />
-          <stop offset="0.35" stopColor={color} stopOpacity="0.55" />
-          <stop offset="1" stopColor={color} stopOpacity="0.05" />
-        </radialGradient>
-      </defs>
-      <circle cx={c} cy={c} r={r * 2.2} fill={color} fillOpacity="0.06" />
-      <g transform={`rotate(${tilt} ${c} ${c})`}>
-        {/* back half of the orbit, behind the orb */}
-        <path d={`M${c - rx},${c} A${rx},${ry} 0 0 1 ${c + rx},${c}`} stroke={color} strokeOpacity="0.35" strokeDasharray="2 5" />
-      </g>
-      <circle cx={c} cy={c} r={r} fill={`url(#${id})`} stroke={color} strokeOpacity="0.5" />
-      <g transform={`rotate(${tilt} ${c} ${c})`}>
-        <path d={`M${c - rx},${c} A${rx},${ry} 0 0 0 ${c + rx},${c}`} stroke={color} strokeOpacity="0.7" />
-        <circle r="3" fill={color}>
-          <animateMotion dur={`${dur}s`} repeatCount="indefinite" path={`M${c - rx},${c} A${rx},${ry} 0 1 0 ${c + rx},${c} A${rx},${ry} 0 1 0 ${c - rx},${c}`} />
-        </circle>
-      </g>
-    </svg>
-  );
-};
-
 /** Four-point sparkle that twinkles. */
 const Sparkle: React.FC<{ size: number; color: string; dur?: number }> = ({ size, color, dur = 3 }) => (
   <motion.svg
@@ -157,12 +123,8 @@ const Ring: React.FC<{ size: number; color: string }> = ({ size, color }) => (
 type Deco = { el: React.ReactNode; left?: string; right?: string; top: string; speed: number; bob: number; dur: number; rot?: number };
 
 const DECOS: Deco[] = [
-  { el: <Orb size={120} color="#a78bfa" />, left: '1%', top: '16%', speed: -60, bob: 10, dur: 7 },
   { el: <Sparkle size={22} color="#5eead4" dur={3.2} />, left: '7%', top: '44%', speed: -120, bob: 8, dur: 6 },
-  { el: <Orb size={90} color="#86efac" tilt={14} dur={11} />, left: '2%', top: '76%', speed: -40, bob: 9, dur: 8 },
-  { el: <Orb size={104} color="#7dd3fc" tilt={20} dur={16} />, right: '2%', top: '11%', speed: -90, bob: 12, dur: 7.5 },
   { el: <Sparkle size={18} color="#f9a8d4" dur={2.6} />, right: '8%', top: '34%', speed: -150, bob: 7, dur: 6.5 },
-  { el: <Orb size={136} color="#fb923c" tilt={-24} dur={18} />, right: '0.5%', top: '64%', speed: -70, bob: 11, dur: 9 },
   { el: <Plus color="rgba(167,139,250,0.6)" />, left: '13%', top: '10%', speed: -30, bob: 4, dur: 5 },
   { el: <Plus color="rgba(239,68,68,0.6)" />, right: '14%', top: '20%', speed: -50, bob: 4, dur: 5.5 },
   { el: <Plus color="rgba(94,234,212,0.6)" />, right: '18%', top: '88%', speed: -20, bob: 4, dur: 6 },
