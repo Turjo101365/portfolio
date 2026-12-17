@@ -1,8 +1,8 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Where the contact form posts; defaults to FormSubmit's AJAX endpoint for the owner's inbox. */
-  readonly VITE_CONTACT_ENDPOINT?: string;
+  /** Web3Forms access key for the contact form; overrides the key built into ContactForm.tsx. */
+  readonly VITE_WEB3FORMS_KEY?: string;
 }
 interface ImportMeta {
   readonly env: ImportMetaEnv;

@@ -2,9 +2,10 @@ import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Loader2, TriangleAlert } from 'lucide-react';
 
-/* Messages go through FormSubmit, which emails them straight to the inbox below: no server or password to keep. */
-const INBOX = 'turjo5892@gmail.com';
-const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT || `https://formsubmit.co/ajax/${INBOX}`).replace(/\/+$/, '');
+/* Messages go through Web3Forms, which emails them straight to the owner's inbox: no server or password to keep.
+   The access key only says which inbox to deliver to, so it is safe to ship in the page. */
+const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '__WEB3FORMS_KEY__';
+const ENDPOINT = 'https://api.web3forms.com/submit';
 
 /* Must match TOPICS in server/app.js */
 const TOPICS = ['Internship / job', 'Research collaboration', 'Freelance / project', 'Hackathon team', 'Question about a project', 'Something else'];
@@ -56,16 +57,14 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
+          access_key: ACCESS_KEY,
+          subject: `Portfolio: ${f.subject.trim()} [${f.topic}]`,
+          from_name: `${f.name.trim()} via portfolio`,
           name: f.name.trim(),
           email: f.email.trim(),
           topic: f.topic,
-          subject: f.subject.trim(),
           message: f.message.trim(),
-          _subject: `Portfolio: ${f.subject.trim()} [${f.topic}]`,
-          _replyto: f.email.trim(),
-          _template: 'table',
-          _captcha: 'false',
-          _honey: honey,
+          botcheck: honey,
         }),
         signal: ctrl.signal,
       });
