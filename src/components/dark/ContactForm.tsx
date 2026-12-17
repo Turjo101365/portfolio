@@ -10,7 +10,7 @@ const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT || `https://formsubmit.c
 const TOPICS = ['Internship / job', 'Research collaboration', 'Freelance / project', 'Hackathon team', 'Question about a project', 'Something else'];
 
 type Fields = { name: string; email: string; topic: string; subject: string; message: string };
-type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent'; name: string } | { kind: 'error'; text: string };
+type Status = { kind: 'idle' } | { kind: 'sending' } | { kind: 'sent'; name: string } | { kind: 'error'; text: string; detail?: string };
 
 const EMPTY: Fields = { name: '', email: '', topic: '', subject: '', message: '' };
 
@@ -76,7 +76,9 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
         setF(EMPTY);
         return;
       }
-      setStatus({ kind: 'error', text: 'The message could not be sent right now.' });
+      /* Show what the mail service said (for example that the form still needs its one-time activation). */
+      const said = typeof j.message === 'string' ? j.message.replace(/<[^>]*>/g, '').trim().slice(0, 300) : '';
+      setStatus({ kind: 'error', text: 'The message could not be sent right now.', detail: said || `The mail service answered with status ${r.status}.` });
     } catch {
       setStatus({ kind: 'error', text: 'The message service is not reachable right now.' });
     }
@@ -176,6 +178,7 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
                 <TriangleAlert className="mt-0.5 h-4 w-4 flex-none text-ember" />
                 <span className="flex-1">
                   {status.text} Your message is not lost: send it by email instead, with your text already filled in.
+                  {status.detail && <span className="mt-2 block font-mono text-[11px] text-fog-2">{status.detail}</span>}
                   <span className="mt-3 flex flex-wrap gap-2">
                     <a href={mailto} className="inline-flex items-center gap-2 bg-ember px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-ember-deep">
                       Send it by email <ArrowRight className="h-3.5 w-3.5" />
