@@ -76,6 +76,17 @@ test('still saves the message when email sending fails', async () => {
   await s.close();
 });
 
+test('refuses messages when neither email nor a database is set up, so none are lost', async () => {
+  const s = await start({}, { configured: false, async notify() { return false; } });
+  const r = await post(s.base, good);
+  assert.equal(r.status, 503);
+  const h = await (await fetch(`${s.base}/api/health`)).json();
+  assert.equal(h.accepting, false);
+  const list = await (await fetch(`${s.base}/api/messages`, { headers: { Authorization: 'Bearer secret-token' } })).json();
+  assert.equal(list.messages.length, 0);
+  await s.close();
+});
+
 test('rate-limits a single address', async () => {
   const s = await start({ RATE_MAX: '2' });
   assert.equal((await post(s.base, good)).status, 201);
