@@ -12,7 +12,7 @@ import { Stats } from './components/dark/Stats';
 import { About } from './components/dark/About';
 import { Journey } from './components/dark/Journey';
 import { Ribbon } from './components/dark/Ribbon';
-import { ExpertiseStage, BeliefStage, WorkIntro } from './components/dark/Scenes';
+import { ExpertiseStage, BeliefStage, WorkIntro, WordIntro } from './components/dark/Scenes';
 import { GlassEdge } from './components/dark/Extras';
 import { ProjectReel, ScrollStatement, CallToAction } from './components/dark/Showcase';
 import { Contact, Footer } from './components/dark/Contact';
@@ -39,21 +39,28 @@ export const App: React.FC = () => {
         <main className="relative z-10">
           <Hero />
           <ProjectReel />
+          <WordIntro word="Path" label="The path so far" />
           <Journey />
+          <WordIntro word="Tools" label="Toolbox" />
           <Toolbox />
           <ExpertiseStage />
           <ScrollStatement label="How I work" text="I build backends that hold under load, AI that knows its limits, and interfaces people actually use." accentWords={["load","limits","use"]} />
           <WorkIntro />
           <Work onOpen={setSelectedProject} />
           <Ribbon words={['Systems into reality', 'Ideas into interfaces', 'Built to be used', 'Shipped, not just sketched', 'Live on the web']} />
+          <WordIntro word="Live" label="Live deployments" />
           <Live />
+          <WordIntro word="Papers" label="Research" />
           <Research />
           <BeliefStage />
+          <WordIntro word="Wins" label="Achievements" />
           <Achievements />
           <Stats />
+          <WordIntro word="About" label="About me" />
           <About />
           <Ribbon reverse words={['Open to internships', 'Backend & AI systems', 'Research collaborations', 'Hackathon teams', 'Dhaka, Bangladesh']} />
           <CallToAction />
+          <WordIntro word="Talk" label="Let's talk" />
           <Contact />
         </main>
         <div className="relative z-10">
