@@ -13,6 +13,10 @@ export const Cursor: React.FC = () => {
   const y = useMotionValue(-100);
   const sx = useSpring(x, { stiffness: 500, damping: 40, mass: 0.4 });
   const sy = useSpring(y, { stiffness: 500, damping: 40, mass: 0.4 });
+  // a thin ring that trails further behind the dot
+  const rx = useSpring(x, { stiffness: 150, damping: 20, mass: 0.6 });
+  const ry = useSpring(y, { stiffness: 150, damping: 20, mass: 0.6 });
+  const [down, setDown] = useState(false);
 
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return;
@@ -30,10 +34,16 @@ export const Cursor: React.FC = () => {
       x.set(-100);
       y.set(-100);
     };
+    const press = () => setDown(true);
+    const release = () => setDown(false);
     window.addEventListener('pointermove', move);
+    window.addEventListener('pointerdown', press);
+    window.addEventListener('pointerup', release);
     document.addEventListener('pointerleave', leave);
     return () => {
       window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerdown', press);
+      window.removeEventListener('pointerup', release);
       document.removeEventListener('pointerleave', leave);
     };
   }, [x, y]);
@@ -41,6 +51,18 @@ export const Cursor: React.FC = () => {
   if (!enabled) return null;
 
   return (
+    <>
+    <motion.div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[89]" style={{ x: rx, y: ry }}>
+      <motion.span
+        animate={{
+          scale: label ? 0 : down ? 0.7 : hoverLink ? 1.7 : 1,
+          opacity: label ? 0 : hoverLink ? 0.9 : 0.45,
+          borderColor: hoverLink ? 'rgba(239,68,68,0.9)' : 'rgba(236,235,233,0.5)',
+        }}
+        transition={{ type: 'spring', stiffness: 300, damping: 22 }}
+        className="-ml-4 -mt-4 block h-8 w-8 rounded-full border"
+      />
+    </motion.div>
     <motion.div aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[90]" style={{ x: sx, y: sy }}>
       <AnimatePresence mode="wait">
         {label ? (
@@ -58,12 +80,13 @@ export const Cursor: React.FC = () => {
           <motion.span
             key="dot"
             initial={{ scale: 0 }}
-            animate={{ scale: hoverLink ? 2.4 : 1, opacity: hoverLink ? 0.5 : 1 }}
+            animate={{ scale: down ? 0.6 : hoverLink ? 2.4 : 1, opacity: hoverLink ? 0.5 : 1 }}
             exit={{ scale: 0 }}
             className="-ml-1 -mt-1 block h-2 w-2 rounded-full bg-ember"
           />
         )}
       </AnimatePresence>
     </motion.div>
+    </>
   );
 };
