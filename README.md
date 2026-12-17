@@ -135,17 +135,17 @@ sequenceDiagram
 
 | Section | What it shows | Effect |
 |---|---|---|
-| Hero | Introduction and portrait card | Glow card, magnetic buttons with ink-flood fill and letter roll, spinning "open to internships" badge |
+| Hero | Introduction and portrait card | Glow card, magnetic buttons with ink-flood fill and letter roll, spinning "open to internships" badge, jelly letters on the name |
 | The path so far | Education and leadership | Two-sided timeline |
 | Toolbox | 32 tools across 6 domains | 3D tech warp with filters |
 | What I work across | Areas of expertise | Grid patch texture |
-| Selected work | 10 projects, case studies | Filters, 3D tilt, scroll-linked big word, count-up |
+| Selected work | 10 projects, case studies | Filters, 3D tilt, scroll-linked big word, count-up, screenshots that drift inside their frame on scroll, category tags that pop in and lean away from the pointer, draggable project pictures in the call to action that spring back |
 | Live | Deployed systems | Live signal per row |
 | Research | Papers and proposals at their real status | Italic accent line |
 | Achievements | Awards and recognitions | Medals, count-up |
 | Numbers | GitHub stats and charts | Charts |
-| About, Contact | Bio and the contact form | Scramble text, big outlined word, jelly letters on the heading and the footer wordmark, live equalizer mark |
-| Everywhere | Navigation and ribbons | Nav slides away while scrolling down and returns on scroll up; ribbons follow scroll speed and direction; cursor ring with press squish; click sparks on empty space |
+| About, Contact | Bio and the contact form | Scramble text, big outlined word, jelly letters on the heading and the footer wordmark, live equalizer mark, channel names that wave and arrows that hop on hover |
+| Everywhere | Navigation and ribbons | Nav slides away while scrolling down and returns on scroll up; ribbons follow scroll speed and direction; cursor ring with press squish; click sparks on empty space; mobile menu opens with a curtain wipe and links rising from a mask |
 
 All motion respects reduced-motion settings; the canvas background pauses when the tab is hidden.
 

@@ -7,7 +7,7 @@ import { Magnetic } from './Magnetic';
 import { GridPatch } from './GridPatch';
 import { Scramble } from './Scramble';
 import { BigWord } from './Effects';
-import { Equalizer, JellyText, RollText, floodHandlers, useJelly } from '../fx/Motion';
+import { Equalizer, JellyText, RollText, WaveText, floodHandlers, useJelly } from '../fx/Motion';
 
 const EMAIL = 'turjo5892@gmail.com';
 
@@ -112,8 +112,8 @@ export const Contact: React.FC = () => {
                       className="group block h-full p-5 transition-colors hover:bg-night-2"
                     >
                       <span className="flex items-baseline justify-between gap-3">
-                        <span className="font-tight text-xl font-medium tracking-tight text-fog transition-colors group-hover:text-ember-soft">{c.name}</span>
-                        <ArrowRight className="h-4 w-4 flex-none -rotate-45 text-fog-3 transition-all group-hover:rotate-0 group-hover:text-ember" />
+                        <span className="font-tight text-xl font-medium tracking-tight text-fog transition-colors group-hover:text-ember-soft"><WaveText text={c.name} /></span>
+                        <span className="hop flex-none"><ArrowRight className="h-4 w-4 -rotate-45 text-fog-3 transition-all group-hover:rotate-0 group-hover:text-ember" /></span>
                       </span>
                       <span className="mt-1 block break-all font-mono text-[11px] text-ember-soft">{c.handle}</span>
                       <span className="mt-3 block text-sm leading-relaxed text-fog-2">{c.best}</span>

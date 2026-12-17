@@ -3,7 +3,7 @@ import { motion, useMotionValue, useScroll, useSpring, useTransform, useVelocity
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/projects';
 import { DotField } from './Extras';
-import { RollText } from '../fx/Motion';
+import { DodgeTags, RollText } from '../fx/Motion';
 
 /* ------------------------------------------------------------------ */
 /* Project reel: an auto-scrolling strip of real project screenshots. */
@@ -81,14 +81,16 @@ export const ProjectReel: React.FC = () => {
             ))}
           </motion.div>
         </div>
-        <ul className="grid grid-cols-2 gap-y-2 border-t border-line px-5 py-4 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3 sm:grid-cols-4 sm:px-8">
-          {['Full-stack systems', 'AI & evaluation', 'Optimization', 'Research'].map((c) => (
-            <li key={c} className="flex items-center gap-2">
+        <DodgeTags
+          className="grid grid-cols-2 gap-y-2 border-t border-line px-5 py-4 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3 sm:grid-cols-4 sm:px-8"
+          itemClassName="flex w-max items-center gap-2"
+          items={['Full-stack systems', 'AI & evaluation', 'Optimization', 'Research'].map((c) => (
+            <>
               <span className="h-1.5 w-1.5 bg-ember" />
               {c}
-            </li>
+            </>
           ))}
-        </ul>
+        />
       </div>
     </section>
   );
@@ -210,16 +212,29 @@ const Floater: React.FC<{ src: string; className: string; depth: number; rotate:
       whileInView={{ scale: 1, opacity: 1 }}
       viewport={{ once: true, margin: '-20% 0px' }}
       transition={{ duration: 1.2, delay: 0.1 * index, ease: [0.16, 1, 0.3, 1] }}
-      className={`absolute z-0 hidden overflow-hidden rounded-xl border border-line shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] md:block ${className}`}
+      className={`absolute z-0 hidden md:block ${className}`}
     >
-      <motion.img
-        src={src}
-        alt=""
-        loading="lazy"
-        animate={{ scale: [1, 1.08, 1] }}
-        transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut' }}
-        className="aspect-[4/3] w-full object-cover object-top"
-      />
+      {/* Grab a picture and throw it: it springs back to its place when let go. */}
+      <motion.div
+        drag
+        dragSnapToOrigin
+        dragElastic={0.5}
+        dragTransition={{ bounceStiffness: 320, bounceDamping: 12 }}
+        whileHover={{ scale: 1.04 }}
+        whileDrag={{ scale: 1.1, rotate: index % 2 ? 6 : -6, zIndex: 30 }}
+        data-cursor="Drag"
+        className="relative cursor-grab touch-none overflow-hidden rounded-xl border border-line shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] active:cursor-grabbing"
+      >
+        <motion.img
+          src={src}
+          alt=""
+          loading="lazy"
+          draggable={false}
+          animate={{ scale: [1, 1.08, 1] }}
+          transition={{ duration: 5 + index, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none aspect-[4/3] w-full object-cover object-top"
+        />
+      </motion.div>
     </motion.div>
   );
 };
@@ -278,7 +293,7 @@ export const CallToAction: React.FC = () => {
         {floaters.map((f, k) =>
           shots[f.i] ? <Floater key={f.i} index={k} src={shots[f.i].screenshot!} className={f.className} depth={f.depth} rotate={f.rotate} progress={scrollYProgress} nx={nx} /> : null,
         )}
-        <div className="relative z-10 text-center">
+        <div className="pointer-events-none relative z-10 text-center">
           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ember-soft">[ Start a project ]</p>
           <h2 className="mx-auto mt-5 max-w-[15ch] font-condensed text-[15vw] uppercase leading-[0.9] text-fog sm:text-8xl lg:text-[7.5rem]">
             <RiseText text="Let's turn your idea into a system that ships." accent="ships" />
@@ -297,7 +312,7 @@ export const CallToAction: React.FC = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: 'spring', stiffness: 220, damping: 12, delay: 0.6 }}
-            className="mt-8 flex justify-center"
+            className="pointer-events-auto mt-8 flex justify-center"
           >
             <PillButton href="#contact-form">Get in touch</PillButton>
           </motion.div>
