@@ -61,7 +61,7 @@ Two rules hold everywhere: **every project links to something you can open** (li
 - **Selected work:** ten projects with filters, browser-framed screenshots with 3D tilt, and full case studies.
 - **Live board:** deployed systems with platform and a live signal.
 - **Research, achievements and numbers:** honest status, awards, GitHub stats and charts.
-- **Background:** a connected-network canvas with glass orbs and sparkles; scroll-linked big words and count-ups.
+- **Background:** a connected-network canvas with sparkles; scroll-linked big words and count-ups.
 - **Command palette:** ⌘K search over sections and projects.
 - **Contact:** a form backed by an API that saves and emails messages, with an admin inbox.
 
@@ -135,7 +135,7 @@ sequenceDiagram
 
 | Section | What it shows | Effect |
 |---|---|---|
-| Hero | Introduction and portrait card | Glow card, magnetic buttons with ink-flood fill and letter roll, spinning "open to internships" badge, jelly letters on the name |
+| Hero | Introduction and portrait card | Glow card, magnetic buttons with ink-flood fill and letter roll, jelly letters on the name |
 | The path so far | Education and leadership | Two-sided timeline |
 | Toolbox | 32 tools across 6 domains | 3D tech warp with filters |
 | What I work across | Areas of expertise | Grid patch texture |
