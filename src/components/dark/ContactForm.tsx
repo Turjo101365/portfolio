@@ -1,8 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Loader2, TriangleAlert } from 'lucide-react';
 
-const API = (import.meta.env.VITE_CONTACT_API || 'https://turjo-portfolio-api.onrender.com').replace(/\/+$/, '');
+/* Messages go through FormSubmit, which emails them straight to the inbox below: no server or password to keep. */
+const INBOX = 'turjo5892@gmail.com';
+const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT || `https://formsubmit.co/ajax/${INBOX}`).replace(/\/+$/, '');
 
 /* Must match TOPICS in server/app.js */
 const TOPICS = ['Internship / job', 'Research collaboration', 'Freelance / project', 'Hackathon team', 'Question about a project', 'Something else'];
@@ -30,22 +32,7 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
   const [honey, setHoney] = useState('');
-  const startedAt = useRef<number>(Date.now());
   const box = useRef<HTMLDivElement>(null);
-
-  // Wake the free-tier API as soon as the form scrolls near, so the first send is quick.
-  useEffect(() => {
-    const el = box.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) {
-        fetch(`${API}/api/health`, { mode: 'cors' }).catch(() => {});
-        io.disconnect();
-      }
-    }, { rootMargin: '600px 0px' });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setF((p) => ({ ...p, [k]: e.target.value }));
@@ -64,24 +51,32 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
     setStatus({ kind: 'sending' });
     try {
       const ctrl = new AbortController();
-      // Free hosting can take up to a minute to wake the API.
-      const timer = setTimeout(() => ctrl.abort(), 75_000);
-      const r = await fetch(`${API}/api/contact`, {
+      const timer = setTimeout(() => ctrl.abort(), 30_000);
+      const r = await fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...f, website: honey, startedAt: startedAt.current }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: f.name.trim(),
+          email: f.email.trim(),
+          topic: f.topic,
+          subject: f.subject.trim(),
+          message: f.message.trim(),
+          _subject: `Portfolio: ${f.subject.trim()} [${f.topic}]`,
+          _replyto: f.email.trim(),
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honey,
+        }),
         signal: ctrl.signal,
       });
       clearTimeout(timer);
       const j = await r.json().catch(() => ({}));
-      if (r.ok && j.ok) {
+      if (r.ok && String(j.success) === 'true') {
         setStatus({ kind: 'sent', name: f.name.trim().split(/\s+/)[0] });
         setF(EMPTY);
-        startedAt.current = Date.now();
         return;
       }
-      if (j.errors) setErrors(j.errors);
-      setStatus({ kind: 'error', text: j.error || (j.errors ? 'Please fix the highlighted fields.' : 'The message could not be sent.') });
+      setStatus({ kind: 'error', text: 'The message could not be sent right now.' });
     } catch {
       setStatus({ kind: 'error', text: 'The message service is not reachable right now.' });
     }
@@ -119,7 +114,7 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
           <h3 className="mt-2 font-tight text-3xl font-medium tracking-[-0.03em] text-fog">Write to me directly</h3>
         </div>
         <p className="max-w-xs text-sm leading-relaxed text-fog-2">
-          Your message is saved and arrives in my inbox as an email. I reply to the address you enter.
+          Your message arrives in my inbox as an email. I reply to the address you enter.
         </p>
       </div>
 
@@ -136,7 +131,7 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
             <CheckCircle2 className="h-8 w-8 text-ember" />
             <div>
               <p className="font-tight text-2xl font-medium text-fog">Thanks{status.name ? `, ${status.name}` : ''} — message received.</p>
-              <p className="mt-1 text-fog-2">It&apos;s saved and on its way to my inbox. I&apos;ll reply by email.</p>
+              <p className="mt-1 text-fog-2">It&apos;s on its way to my inbox. I&apos;ll reply by email.</p>
             </div>
             <button onClick={() => setStatus({ kind: 'idle' })} className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft hover:text-fog">
               [ Send another ]
