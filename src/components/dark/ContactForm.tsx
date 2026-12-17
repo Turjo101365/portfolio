@@ -4,7 +4,7 @@ import { ArrowRight, CheckCircle2, Loader2, TriangleAlert } from 'lucide-react';
 
 /* Messages go through Web3Forms, which emails them straight to the owner's inbox: no server or password to keep.
    The access key only says which inbox to deliver to, so it is safe to ship in the page. */
-const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '__WEB3FORMS_KEY__';
+const ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_KEY || '73ca9396-6f3b-4d0f-9c01-d927d032236d';
 const ENDPOINT = 'https://api.web3forms.com/submit';
 
 /* Must match TOPICS in server/app.js */
