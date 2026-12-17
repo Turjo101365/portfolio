@@ -112,25 +112,41 @@ export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) =>
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
+            initial={{ height: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
+            animate={{ height: 'auto', clipPath: 'inset(0% 0% 0% 0%)' }}
+            exit={{ height: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
+            transition={{ duration: 0.55, ease: [0.76, 0, 0.24, 1] }}
             className="overflow-hidden border-t border-line md:hidden"
           >
+            {/* curtain wipe: the panel draws down, then each link rises out of its own mask */}
             <div className="mx-auto flex max-w-6xl flex-col border-x border-line px-5 py-3">
               {links.map((l, i) => (
-                <motion.a
+                <a
                   key={l.id}
                   href={`#${l.id}`}
                   onClick={() => setOpen(false)}
-                  initial={{ x: -12, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ delay: i * 0.04 }}
                   className="flex items-center justify-between border-b border-line py-3 font-tight text-2xl tracking-tight text-fog last:border-0"
                 >
-                  {l.label}
-                  <span className="font-mono text-[11px] text-fog-3">0{i + 1}</span>
-                </motion.a>
+                  <span className="block overflow-hidden pb-[0.08em]">
+                    <motion.span
+                      className="block"
+                      initial={{ y: '110%', rotate: 4 }}
+                      animate={{ y: '0%', rotate: 0 }}
+                      exit={{ y: '110%' }}
+                      transition={{ duration: 0.6, delay: 0.18 + i * 0.045, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      {l.label}
+                    </motion.span>
+                  </span>
+                  <motion.span
+                    className="font-mono text-[11px] text-fog-3"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.3 + i * 0.045 }}
+                  >
+                    0{i + 1}
+                  </motion.span>
+                </a>
               ))}
             </div>
           </motion.div>
