@@ -179,12 +179,16 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
             {status.kind === 'error' && (
               <div role="alert" className="flex items-start gap-3 border border-ember/50 bg-ember/10 p-4 text-sm text-fog sm:col-span-2">
                 <TriangleAlert className="mt-0.5 h-4 w-4 flex-none text-ember" />
-                <span>
-                  {status.text}{' '}
-                  <a href={mailto} className="text-ember-soft underline underline-offset-2 hover:text-fog">
-                    Send it by email instead
-                  </a>{' '}
-                  — your text is filled in for you.
+                <span className="flex-1">
+                  {status.text} Your message is not lost: send it by email instead, with your text already filled in.
+                  <span className="mt-3 flex flex-wrap gap-2">
+                    <a href={mailto} className="inline-flex items-center gap-2 bg-ember px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-ember-deep">
+                      Send it by email <ArrowRight className="h-3.5 w-3.5" />
+                    </a>
+                    <a href={`mailto:${email}`} className="inline-flex items-center border border-line-strong px-4 py-2 font-mono text-[11px] text-fog-2 transition-colors hover:border-ember hover:text-fog">
+                      {email}
+                    </a>
+                  </span>
                 </span>
               </div>
             )}

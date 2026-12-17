@@ -63,7 +63,10 @@ export function createApp({ store, mailer, env = process.env, log = console }) {
     next();
   });
 
-  app.get('/api/health', (_req, res) => res.json({ ok: true, storage: store.kind, email: mailer.configured }));
+  // With no email and only the throw-away file store, a message would never reach the owner
+  // (the free host wipes the file on every restart). Refuse it so the site offers its email link.
+  const canDeliver = () => mailer.configured || store.kind !== 'file' || env.ALLOW_FILE_ONLY === 'true';
+  app.get('/api/health', (_req, res) => res.json({ ok: true, storage: store.kind, email: mailer.configured, accepting: canDeliver() }));
 
   app.post('/api/contact', rateLimiter({ max: Number(env.RATE_MAX || 5), windowMs: 10 * 60 * 1000 }), async (req, res) => {
     const o = req.headers.origin;
@@ -76,6 +79,7 @@ export function createApp({ store, mailer, env = process.env, log = console }) {
 
     const { m, errors } = validate(req.body);
     if (Object.keys(errors).length) return res.status(400).json({ ok: false, errors });
+    if (!canDeliver()) return res.status(503).json({ ok: false, error: 'The message service is not set up yet.' });
 
     let saved;
     try {
