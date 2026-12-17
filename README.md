@@ -166,7 +166,9 @@ npm run dev        # http://localhost:5173
 npm run build      # type-check and build into dist/
 ```
 
-Contact API (optional):
+The contact form sends through [FormSubmit](https://formsubmit.co), which emails each message to the inbox; it needs no server or password, only a one-time activation click in the first email it sends.
+
+Optional self-hosted contact API (`server/`, not used by the site by default):
 
 ```bash
 cd server
@@ -176,14 +178,15 @@ npm start                  # http://localhost:8787
 npm test
 ```
 
-Then run the site with `VITE_CONTACT_API=http://localhost:8787 npm run dev`.
+The site's form does not call it; wiring it back in means changing `ContactForm.tsx`.
 
 ## Deploy
 
 | Part | Service | Notes |
 |---|---|---|
 | Site | Render static site | `npm run build`, publish `dist/` |
-| Contact API | Render web service `turjo-portfolio-api` (free) | `render.yaml`: root `server`, `npm start`, health check `/api/health`; `ADMIN_TOKEN` generated |
+| Contact form | FormSubmit (free) | Posts to `formsubmit.co/ajax/<inbox>`; activated once from the first email |
+| Contact API (optional) | Render web service `turjo-portfolio-api` (free) | `render.yaml`: root `server`, `npm start`, health check `/api/health`; `ADMIN_TOKEN` generated |
 | Database | PostgreSQL (e.g. Neon or Supabase) | Without it, messages go to a file that is wiped on restart |
 
 ## Configuration
@@ -196,7 +199,7 @@ Then run the site with `VITE_CONTACT_API=http://localhost:8787 npm run dev`.
 | `DATABASE_URL` | API | PostgreSQL; empty stores messages in `data/messages.jsonl` |
 | `ADMIN_TOKEN` | API | Opens `/admin` and `GET /api/messages` |
 | `ALLOWED_ORIGINS` | API | Sites allowed to post the form |
-| `VITE_CONTACT_API` | Site | Contact API URL (defaults to the Render API) |
+| `VITE_CONTACT_ENDPOINT` | Site | Where the form posts (defaults to FormSubmit for the owner's inbox) |
 
 ## Reliability
 
