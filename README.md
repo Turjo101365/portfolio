@@ -166,7 +166,7 @@ npm run dev        # http://localhost:5173
 npm run build      # type-check and build into dist/
 ```
 
-The contact form sends through [FormSubmit](https://formsubmit.co), which emails each message to the inbox; it needs no server or password, only a one-time activation click in the first email it sends.
+The contact form sends through [Web3Forms](https://web3forms.com), which emails each message to the inbox; it needs no server or password, only the form's access key (safe to ship in the page).
 
 Optional self-hosted contact API (`server/`, not used by the site by default):
 
@@ -185,7 +185,7 @@ The site's form does not call it; wiring it back in means changing `ContactForm.
 | Part | Service | Notes |
 |---|---|---|
 | Site | Render static site | `npm run build`, publish `dist/` |
-| Contact form | FormSubmit (free) | Posts to `formsubmit.co/ajax/<inbox>`; activated once from the first email |
+| Contact form | Web3Forms (free, 250/month) | Posts to `api.web3forms.com/submit` with the form's access key |
 | Contact API (optional) | Render web service `turjo-portfolio-api` (free) | `render.yaml`: root `server`, `npm start`, health check `/api/health`; `ADMIN_TOKEN` generated |
 | Database | PostgreSQL (e.g. Neon or Supabase) | Without it, messages go to a file that is wiped on restart |
 
@@ -199,7 +199,7 @@ The site's form does not call it; wiring it back in means changing `ContactForm.
 | `DATABASE_URL` | API | PostgreSQL; empty stores messages in `data/messages.jsonl` |
 | `ADMIN_TOKEN` | API | Opens `/admin` and `GET /api/messages` |
 | `ALLOWED_ORIGINS` | API | Sites allowed to post the form |
-| `VITE_CONTACT_ENDPOINT` | Site | Where the form posts (defaults to FormSubmit for the owner's inbox) |
+| `VITE_WEB3FORMS_KEY` | Site | Web3Forms access key (overrides the one in `ContactForm.tsx`) |
 
 ## Reliability
 
