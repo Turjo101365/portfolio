@@ -10,7 +10,7 @@ import { CountUp } from './CountUp';
 import { Magnetic } from './Magnetic';
 import { GridPatch } from './GridPatch';
 import { HeroGlow } from './Showcase';
-import { RollText, SpinBadge, floodHandlers, JellyText } from '../fx/Motion';
+import { RollText, floodHandlers, JellyText } from '../fx/Motion';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const D = 1.7; // after preloader
@@ -150,13 +150,6 @@ export const Hero: React.FC = () => (
               <img src="/turjo.jpg" alt="Tanmoy Chowdhury Turjo" width={900} height={900} className="h-full w-full object-cover object-[50%_30%] transition-transform duration-700 group-hover:scale-[1.04]" />
             </div>
             <span aria-hidden="true" className="absolute right-[4%] top-[4%] h-2.5 w-2.5 rounded-full bg-ember shadow-[0_0_14px_#ef4444]" />
-            <SpinBadge
-              href="#contact"
-              label="Open to internships: get in touch"
-              text="Open to internships ✦ Backend & AI ✦ "
-              delay={D + 1.3}
-              className="absolute -left-3 bottom-[4%] h-24 w-24 sm:-left-6 sm:h-28 sm:w-28"
-            />
           </div>
           <p className="mt-5 text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3">
             Based in Dhaka · CSE @ AUST
