@@ -53,7 +53,6 @@ export const App: React.FC = () => {
           <WordIntro word="Papers" label="Research" />
           <Research />
           <BeliefStage />
-          <WordIntro word="Wins" label="Achievements" />
           <Achievements />
           <Stats />
           <WordIntro word="About" label="About me" />
