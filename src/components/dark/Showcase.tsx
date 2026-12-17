@@ -3,6 +3,7 @@ import { motion, useMotionValue, useScroll, useSpring, useTransform, useVelocity
 import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/projects';
 import { DotField } from './Extras';
+import { RollText } from '../fx/Motion';
 
 /* ------------------------------------------------------------------ */
 /* Project reel: an auto-scrolling strip of real project screenshots. */
@@ -178,7 +179,7 @@ export const PillButton: React.FC<{ href: string; children: React.ReactNode; cla
     href={href}
     className={`group inline-flex items-center gap-3 rounded-full bg-ember py-2 pl-6 pr-2 text-sm font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-ember-deep ${className}`}
   >
-    {children}
+    {typeof children === 'string' ? <RollText text={children} /> : children}
     <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:rotate-45">
       <ArrowUpRight className="h-4 w-4" />
     </span>
