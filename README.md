@@ -236,3 +236,19 @@ The site's form does not call it; wiring it back in means changing `ContactForm.
 ---
 
 <p align="center"><sub>Part of <a href="https://github.com/Turjo101365">Tanmoy Chowdhury Turjo</a>’s portfolio · <a href="https://turjo-portfolio.onrender.com">turjo-portfolio.onrender.com</a></sub></p>
+
+## Docker
+
+Two images are built by GitHub Actions (`.github/workflows/docker-publish.yml`) and pushed to Docker Hub from `main` and from `v*` tags:
+
+| Image | What it runs | Port |
+|---|---|---|
+| `<dockerhub-user>/portfolio-web` | the site, served by nginx | 8080 |
+| `<dockerhub-user>/portfolio-api` | the contact-form API in `server/` | 8787 |
+
+```bash
+docker run -p 8080:8080 <dockerhub-user>/portfolio-web
+docker run -p 8787:8787 -e SMTP_USER=... -e SMTP_PASS=... -v portfolio-data:/app/data <dockerhub-user>/portfolio-api
+```
+
+Build locally with `docker build -t portfolio-web .` and `docker build -t portfolio-api server`. The API reads the same environment variables as on Render (`SMTP_USER`, `SMTP_PASS`, `DATABASE_URL`, `ADMIN_TOKEN`, `ALLOWED_ORIGINS`, `CONTACT_TO`); pass them with `-e`, never bake them into the image.
