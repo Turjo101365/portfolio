@@ -8,6 +8,7 @@ import { projectUrl } from '../useProjectLink';
 import { ProjectCover } from './dark/ProjectCover';
 import { BrowserShot } from './dark/BrowserShot';
 import { Scramble } from './dark/Scramble';
+import { tr } from '../i18n';
 
 interface CaseStudyModalProps {
   project: Project | null;
@@ -47,7 +48,7 @@ const CopyLink: React.FC<{ project: Project }> = ({ project }) => {
       await navigator.clipboard.writeText(href);
       setCopied(true);
     } catch {
-      window.prompt('Copy this link', href);
+      window.prompt(tr('Copy this link'), href);
     }
   };
   const Icon = copied ? Check : Link2;
@@ -56,7 +57,7 @@ const CopyLink: React.FC<{ project: Project }> = ({ project }) => {
       onClick={copy}
       className="inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 text-sm font-medium text-fog transition-colors hover:border-ember"
     >
-      <Icon className="h-4 w-4" /> <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
+      <Icon className="h-4 w-4" /> <span aria-live="polite">{copied ? tr('Link copied') : tr('Copy link')}</span>
     </button>
   );
 };
@@ -96,7 +97,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
             data-lenis-prevent
             role="dialog"
             aria-modal="true"
-            aria-label={`${project.title} case study`}
+            aria-label={tr('{title} case study', { title: project.title })}
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
@@ -105,11 +106,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           >
             <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-night/90 px-6 py-4 backdrop-blur sm:px-10">
               <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
-                <span className="text-ember-soft">Case study</span> · P/{String(idx + 1).padStart(3, '0')} · {project.year}
+                <span className="text-ember-soft">{tr('Case study')}</span> · P/{String(idx + 1).padStart(3, '0')} · {project.year}
               </p>
               <button
                 onClick={onClose}
-                aria-label="Close"
+                aria-label={tr('Close')}
                 className="group flex items-center gap-2 border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-2 transition-colors hover:border-ember hover:text-fog"
               >
                 Esc <X className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-90" />
@@ -123,7 +124,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 transition={{ delay: 0.25 }}
                 className="mt-10 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-soft"
               >
-                {project.category}
+                {tr(project.category)}
               </motion.p>
               <h2 className="mt-3 overflow-hidden font-tight text-4xl font-medium leading-[1] tracking-[-0.04em] text-fog sm:text-6xl">
                 <motion.span className="block" initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ delay: 0.2, duration: 0.8, ease }}>
@@ -165,7 +166,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                     rel="noreferrer"
                     className="group inline-flex items-center gap-2 bg-fog px-4 py-2.5 text-sm font-medium text-night transition-colors hover:bg-ember hover:text-white"
                   >
-                    Open live app <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+                    {tr('Open live app')} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
                   </a>
                 )}
                 <a
@@ -174,7 +175,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   rel="noreferrer"
                   className="group inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 text-sm font-medium text-fog transition-colors hover:border-ember"
                 >
-                  <GithubIcon className="h-4 w-4" /> Source <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+                  <GithubIcon className="h-4 w-4" /> {tr('Source')} <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
                 </a>
                 <CopyLink project={project} />
               </motion.div>
@@ -196,23 +197,23 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
               )}
 
               <div className="mt-10">
-                <Block n="01" title="Overview" delay={0.6}>
+                <Block n="01" title={tr('Overview')} delay={0.6}>
                   {project.caseStudy.overview}
                 </Block>
-                <Block n="02" title="Problem" delay={0.66}>
+                <Block n="02" title={tr('Problem')} delay={0.66}>
                   {project.caseStudy.problem}
                 </Block>
-                <Block n="03" title="Solution" delay={0.72}>
+                <Block n="03" title={tr('Solution')} delay={0.72}>
                   {project.caseStudy.technicalSolution}
                 </Block>
                 {project.caseStudy.architectureDiagram && (
-                  <Block n="04" title="Architecture" delay={0.76}>
+                  <Block n="04" title={tr('Architecture')} delay={0.76}>
                     <pre className="overflow-x-auto border border-line bg-night-2 p-4 font-mono text-[11px] leading-relaxed text-fog-2">
                       {project.caseStudy.architectureDiagram}
                     </pre>
                   </Block>
                 )}
-                <Block n={project.caseStudy.architectureDiagram ? '05' : '04'} title="Highlights" delay={0.78}>
+                <Block n={project.caseStudy.architectureDiagram ? '05' : '04'} title={tr('Highlights')} delay={0.78}>
                   <ul className="space-y-2.5">
                     {project.caseStudy.keyHighlights.map((h, i) => (
                       <li key={i} className="flex gap-3">
@@ -222,7 +223,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                     ))}
                   </ul>
                 </Block>
-                <Block n={project.caseStudy.architectureDiagram ? '06' : '05'} title="Stack" delay={0.84}>
+                <Block n={project.caseStudy.architectureDiagram ? '06' : '05'} title={tr('Stack')} delay={0.84}>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((t) => (
                       <span key={t} className="border border-line px-2.5 py-1 font-mono text-[11px] text-fog-2">
@@ -241,7 +242,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
               >
                 <span>
                   <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
-                    <Scramble text="Next project →" />
+                    <Scramble text={tr('Next project →')} />
                   </span>
                   <span className="mt-2 block font-tight text-3xl font-medium tracking-[-0.03em] text-fog transition-colors group-hover:text-ember-soft">
                     {next.title}

@@ -4,6 +4,7 @@ import { projects } from '../data/projects';
 import { deployments } from '../data/deployments';
 import { researchItems } from '../data/research';
 import { Project } from '../types';
+import { tr } from '../i18n';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -68,7 +69,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search projects, technologies, deployments, research..."
+            placeholder={tr('Search projects, technologies, deployments, research...')}
             className="w-full bg-transparent p-4 text-base text-fog placeholder:text-fog-3 focus:outline-none font-sans"
             autoFocus
           />
@@ -80,7 +81,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div className="p-4 overflow-y-auto divide-y divide-line/60 space-y-4">
           {filteredProjects.length > 0 && (
             <div>
-              <p className="label text-fog-3 text-[10px] mb-2 px-2">Featured Projects</p>
+              <p className="label text-fog-3 text-[10px] mb-2 px-2">{tr('Featured Projects')}</p>
               <div className="space-y-1">
                 {filteredProjects.map((project) => (
                   <button
@@ -106,7 +107,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
           {filteredDeployments.length > 0 && (
             <div className="pt-2">
-              <p className="label text-fog-3 text-[10px] mb-2 px-2">Live Deployments</p>
+              <p className="label text-fog-3 text-[10px] mb-2 px-2">{tr('Live Deployments')}</p>
               <div className="space-y-1">
                 {filteredDeployments.map((dep) => (
                   <a
@@ -131,7 +132,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
           {filteredResearch.length > 0 && (
             <div className="pt-2">
-              <p className="label text-fog-3 text-[10px] mb-2 px-2">Research & Publications</p>
+              <p className="label text-fog-3 text-[10px] mb-2 px-2">{tr('Research & Publications')}</p>
               <div className="space-y-1">
                 {filteredResearch.map((res) => (
                   <button
@@ -164,14 +165,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
           {filteredProjects.length === 0 && filteredDeployments.length === 0 && filteredResearch.length === 0 && (
             <div className="text-center py-12 text-fog-3">
-              <p className="text-sm">No matches found for &quot;{query}&quot;</p>
+              <p className="text-sm">{tr('No matches found for "')}{query}&quot;</p>
             </div>
           )}
         </div>
 
         <div className="px-4 py-2.5 bg-night-3 border-t border-line text-xs font-mono text-fog-3 flex items-center justify-between">
-          <span>Search portfolio items</span>
-          <span>Press ESC to dismiss</span>
+          <span>{tr('Search portfolio items')}</span>
+          <span>{tr('Press ESC to dismiss')}</span>
         </div>
       </div>
     </div>
