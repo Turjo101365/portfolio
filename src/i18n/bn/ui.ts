@@ -263,9 +263,10 @@ export const ui: Record<string, string> = {
   'Menu': 'মেনু',
   'asked honestly.': 'সৎ প্রশ্ন।',
   'Where I\'ve been asking harder questions.': 'যেখানে আরও কঠিন প্রশ্ন করছি।',
-  'Status is stated as it stands. A submitted paper is listed as submitted, and a proposal as a proposal — neither is described as published work.':
-    'অবস্থা যেমন, ঠিক তেমনই লেখা। জমা দেওয়া পেপার "জমা দেওয়া" হিসেবেই আছে, প্রস্তাব "প্রস্তাব" হিসেবে। কোনোটিকেই প্রকাশিত বলা হয়নি।',
+  'Status is stated as it stands. A paper under revision is listed as under revision, and a proposal as a proposal — neither is described as published work.':
+    'অবস্থা যেমন, ঠিক তেমনই লেখা। সংশোধন চলা পেপার "সংশোধন চলছে" হিসেবেই আছে, প্রস্তাব "প্রস্তাব" হিসেবে। কোনোটিকেই প্রকাশিত বলা হয়নি।',
   '[ Code & data ↗ ]': '[ কোড ও ডেটা ↗ ]',
+  '[ Revised paper — private repository ↗ ]': '[ সংশোধিত পেপার — প্রাইভেট রিপোজিটরি ↗ ]',
   'Four disciplines,': 'চারটি ক্ষেত্র,',
   'one connected practice.': 'একসূত্রে গাঁথা কাজ।',
   'Flow': 'ধাপ',

@@ -1,40 +1,31 @@
-import { ResearchItem, ResearchPaper } from '../types';
+import { ResearchItem } from '../types';
 import { tr } from '../i18n';
 
 export const researchItems: ResearchItem[] = [
   {
     id: 'quantization-paper',
     type: 'Conference paper',
-    status: tr('Submitted — ICCIT'),
+    status: tr('Under revision'),
     title: 'Is Quantization Language-Neutral?',
-    subtitle: 'Tokenization Burden and Quantization Degradation in Open-Weight LLMs',
-    authors: 'Samprity Haque, Fairuz Anadi, Tanmoy Chowdhury Turjo',
-    affiliation: 'Dept. of CSE, Ahsanullah University of Science & Technology',
-    venue: 'ICCIT (IEEE)',
+    subtitle: 'Tokenization burden and test-passage exposure in 4-bit multilingual LLMs',
+    authors: 'Tanmoy Chowdhury Turjo, Fairuz Anadi',
+    venue: tr('Manuscript'),
     year: '2026',
     codeUrl: 'https://github.com/fairuz-anadi/quantization',
+    privateRepoUrl: 'https://github.com/Turjo101365/multilingual-quantization-burden',
     abstract:
-      tr('Quantization is how open-weight language models reach the hardware available in much of the world, but its cost is not paid equally across languages. A controlled evaluation of three open-weight models at FP16, INT8 and NF4 across five South Asian languages, using parallel BELEBELE items and item-level paired statistics.'),
+      tr('Quantizing a language model to 4 bits lets it run on cheap hardware, but some languages lose more accuracy than others. We test three open-weight models in five languages on the same 900 questions, and ask whether the number of tokens a language needs explains the difference.'),
     findings: [
-      'Damage is language-dependent: Sinhala loses 5.0 accuracy points more than English to 4-bit NF4 — the only language × precision interaction surviving correction across the grid.',
-      "That damage tracks tokenization burden rather than a model's competence in the language. Across 14 (model, language) cells, NF4 degradation rank-correlates with median tokens per item at ρ=+0.814, while showing no relationship with base accuracy.",
-      'For Bangla, the model that tokenizes it 4.1× more cheaply degrades 4.4 points less — despite the two models sitting two points apart at full precision.',
-      'The intuitive remedy fails. Language-specific LoRA adaptation left quantization sensitivity unchanged at every strength tested, and at three epochs reduced Bangla accuracy by 5.8 points.',
-      'Model ranking is precision-dependent: the stronger Bangla model at FP16 is the weaker one at NF4, and the change in ranking is significant even though neither ranking is.'
+      tr('4-bit NF4 costs Qwen2.5-3B 5.0 points more in Sinhala than in English (95% CI 1.8 to 8.2).'),
+      tr('Between languages, the loss grows by about 1.3 points each time the token count doubles. Within a language we see no such effect.'),
+      tr('All 488 test passages are in the fine-tuning data of BLOOMZ in English, Bangla, Nepali and Assamese, so its results need care.')
     ],
     method: [
       'Qwen2.5-3B-Instruct, Gemma-2-2b-it and BLOOMZ-3b, each pinned to an exact model revision',
       'English, Bangla, Sinhala, Assamese and Nepali — four writing systems',
       '900 parallel BELEBELE items per cell · 47 cells · 42,300 item-level scorings',
-      'Three hypothesis sets pre-registered in version control before the data existed',
-      'Exact McNemar tests, Wilson intervals, percentile bootstrap, Holm correction within stated families'
-    ],
-    metricsTable: [
-      { language: 'English (eng_Latn)', script: 'Latin', fp16: '82.4%', int8: '81.7%', nf4: '80.2%', delta: '-2.2%' },
-      { language: 'Bangla (ben_Beng)', script: 'Bengali', fp16: '64.8%', int8: '63.5%', nf4: '60.9%', delta: '-3.9%' },
-      { language: 'Sinhala (sin_Sinh)', script: 'Sinhala', fp16: '51.2%', int8: '49.8%', nf4: '46.7%', delta: '-4.5%' },
-      { language: 'Assamese (asm_Beng)', script: 'Bengali', fp16: '55.3%', int8: '53.9%', nf4: '50.4%', delta: '-4.9%' },
-      { language: 'Nepali (npi_Deva)', script: 'Devanagari', fp16: '58.1%', int8: '56.7%', nf4: '53.6%', delta: '-4.5%' }
+      'Original hypotheses pre-registered; the clustered analysis and the overlap check were added later',
+      'Bootstrap over the 488 passages, Wilson intervals, Holm correction within stated families'
     ]
   },
   {
@@ -62,35 +53,3 @@ export const researchItems: ResearchItem[] = [
     ]
   }
 ];
-
-// Preserved for backwards compatibility
-export const researchPaper: ResearchPaper = {
-  id: 'quantization-evaluation',
-  title: 'Is Quantization Language-Neutral?',
-  tagline: 'Tokenization Burden and Quantization Degradation in Open-Weight LLMs',
-  context: 'A controlled evaluation of three open-weight models at FP16, INT8 and NF4 across five South Asian languages, using parallel BELEBELE items and item-level paired statistics.',
-  hypotheses: [
-    'H1: Damage is language-dependent: Sinhala loses 5.0 accuracy points more than English to 4-bit NF4.',
-    'H2: Damage tracks tokenization burden rather than a model competence in the language (ρ=+0.814).',
-    'H3: Model ranking is precision-dependent: the stronger Bangla model at FP16 is the weaker one at NF4.'
-  ],
-  modelsEvaluated: [
-    'Qwen2.5-3B-Instruct',
-    'Gemma-2-2b-it',
-    'BLOOMZ-3b'
-  ],
-  precisions: ['FP16 (Half Precision)', 'INT8 (LLM.int8())', 'NF4 (NormalFloat 4-bit QLoRA)'],
-  languages: [
-    { code: 'eng_Latn', name: 'English', script: 'Latin', notes: 'Reference baseline' },
-    { code: 'ben_Beng', name: 'Bangla', script: 'Bengali', notes: 'Primary target' },
-    { code: 'sin_Sinh', name: 'Sinhala', script: 'Sinhala', notes: 'Low-resource evaluation' },
-    { code: 'asm_Beng', name: 'Assamese', script: 'Bengali script', notes: 'Low-resource evaluation' },
-    { code: 'npi_Deva', name: 'Nepali', script: 'Devanagari', notes: 'Cross-script control' }
-  ],
-  findings: [
-    'Damage is language-dependent: Sinhala loses 5.0 accuracy points more than English to 4-bit NF4.',
-    'NF4 degradation rank-correlates with median tokens per item at ρ=+0.814, showing no correlation with base accuracy.',
-    'Language-specific LoRA adaptation failed to mitigate quantization sensitivity across test sweeps.'
-  ],
-  metricsTable: researchItems[0].metricsTable!
-};
