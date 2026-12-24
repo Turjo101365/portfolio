@@ -18,7 +18,7 @@ const D = 1.7; // after preloader
 const lines = ['I build systems', 'where precision', 'and concurrency'];
 
 export const Hero: React.FC = () => (
-  <section id="top" className="relative pt-14">
+  <section data-glass-off id="top" className="relative pt-14">
     <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
       <HeroGlow />
       <GridPatch at="78% 42%" size="30% 38%" />
