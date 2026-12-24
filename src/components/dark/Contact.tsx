@@ -8,6 +8,7 @@ import { GridPatch } from './GridPatch';
 import { Scramble } from './Scramble';
 import { BigWord } from './Effects';
 import { Equalizer, JellyText, RollText, WaveText, floodHandlers, useJelly } from '../fx/Motion';
+import { tr } from '../../i18n';
 
 const EMAIL = 'turjo5892@gmail.com';
 
@@ -15,24 +16,24 @@ const LINKEDIN = 'https://www.linkedin.com/in/tanmoy-chowdhury-turjo-62386644a/'
 const GITHUB = 'https://github.com/Turjo101365';
 
 const CHANNELS: { name: string; handle: string; href: string; best: string }[] = [
-  { name: 'Contact form', handle: 'Right here, below', href: '#contact-form', best: 'The fastest way. Your message lands in my inbox as an email, and I reply from there.' },
-  { name: 'Email', handle: EMAIL, href: `mailto:${EMAIL}`, best: 'Job and internship offers, research ideas, or anything with attachments (CV, brief, paper).' },
-  { name: 'LinkedIn', handle: 'Tanmoy Chowdhury Turjo', href: LINKEDIN, best: 'Recruiters and professional introductions. Add a line about why you are connecting.' },
-  { name: 'GitHub', handle: '@Turjo101365', href: GITHUB, best: 'Questions about my code — open an issue on the repository, or star and follow to keep up.' },
+  { name: tr('Contact form'), handle: tr('Right here, below'), href: '#contact-form', best: tr('The fastest way. Your message lands in my inbox as an email, and I reply from there.') },
+  { name: tr('Email'), handle: EMAIL, href: `mailto:${EMAIL}`, best: tr('Job and internship offers, research ideas, or anything with attachments (CV, brief, paper).') },
+  { name: 'LinkedIn', handle: 'Tanmoy Chowdhury Turjo', href: LINKEDIN, best: tr('Recruiters and professional introductions. Add a line about why you are connecting.') },
+  { name: 'GitHub', handle: '@Turjo101365', href: GITHUB, best: tr('Questions about my code — open an issue on the repository, or star and follow to keep up.') },
 ];
 
 const OPEN_TO = [
-  'Software engineering internships',
-  'Backend / full-stack roles',
-  'AI & ML research collaborations',
-  'Hackathon teams',
-  'Freelance and project work',
+  tr('Software engineering internships'),
+  tr('Backend / full-stack roles'),
+  tr('AI & ML research collaborations'),
+  tr('Hackathon teams'),
+  tr('Freelance and project work'),
 ];
 
 const STEPS: [string, string][] = [
-  ['Say who you are', 'Your name, and your company, lab or team.'],
-  ['Say what you need', 'The role, project or idea, with any links (job post, repo, paper).'],
-  ['Say when', 'Your timeline or deadline, so I can tell you honestly if I can help.'],
+  [tr('Say who you are'), tr('Your name, and your company, lab or team.')],
+  [tr('Say what you need'), tr('The role, project or idea, with any links (job post, repo, paper).')],
+  [tr('Say when'), tr('Your timeline or deadline, so I can tell you honestly if I can help.')],
 ];
 
 export const Contact: React.FC = () => {
@@ -48,10 +49,10 @@ export const Contact: React.FC = () => {
     <section id="contact" className="relative scroll-mt-20">
       <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
         <GridPatch at="80% 45%" size="32% 44%" />
-        <BigWord text="Connect" className="bottom-6" from={-10} to={14} />
+        <BigWord text={tr('Connect')} className="bottom-6" from={-10} to={14} />
         <Rule />
         <div className="relative grid gap-8 py-20 sm:py-28 lg:grid-cols-[220px_1fr] lg:gap-10">
-          <Label index="10" name="Let's talk" />
+          <Label index="10" name={tr('Let\'s talk')} />
           <div>
             <motion.h2
               initial={{ opacity: 0, y: 30 }}
@@ -60,16 +61,15 @@ export const Contact: React.FC = () => {
               transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
               className="font-tight text-5xl font-medium leading-[0.98] tracking-[-0.045em] text-fog sm:text-7xl lg:text-[5.5rem]"
             >
-              <JellyText text="Got a hard problem" />
+              <JellyText text={tr('Got a hard problem')} />
               <br />
-              <JellyText text="worth solving?" />
+              <JellyText text={tr('worth solving?')} />
               <span className="animate-blink text-ember">_</span>
             </motion.h2>
 
             <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
               <p className="max-w-md leading-relaxed text-fog-2">
-                I&apos;m open to software engineering internships, backend architecture roles and AI/ML research
-                collaborations — especially around distributed systems, graph optimization or LLM evaluation.
+                {tr('I\'m open to software engineering internships, backend architecture roles and AI/ML research collaborations — especially around distributed systems, graph optimization or LLM evaluation.')}
               </p>
               <div className="flex flex-wrap items-center gap-3">
                 <Magnetic>
@@ -78,7 +78,7 @@ export const Contact: React.FC = () => {
                   {...floodHandlers}
                   className="flood group inline-flex items-center gap-2 bg-ember px-5 py-3 text-sm font-medium text-white [--flood:#991b1b]"
                 >
-                  <RollText text="Send me a message" />
+                  <RollText text={tr('Send me a message')} />
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </a>
                 </Magnetic>
@@ -87,14 +87,14 @@ export const Contact: React.FC = () => {
                   className="inline-flex items-center gap-2 border border-line-strong px-4 py-3 font-mono text-xs text-fog-2 transition-colors hover:border-ember hover:text-fog"
                 >
                   {copied ? <Check className="h-3.5 w-3.5 text-ember" /> : <Copy className="h-3.5 w-3.5" />}
-                  {copied ? 'Copied!' : EMAIL}
+                  {copied ? tr('Copied!') : EMAIL}
                 </button>
               </div>
             </div>
 
             {/* How to reach me */}
             <div className="mt-16">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">How to reach me</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">{tr('How to reach me')}</p>
               <ul className="mt-4 grid gap-px border border-line bg-line sm:grid-cols-2" role="list">
                 {CHANNELS.map((c, i) => (
                   <motion.li
@@ -125,7 +125,7 @@ export const Contact: React.FC = () => {
 
             <div className="mt-10 grid gap-8 md:grid-cols-2">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">What to put in your message</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">{tr('What to put in your message')}</p>
                 <ol className="mt-4 space-y-4">
                   {STEPS.map(([t, d], i) => (
                     <li key={t} className="grid grid-cols-[2rem_1fr] gap-2">
@@ -139,12 +139,12 @@ export const Contact: React.FC = () => {
                 </ol>
               </div>
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">Good to know</p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">{tr('Good to know')}</p>
                 <dl className="mt-4 space-y-3 text-sm">
-                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">Based in</dt><dd className="text-fog">Dhaka, Bangladesh</dd></div>
-                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">Time zone</dt><dd className="text-fog">GMT+6 (Bangladesh Standard Time)</dd></div>
-                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">Languages</dt><dd className="text-fog">English, বাংলা</dd></div>
-                  <div className="flex flex-wrap gap-x-3"><dt className="w-28 text-fog-3">Open to</dt>
+                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">{tr('Based in')}</dt><dd className="text-fog">{tr('Dhaka, Bangladesh')}</dd></div>
+                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">{tr('Time zone')}</dt><dd className="text-fog">{tr('GMT+6 (Bangladesh Standard Time)')}</dd></div>
+                  <div className="flex flex-wrap gap-x-3 border-b border-line pb-3"><dt className="w-28 text-fog-3">{tr('Languages')}</dt><dd className="text-fog">{tr('English, বাংলা')}</dd></div>
+                  <div className="flex flex-wrap gap-x-3"><dt className="w-28 text-fog-3">{tr('Open to')}</dt>
                     <dd className="flex flex-1 flex-wrap gap-1.5">
                       {OPEN_TO.map((o) => <span key={o} className="border border-ember/40 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.08em] text-fog-2">{o}</span>)}
                     </dd>
@@ -159,8 +159,8 @@ export const Contact: React.FC = () => {
               {[
                 ['GitHub', GITHUB],
                 ['LinkedIn', LINKEDIN],
-                ['Portfolio', 'https://turjo-portfolio.onrender.com'],
-                ['Email', `mailto:${EMAIL}`],
+                [tr('Portfolio'), 'https://turjo-portfolio.onrender.com'],
+                [tr('Email'), `mailto:${EMAIL}`],
               ].map(([n, h]) => (
                 <a key={n} href={h} target={h.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="text-fog-2 transition-colors hover:text-ember-soft">
                   [ <Scramble text={n} onView={false} /> ]
@@ -225,13 +225,13 @@ export const Footer: React.FC = () => {
               <Equalizer className="h-4 w-auto" />
               Tanmoy Chowdhury Turjo
             </p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Full-stack · AI systems · Research</p>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Full-stack · AI systems · Research')}</p>
           </div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Dhaka {time} BST</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Dhaka')} {time} BST</p>
           <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3 sm:text-right">
             © {new Date().getFullYear()} Tanmoy Chowdhury Turjo
             <br />
-            Designed &amp; built in Dhaka
+            {tr('Designed & built in Dhaka')}
           </p>
         </div>
         <Wordmark />
