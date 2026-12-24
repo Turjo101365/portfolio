@@ -3,11 +3,12 @@ import { motion } from 'framer-motion';
 import { skills } from '../../data/skills';
 import { Section } from './Section';
 import { TechWarp } from './TechWarp';
+import { tr } from '../../i18n';
 
 export const Toolbox: React.FC = () => {
   const all = skills.flatMap((g) => g.items.map((i) => i.name));
   return (
-    <Section id="stack" index="02" accent="chosen, not collected." name="Toolbox" title="The tools I reach for." intro={`${all.length} tools across ${skills.length} domains — chosen for the problem, not the hype.`}>
+    <Section id="stack" index="02" accent={tr('chosen, not collected.')} name={tr('Toolbox')} title={tr('The tools I reach for.')} intro={tr('{tools} tools across {domains} domains — chosen for the problem, not the hype.', { tools: all.length, domains: skills.length })}>
       <TechWarp />
 
       <ul className="mb-16 border-t border-line">

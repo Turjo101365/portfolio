@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Layers, Sparkles, Code2, Search, Plus as PlusIcon, Minus, Pause, Play } from 'lucide-react';
 import { Section } from './Section';
+import { tr } from '../../i18n';
 
 interface Discipline {
   title: string;
@@ -14,55 +15,55 @@ interface Discipline {
 
 export const disciplines: Discipline[] = [
   {
-    title: 'Full-Stack Systems',
-    hint: 'Ship the whole product',
+    title: tr('Full-Stack Systems'),
+    hint: tr('Ship the whole product'),
     icon: Layers,
-    verb: 'Ship the product',
-    nodes: ['Interface', 'API', 'Database', 'Cache'],
+    verb: tr('Ship the product'),
+    nodes: [tr('Interface'), tr('API'), tr('Database'), tr('Cache')],
     practices: [
-      { name: 'High-concurrency backends', body: 'Node.js, ASP.NET Core and FastAPI services with explicit row-level locking and transactional safety.' },
-      { name: 'Data & storage', body: 'SQL Server, MySQL, PostgreSQL, Redis and Prisma — schemas, stored procedures and caching.' },
-      { name: 'Interfaces & 3D', body: 'React, Tailwind and Three.js interfaces, dashboards and real-time simulations.' },
-      { name: 'Delivery & DevOps', body: 'Docker, GitHub Actions and xUnit CI, deployed on Vercel, Render and IIS.' },
+      { name: tr('High-concurrency backends'), body: tr('Node.js, ASP.NET Core and FastAPI services with explicit row-level locking and transactional safety.') },
+      { name: tr('Data & storage'), body: tr('SQL Server, MySQL, PostgreSQL, Redis and Prisma — schemas, stored procedures and caching.') },
+      { name: tr('Interfaces & 3D'), body: tr('React, Tailwind and Three.js interfaces, dashboards and real-time simulations.') },
+      { name: tr('Delivery & DevOps'), body: tr('Docker, GitHub Actions and xUnit CI, deployed on Vercel, Render and IIS.') },
     ],
   },
   {
-    title: 'AI & LLM Systems',
-    hint: 'Make intelligence verifiable',
+    title: tr('AI & LLM Systems'),
+    hint: tr('Make intelligence verifiable'),
     icon: Sparkles,
-    verb: 'Verify the model',
-    nodes: ['Parse', 'Retrieve', 'Judge', 'Guard'],
+    verb: tr('Verify the model'),
+    nodes: [tr('Parse'), tr('Retrieve'), tr('Judge'), tr('Guard')],
     practices: [
-      { name: 'Multi-LLM evaluation', body: 'Jury pipelines that cross-check Qwen2.5, Phi3.5 and Mistral to flag scoring discrepancies.' },
-      { name: 'RAG pipelines', body: 'Zero-cloud Ollama retrieval over PDFs, and a policy knowledge base with grounded answers.' },
-      { name: 'Computer vision', body: 'Fine-tuned YOLOv8n ingredient detection with open-vocabulary YOLO-World fallback, running on CPU.' },
-      { name: 'On-device AI', body: 'Local Ollama endpoints that keep sensitive data and telemetry off the cloud.' },
+      { name: tr('Multi-LLM evaluation'), body: tr('Jury pipelines that cross-check Qwen2.5, Phi3.5 and Mistral to flag scoring discrepancies.') },
+      { name: tr('RAG pipelines'), body: tr('Zero-cloud Ollama retrieval over PDFs, and a policy knowledge base with grounded answers.') },
+      { name: tr('Computer vision'), body: tr('Fine-tuned YOLOv8n ingredient detection with open-vocabulary YOLO-World fallback, running on CPU.') },
+      { name: tr('On-device AI'), body: tr('Local Ollama endpoints that keep sensitive data and telemetry off the cloud.') },
     ],
   },
   {
-    title: 'Optimization & Algorithms',
-    hint: 'Let solvers do the math',
+    title: tr('Optimization & Algorithms'),
+    hint: tr('Let solvers do the math'),
     icon: Code2,
-    verb: 'Solve it exactly',
-    nodes: ['Model', 'Constrain', 'Solve', 'Verify'],
+    verb: tr('Solve it exactly'),
+    nodes: [tr('Model'), tr('Constrain'), tr('Solve'), tr('Verify')],
     practices: [
-      { name: 'Linear programming', body: '24-hour microgrid schedules solved exactly with the SciPy HiGHS solver.' },
-      { name: 'Graph routing', body: 'Dijkstra / A* with mode-switch penalties across multi-modal city networks.' },
-      { name: 'Deterministic guardrails', body: 'Strict validation between LLM output and numerical solvers — never let an LLM do raw math.' },
-      { name: 'Simulation', body: 'Real-time disruption rerouting and 3D transit corridor simulations.' },
+      { name: tr('Linear programming'), body: tr('24-hour microgrid schedules solved exactly with the SciPy HiGHS solver.') },
+      { name: tr('Graph routing'), body: tr('Dijkstra / A* with mode-switch penalties across multi-modal city networks.') },
+      { name: tr('Deterministic guardrails'), body: tr('Strict validation between LLM output and numerical solvers — never let an LLM do raw math.') },
+      { name: tr('Simulation'), body: tr('Real-time disruption rerouting and 3D transit corridor simulations.') },
     ],
   },
   {
-    title: 'Research',
-    hint: 'Ask better questions',
+    title: tr('Research'),
+    hint: tr('Ask better questions'),
     icon: Search,
-    verb: 'Measure honestly',
-    nodes: ['Hypothesis', 'Measure', 'Compare', 'Report'],
+    verb: tr('Measure honestly'),
+    nodes: [tr('Hypothesis'), tr('Measure'), tr('Compare'), tr('Report')],
     practices: [
-      { name: 'Quantization study', body: 'FP16 / INT8 / NF4 across five South Asian languages on parallel BELEBELE items.' },
-      { name: 'Statistical rigor', body: 'Pre-registered hypotheses, exact McNemar tests, Wilson intervals and bootstrap CIs.' },
-      { name: 'Cross-site robustness', body: 'Behaviour-based, domain-invariant detection evaluated leave-one-domain-out.' },
-      { name: 'Responsible AI', body: 'No facial recognition, no gender classification — human-in-the-loop by default.' },
+      { name: tr('Quantization study'), body: tr('FP16 / INT8 / NF4 across five South Asian languages on parallel BELEBELE items.') },
+      { name: tr('Statistical rigor'), body: tr('Pre-registered hypotheses, exact McNemar tests, Wilson intervals and bootstrap CIs.') },
+      { name: tr('Cross-site robustness'), body: tr('Behaviour-based, domain-invariant detection evaluated leave-one-domain-out.') },
+      { name: tr('Responsible AI'), body: tr('No facial recognition, no gender classification — human-in-the-loop by default.') },
     ],
   },
 ];
@@ -161,16 +162,16 @@ export const Expertise: React.FC = () => {
       id="expertise"
       grid="90% 12%"
       index="03"
-      name="Expertise"
-      title="What I work across"
-      intro="I like owning the full stack of a problem — from the interface people touch, down to the solver, the database lock or the model underneath it."
+      name={tr('Expertise')}
+      title={tr('What I work across')}
+      intro={tr('I like owning the full stack of a problem — from the interface people touch, down to the solver, the database lock or the model underneath it.')}
     >
       <div className="mb-16 border border-line">
         <div className="flex items-center justify-between border-b border-line px-4 py-3 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
           <span className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-ember" /> Four disciplines. One connected practice.
+            <span className="h-1.5 w-1.5 rounded-full bg-ember" /> {tr('Four disciplines. One connected practice.')}
           </span>
-          <span className="hidden sm:inline">Choose a discipline ↘</span>
+          <span className="hidden sm:inline">{tr('Choose a discipline ↘')}</span>
         </div>
 
         {/* tabs */}
@@ -224,12 +225,12 @@ export const Expertise: React.FC = () => {
                 <Diagram d={d} activeNode={open} />
               </motion.div>
             </AnimatePresence>
-            <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Follow a node. Explore a skill.</p>
+            <p className="mt-3 text-center font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Follow a node. Explore a skill.')}</p>
           </div>
 
           <div className="p-5">
             <div className="flex justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
-              <span>Explore the practice</span>
+              <span>{tr('Explore the practice')}</span>
               <span>/ 0{active + 1}</span>
             </div>
             <AnimatePresence mode="wait">
@@ -274,7 +275,7 @@ export const Expertise: React.FC = () => {
                   href="#work"
                   className="mt-6 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-ember-soft transition-colors hover:text-ember"
                 >
-                  [ See what I&apos;ve built ↗ ]
+                  {tr('[ See what I\'ve built ↗ ]')}
                 </a>
               </motion.div>
             </AnimatePresence>
@@ -288,10 +289,10 @@ export const Expertise: React.FC = () => {
           <span className="flex items-center gap-4">
             <button onClick={() => setPaused((p) => !p)} className="flex items-center gap-1 transition-colors hover:text-fog">
               {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-              {paused ? 'Play motion' : 'Pause motion'}
+              {paused ? tr('Play motion') : tr('Pause motion')}
             </button>
             <button onClick={() => select((active + 1) % disciplines.length)} className="transition-colors hover:text-fog">
-              Next →
+              {tr('Next →')}
             </button>
           </span>
         </div>
