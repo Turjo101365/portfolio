@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { tr } from '../../i18n';
 
 const host = (u?: string) => (u ? u.replace(/^https?:\/\//, '').replace(/\/$/, '') : '');
 
@@ -24,13 +25,13 @@ export const BrowserShot: React.FC<{ src: string; url?: string; title: string; c
         <span className="h-2 w-2 rounded-full bg-line-strong" />
         <span className="h-2 w-2 rounded-full bg-line-strong" />
         <span className="h-2 w-2 rounded-full bg-ember/80" />
-        <span className="ml-2 truncate font-mono text-[9px] text-fog-3">{url ? host(url) : 'local demo · not deployed'}</span>
+        <span className="ml-2 truncate font-mono text-[9px] text-fog-3">{url ? host(url) : tr('local demo · not deployed')}</span>
       </div>
       <div ref={ref} className="relative aspect-[16/10] overflow-hidden">
         <motion.div className="h-full w-full" style={on ? { y, scale: 1.16 } : undefined}>
           <img
             src={src}
-            alt={`Screenshot of the live ${title} site`}
+            alt={tr('Screenshot of the live {title} site', { title })}
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover/shot:scale-[1.04]"

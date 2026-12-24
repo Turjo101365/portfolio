@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { language } from '../../i18n';
 
 const GLYPHS = '!<>-_\\/[]{}—=+*^?#01';
 
@@ -12,7 +13,8 @@ export const Scramble: React.FC<{ text: string; className?: string; onView?: boo
   const raf = useRef(0);
 
   const run = useCallback(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // Bangla letters join, so random glyphs between them would break the word
+    if (language === 'bn' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     cancelAnimationFrame(raf.current);
     const start = performance.now();
     const dur = 420 + text.length * 18;
