@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play } from 'lucide-react';
 import { skills } from '../../data/skills';
 import { CodeStream } from './Effects';
+import { tr } from '../../i18n';
 
 /**
  * "Tech warp": tool names fly out of the depth toward the viewer in a 3D scene,
@@ -31,7 +32,7 @@ export const TechWarp: React.FC = () => {
 
   const stage = useRef<HTMLDivElement>(null);
   const nodes = useRef<(HTMLSpanElement | null)[]>([]);
-  const t = useRef(0);
+  const time = useRef(0);
   const jump = useRef(0);
   const frontP = useRef(0);
   const geo = useRef({ span: 1, gap: 1 });
@@ -54,19 +55,19 @@ export const TechWarp: React.FC = () => {
     const draw = (now: number) => {
       const dt = Math.min(64, now - last) / 1000;
       last = now;
-      if (!pausedRef.current) t.current += dt * speed;
+      if (!pausedRef.current) time.current += dt * speed;
       if (jump.current) {
         const step = jump.current * Math.min(1, dt * 8);
-        t.current += step;
+        time.current += step;
         jump.current -= step;
-        if (Math.abs(jump.current) < 0.0005) { t.current += jump.current; jump.current = 0; }
+        if (Math.abs(jump.current) < 0.0005) { time.current += jump.current; jump.current = 0; }
       }
       const w = el.clientWidth, h = el.clientHeight;
       let best = -1, bestP = -1;
       for (let i = 0; i < N; i++) {
         const n = nodes.current[i];
         if (!n) continue;
-        const q = (((t.current - i / N) % 1) + 1) % 1;
+        const q = (((time.current - i / N) % 1) + 1) % 1;
         if (q >= span) { n.style.opacity = '0'; continue; }
         const p = q / span;
         const z = FAR + p * (NEAR - FAR);
@@ -104,8 +105,8 @@ export const TechWarp: React.FC = () => {
 
   return (
     <div className="mb-12">
-      <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filter the stream">
-        <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Filter the stream /</span>
+      <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label={tr('Filter the stream')}>
+        <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Filter the stream /')}</span>
         {['all', ...cats].map((c) => {
           const on = c === filter;
           const n = c === 'all' ? all.length : all.filter((x) => x.cat === c).length;
@@ -114,10 +115,10 @@ export const TechWarp: React.FC = () => {
               key={c}
               type="button"
               aria-pressed={on}
-              onClick={() => { setFilter(c); t.current = 0; }}
+              onClick={() => { setFilter(c); time.current = 0; }}
               className={`border px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] transition-colors ${on ? 'border-ember bg-ember text-night' : 'border-line text-fog-3 hover:border-ember/60 hover:text-fog'}`}
             >
-              {c === 'all' ? 'All skills' : short(c)} <span className="opacity-60">{String(n).padStart(2, '0')}</span>
+              {c === 'all' ? tr('All skills') : short(c)} <span className="opacity-60">{String(n).padStart(2, '0')}</span>
             </button>
           );
         })}
@@ -127,13 +128,13 @@ export const TechWarp: React.FC = () => {
         ref={stage}
         className="relative h-[380px] overflow-hidden border border-line bg-night sm:h-[480px] lg:h-[520px]"
         style={{ perspective: '900px', perspectiveOrigin: '50% 50%' }}
-        aria-label={`Technologies, now showing ${cur?.name ?? ''}`}
+        aria-label={tr('Technologies, now showing {name}', { name: cur?.name ?? '' })}
       >
         <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(40rem_24rem_at_50%_50%,rgba(239,68,68,0.16),transparent_70%)]" />
         <CodeStream className="opacity-60" />
         <div className="absolute left-4 right-4 top-3 z-[2000] flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
-          <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" />Live technology transmission</span>
-          <span className="hidden sm:inline">Multi-depth / Z-axis</span>
+          <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" />{tr('Live technology transmission')}</span>
+          <span className="hidden sm:inline">{tr('Multi-depth / Z-axis')}</span>
         </div>
 
         <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-0 w-0" style={{ transformStyle: 'preserve-3d' }}>
@@ -150,7 +151,7 @@ export const TechWarp: React.FC = () => {
         </div>
 
         <div className="absolute bottom-3 left-4 right-4 z-[2000] flex items-end justify-between gap-4">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Far <span className="mx-1 inline-block h-px w-10 bg-fog-3/60 align-middle" /> Near</span>
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Far')} <span className="mx-1 inline-block h-px w-10 bg-fog-3/60 align-middle" /> {tr('Near')}</span>
           <span className="text-center">
             <span className="block font-mono text-[9px] uppercase tracking-[0.16em] text-ember-soft">{String((front < 0 ? 0 : front) + 1).padStart(2, '0')} / {cur ? short(cur.cat) : ''}</span>
             <span className="block font-tight text-lg font-semibold uppercase tracking-tight text-fog">{cur?.name}</span>
@@ -163,13 +164,13 @@ export const TechWarp: React.FC = () => {
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
         <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">
-          The technologies <span className="ml-2 font-display text-sm normal-case tracking-normal text-fog-2">Many tools. One direction. <em className="text-ember-soft">Always moving forward.</em></span>
+          {tr('The technologies')} <span className="ml-2 font-display text-sm normal-case tracking-normal text-fog-2">{tr('Many tools. One direction.')} <em className="text-ember-soft">{tr('Always moving forward.')}</em></span>
         </p>
         <div className="flex gap-2">
           {[
-            { label: 'Prev', icon: <ArrowLeft className="h-3 w-3" />, on: () => step(-1) },
-            { label: paused ? 'Play' : 'Pause', icon: paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />, on: () => setPaused((p) => !p) },
-            { label: 'Next', icon: <ArrowRight className="h-3 w-3" />, on: () => step(1) },
+            { label: tr('Prev'), icon: <ArrowLeft className="h-3 w-3" />, on: () => step(-1) },
+            { label: paused ? tr('Play') : tr('Pause'), icon: paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />, on: () => setPaused((p) => !p) },
+            { label: tr('Next'), icon: <ArrowRight className="h-3 w-3" />, on: () => step(1) },
           ].map((b) => (
             <button key={b.label} type="button" onClick={b.on} className="flex items-center gap-1.5 border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-2 transition-colors hover:border-ember hover:text-fog">
               {b.icon}

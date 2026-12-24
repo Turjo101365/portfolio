@@ -1,22 +1,24 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Rich } from '../../i18n/Rich';
 import { Section } from './Section';
+import { tr } from '../../i18n';
 
-const exploring = ['LLM Evaluation', 'Model Quantization', 'Graph Optimization', 'Concurrent Systems', 'On-device AI'];
+const exploring = [tr('LLM Evaluation'), tr('Model Quantization'), tr('Graph Optimization'), tr('Concurrent Systems'), tr('On-device AI')];
 
 const principles = [
-  ['Never let an LLM do raw math', 'Language models parse; verified solvers calculate.'],
-  ['Pessimistic safety under load', 'Assume concurrency will collide — lock rows explicitly.'],
-  ['On-device privacy by default', 'Run models locally when the data is sensitive.'],
+  [tr('Never let an LLM do raw math'), tr('Language models parse; verified solvers calculate.')],
+  [tr('Pessimistic safety under load'), tr('Assume concurrency will collide — lock rows explicitly.')],
+  [tr('On-device privacy by default'), tr('Run models locally when the data is sensitive.')],
 ];
 
 export const About: React.FC = () => (
   <Section
     id="about"
     index="09"
-    name="A little about me"
+    name={tr('A little about me')}
     tone="raised"
-    title="I care about what happens between a clever idea and a system you can trust."
+    title={tr('I care about what happens between a clever idea and a system you can trust.')}
   >
     <div className="grid gap-10 pb-16 lg:grid-cols-[220px_1fr] lg:gap-10">
       <div className="hidden lg:block" />
@@ -28,17 +30,17 @@ export const About: React.FC = () => (
           transition={{ duration: 0.7 }}
         >
           <p className="text-lg leading-relaxed text-fog">
-            I&apos;m a Computer Science &amp; Engineering student at Ahsanullah University of Science &amp; Technology,
-            focused on backend systems and intelligent architectures that hold up under real-world constraints.
+            {tr('I\'m a Computer Science & Engineering student at Ahsanullah University of Science & Technology, focused on backend systems and intelligent architectures that hold up under real-world constraints.')}
           </p>
           <p className="mt-4 leading-relaxed text-fog-2">
-            I deliberately separate probabilistic text generation from mission-critical calculation — translating campus
-            directives into exact HiGHS programs in <em>GridWise</em>, or flagging multi-model disagreement in{' '}
-            <em>AcadIQ</em>. On the backend I value data integrity above all: explicit <code className="font-mono text-sm text-ember-soft">UPDLOCK, ROWLOCK</code>{' '}
-            in <em>MELA</em>, dynamic graph penalties in <em>Goli Transit</em>.
+            <Rich
+              text={tr(
+                'I deliberately separate probabilistic text generation from mission-critical calculation — translating campus directives into exact HiGHS programs in *GridWise*, or flagging multi-model disagreement in *AcadIQ*. On the backend I value data integrity above all: explicit `UPDLOCK, ROWLOCK` in *MELA*, dynamic graph penalties in *Goli Transit*.'
+              )}
+            />
           </p>
 
-          <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Currently exploring</p>
+          <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Currently exploring')}</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {exploring.map((e, i) => (
               <motion.span
@@ -72,9 +74,9 @@ export const About: React.FC = () => (
             </li>
           ))}
           <li className="py-4 font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3">
-            B.Sc. CSE · AUST · Dhaka
+            {tr('B.Sc. CSE · AUST · Dhaka')}
             <br />
-            <span className="text-ember-soft">● Open for engineering roles</span>
+            <span className="text-ember-soft">{tr('● Open for engineering roles')}</span>
           </li>
         </motion.ul>
       </div>

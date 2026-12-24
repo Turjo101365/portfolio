@@ -3,19 +3,20 @@ import { motion } from 'framer-motion';
 import { GraduationCap, Users } from 'lucide-react';
 import { Section } from './Section';
 import { DigitScramble, FolderTop, SpotLayers, spotMove } from './Extras';
+import { tr } from '../../i18n';
 
 type Stop = { when: string; kind: string; place: string; detail: string; note?: string; now?: boolean };
 
 /* Education, newest first. Only facts confirmed by Turjo. */
 const education: Stop[] = [
-  { when: 'Now', kind: 'University · current', place: 'Ahsanullah University of Science & Technology', detail: 'B.Sc. in Computer Science & Engineering', note: 'Dhaka', now: true },
-  { when: '2022', kind: 'Higher Secondary Certificate', place: 'Birshreshtha Noor Mohammad Public College', detail: 'HSC · GPA 5.00' },
-  { when: '2020', kind: 'Secondary School Certificate', place: 'Birshreshtha Noor Mohammad Public College', detail: 'SSC · GPA 5.00' },
+  { when: tr('Now'), kind: tr('University · current'), place: tr('Ahsanullah University of Science & Technology'), detail: tr('B.Sc. in Computer Science & Engineering'), note: tr('Dhaka'), now: true },
+  { when: '2022', kind: tr('Higher Secondary Certificate'), place: tr('Birshreshtha Noor Mohammad Public College'), detail: tr('HSC · GPA 5.00') },
+  { when: '2020', kind: tr('Secondary School Certificate'), place: tr('Birshreshtha Noor Mohammad Public College'), detail: tr('SSC · GPA 5.00') },
 ];
 
 /* Leadership taken from the projects and awards already on this site. */
 const leadership: Stop[] = [
-  { when: '2026', kind: 'Team leader', place: 'Team Last Call · Aethermind 2026', detail: 'Led the team that built AgroOrbit, a bilingual crop-rotation planner, at BRAC University.', note: 'BRAC University' },
+  { when: '2026', kind: tr('Team leader'), place: tr('Team Last Call · Aethermind 2026'), detail: tr('Led the team that built AgroOrbit, a bilingual crop-rotation planner, at BRAC University.'), note: tr('BRAC University') },
 ];
 
 const Card: React.FC<{ s: Stop; i: number; side: 'left' | 'right' }> = ({ s, i, side }) => (
@@ -55,7 +56,7 @@ const Track: React.FC<{ title: string; icon: React.ReactNode; stops: Stop[] }> =
     <div className="mb-6 flex items-center gap-3 border-b border-line pb-3">
       <span className="grid h-8 w-8 place-items-center border border-line text-ember-soft">{icon}</span>
       <h3 className="font-tight text-xl font-medium tracking-tight text-fog">{title}</h3>
-      <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{String(stops.length).padStart(2, '0')} milestones</span>
+      <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{String(stops.length).padStart(2, '0')} {tr('milestones')}</span>
     </div>
     <div className="relative">
       <span aria-hidden="true" className="absolute inset-y-0 left-1/2 hidden w-px -translate-x-1/2 bg-gradient-to-b from-ember via-line to-transparent md:block" />
@@ -72,14 +73,14 @@ export const Journey: React.FC = () => (
   <Section
     id="journey"
     index="01"
-    bigWord="Path"
-    name="The path so far"
-    title="Where I learned, and where I led."
-    intro="A short chronology — the schools behind the work, and the team I led to build something real."
+    bigWord={tr('Path')}
+    name={tr('The path so far')}
+    title={tr('Where I learned, and where I led.')}
+    intro={tr('A short chronology — the schools behind the work, and the team I led to build something real.')}
   >
     <div className="pb-6">
-      <Track title="Education" icon={<GraduationCap className="h-4 w-4" />} stops={education} />
-      <Track title="Leadership" icon={<Users className="h-4 w-4" />} stops={leadership} />
+      <Track title={tr('Education')} icon={<GraduationCap className="h-4 w-4" />} stops={education} />
+      <Track title={tr('Leadership')} icon={<Users className="h-4 w-4" />} stops={leadership} />
     </div>
   </Section>
 );
