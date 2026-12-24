@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: Type-check and build
         run: npm run build
+      - name: Every text has a Bangla translation
+        run: npm run check:bangla
 
   api:
     runs-on: ubuntu-latest

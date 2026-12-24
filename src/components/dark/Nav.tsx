@@ -2,17 +2,33 @@ import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
 import { Search } from 'lucide-react';
 import { Scramble } from './Scramble';
+import { language, switchLanguage, tr } from '../../i18n';
 
 const links = [
-  { id: 'journey', label: 'Path' },
-  { id: 'expertise', label: 'Expertise' },
-  { id: 'work', label: 'Work' },
-  { id: 'live', label: 'Live' },
-  { id: 'research', label: 'Research' },
-  { id: 'numbers', label: 'Numbers' },
-  { id: 'about', label: 'About' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'journey', label: tr('Path') },
+  { id: 'expertise', label: tr('Expertise') },
+  { id: 'work', label: tr('Work') },
+  { id: 'live', label: tr('Live') },
+  { id: 'research', label: tr('Research') },
+  { id: 'numbers', label: tr('Numbers') },
+  { id: 'about', label: tr('About') },
+  { id: 'contact', label: tr('Contact') },
 ];
+
+/** Named in the language it leads to, so its reader understands it. */
+const LanguageSwitch: React.FC = () => {
+  const next = language === 'bn' ? 'en' : 'bn';
+  return (
+    <button
+      onClick={() => switchLanguage(next)}
+      lang={next}
+      title={next === 'bn' ? 'বাংলায় দেখুন' : 'Read in English'}
+      className="border border-line px-2 py-1 font-sans text-[11px] leading-[15px] text-fog-2 transition-colors hover:border-ember hover:text-fog"
+    >
+      {next === 'bn' ? 'বাংলা' : 'English'}
+    </button>
+  );
+};
 
 export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) => {
   const { scrollY, scrollYProgress } = useScroll();
@@ -93,20 +109,24 @@ export const Nav: React.FC<{ onOpenSearch: () => void }> = ({ onOpenSearch }) =>
           ))}
           <button
             onClick={onOpenSearch}
-            aria-label="Search"
+            aria-label={tr('Search')}
             className="flex items-center gap-1.5 border border-line px-2 py-1 font-mono text-[10px] text-fog-3 transition-colors hover:border-ember hover:text-fog"
           >
             <Search className="h-3 w-3" /> ⌘K
           </button>
+          <LanguageSwitch />
         </div>
 
+        <div className="flex items-center gap-4 md:hidden">
+        <LanguageSwitch />
         <button
           onClick={() => setOpen((v) => !v)}
-          className="font-mono text-[11px] uppercase tracking-[0.14em] text-fog md:hidden"
+          className="font-mono text-[11px] uppercase tracking-[0.14em] text-fog"
           aria-expanded={open}
         >
-          [ {open ? 'Close' : 'Menu'} ]
+          [ {open ? tr('Close') : tr('Menu')} ]
         </button>
+        </div>
       </nav>
 
       <AnimatePresence>
