@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { tr } from '../../i18n';
 
-const steps = ['Compiling systems', 'Solving constraints', 'Loading models', 'Ready'];
+const steps = [tr('Compiling systems'), tr('Solving constraints'), tr('Loading models'), tr('Ready')];
 
 /** Dark editorial intro: big counter, rolling status line, then a split wipe. */
 export const Preloader: React.FC = () => {

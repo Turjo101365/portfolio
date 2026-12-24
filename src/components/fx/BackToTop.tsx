@@ -1,6 +1,7 @@
 import React from 'react';
 import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { tr } from '../../i18n';
 
 /** Floating back-to-top button with a circular scroll-progress ring. */
 export const BackToTop: React.FC = () => {
@@ -14,7 +15,7 @@ export const BackToTop: React.FC = () => {
         <motion.button
           key="totop"
           type="button"
-          aria-label="Back to top"
+          aria-label={tr('Back to top')}
           onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: 'smooth' }))}
           initial={{ opacity: 0, scale: 0.5, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useAnimationFrame, useMotionValue, useMotionValueEvent, useSpring, type MotionValue } from 'framer-motion';
+import { pieces } from '../../i18n';
 
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -12,7 +13,7 @@ const fine = () => typeof window !== 'undefined' && window.matchMedia('(hover: h
 export const RollText: React.FC<{ text: string; className?: string }> = ({ text, className = '' }) => (
   <span className={`roll ${className}`}>
     <span className="sr-only">{text}</span>
-    {[...text].map((c, i) => (
+    {pieces(text).map((c, i) => (
       <span key={i} aria-hidden="true" className="roll__ch" data-ch={c} style={{ ['--d' as string]: i } as React.CSSProperties}>
         {c}
       </span>
@@ -162,7 +163,7 @@ export const useJelly = (count: number) => {
 };
 
 export const JellyText: React.FC<{ text: string; className?: string; letterClassName?: string }> = ({ text, className = '', letterClassName = '' }) => {
-  const chars = [...text];
+  const chars = pieces(text);
   const { kicks, kick } = useJelly(chars.length);
   // Keep each word on one line: letters are grouped per word, spaces sit between the groups.
   const words: number[][] = [[]];
@@ -234,7 +235,7 @@ export const Equalizer: React.FC<{ className?: string }> = ({ className = '' }) 
 export const WaveText: React.FC<{ text: string; className?: string }> = ({ text, className = '' }) => (
   <span className={`wave ${className}`}>
     <span className="sr-only">{text}</span>
-    {[...text].map((c, i) => (
+    {pieces(text).map((c, i) => (
       <span key={i} aria-hidden="true" className="wave__ch" style={{ ['--d' as string]: i } as React.CSSProperties}>
         {c === ' ' ? '\u00a0' : c}
       </span>
