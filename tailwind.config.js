@@ -66,11 +66,11 @@ export default {
         }
       },
       fontFamily: {
-        display: ['Fraunces', 'Georgia', 'serif'],
-        condensed: ['Anton', 'Impact', 'sans-serif'],
-        tight: ['"Inter Tight"', 'Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['Fraunces', '"Noto Serif Bengali"', 'Georgia', 'serif'],
+        condensed: ['Anton', '"Anek Bangla"', 'Impact', 'sans-serif'],
+        tight: ['"Inter Tight"', 'Inter', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+        sans: ['Inter', '"Hind Siliguri"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', '"Hind Siliguri"', 'monospace'],
       },
     },
   },
