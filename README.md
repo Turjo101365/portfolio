@@ -150,6 +150,13 @@ sequenceDiagram
 
 All motion respects reduced-motion settings; the canvas background pauses when the tab is hidden.
 
+### Two languages
+
+The site opens in English; the button in the header switches to Bangla (`?lang=bn` opens it directly).
+Texts stay in English in the code, inside `tr('…')`, and [`src/i18n/bn`](./src/i18n/bn) holds the Bangla
+for each one. Only Bangla readers download that file. `npm run check:bangla` lists texts without a
+translation and translations nobody uses; CI runs it too.
+
 ## Results
 
 | Check | Command | Result |
