@@ -55,14 +55,14 @@ export const Research: React.FC = () => (
                 {tr('[ Code & data ↗ ]')}
               </a>
             )}
-            {r.privateRepoUrl && (
+            {r.privateRepo && (
               <a
-                href={r.privateRepoUrl}
+                href={r.privateRepo.url}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-4 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3 transition-colors hover:text-ember-soft"
               >
-                {tr('[ Revised paper — private repository ↗ ]')}
+                {r.privateRepo.label}
               </a>
             )}
           </div>

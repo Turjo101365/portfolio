@@ -23,6 +23,17 @@ export const data: Record<string, string> = {
     'এক ভাষা থেকে আরেক ভাষায় টোকেনের সংখ্যা দ্বিগুণ হলে ক্ষতি প্রায় ১.২ পয়েন্ট বাড়ে। একই ভাষার ভেতরে এমন প্রভাব দেখা যায়নি।',
   'All 488 test passages are in the fine-tuning data of BLOOMZ in English, Bangla, Nepali and Assamese, so its results need care.':
     'পরীক্ষার ৪৮৮টি অনুচ্ছেদের সবগুলোই ইংরেজি, বাংলা, নেপালি ও অসমিয়ায় BLOOMZ-এর ফাইন-টিউনিং ডেটায় আছে, তাই এর ফলাফল সাবধানে পড়তে হবে।',
+  'Empirical study': 'তথ্যভিত্তিক গবেষণা',
+  'In progress': 'কাজ চলছে',
+  'Working draft': 'খসড়া',
+  'Many people who could write to a chatbot in their own language write in English instead. We go through 3.2 million real ChatGPT conversations (WildChat-4.8M) to measure how often that happens in 11 countries, and whether it is associated with the chatbot replying in the wrong language.':
+    'অনেকে চ্যাটবটে নিজের ভাষায় লিখতে পারলেও ইংরেজিতে লেখেন। আমরা ChatGPT-র ৩২ লাখ বাস্তব কথোপকথন (WildChat-4.8M) ঘেঁটে মেপেছি ১১টি দেশে এমন কতবার হয়, আর চ্যাটবট ভুল ভাষায় উত্তর দেওয়ার সঙ্গে এর সম্পর্ক আছে কি না।',
+  'The first prompt is in English for 10% (Vietnam) to 71% (India) of conversations. In Bangladesh it is 70%.':
+    'কথোপকথনের প্রথম বার্তা ইংরেজিতে লেখা ১০% (ভিয়েতনাম) থেকে ৭১% (ভারত) ক্ষেত্রে। বাংলাদেশে তা ৭০%।',
+  'Before users switched to English, the previous reply was in another language 32.6% of the time, against 4.1% before they stayed (+28.5 points, 95% CI 27.3 to 29.6).':
+    'ব্যবহারকারী ইংরেজিতে চলে যাওয়ার ঠিক আগের উত্তরটি ৩২.৬% ক্ষেত্রে অন্য ভাষায় ছিল; নিজের ভাষায় থেকে গেলে তা ৪.১% (+২৮.৫ পয়েন্ট, ৯৫% CI ২৭.৩ থেকে ২৯.৬)।',
+  'This is an association, not proof of cause. Japan goes the other way, mostly because of language detection errors.':
+    'এটি একটি সম্পর্ক, কারণের প্রমাণ নয়। জাপানে ফল উল্টো, যার বড় কারণ ভাষা শনাক্তের ভুল।',
   'Poster presentation': 'পোস্টার উপস্থাপনা',
   'Proposal': 'প্রস্তাব',
   'Women-safety surveillance models report strong accuracy on the camera network they were trained on, and that accuracy is often an illusion of competence that collapses on a different one. The proposal reframes the objective: the barrier to deployment isn\'t raw accuracy, it\'s transferability.':

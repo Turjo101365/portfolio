@@ -72,7 +72,7 @@ export interface ResearchItem {
   abstract: string;
   codeUrl?: string;
   /** Visitors without access get a 404, so the page says that it is private. */
-  privateRepoUrl?: string;
+  privateRepo?: { url: string; label: string };
   findings?: string[];
   method?: string[];
   approach?: string[];

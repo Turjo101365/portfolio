@@ -12,7 +12,10 @@ export const researchItems: ResearchItem[] = [
     venue: tr('Manuscript'),
     year: '2026',
     codeUrl: 'https://github.com/fairuz-anadi/quantization',
-    privateRepoUrl: 'https://github.com/Turjo101365/multilingual-quantization-burden',
+    privateRepo: {
+      url: 'https://github.com/Turjo101365/multilingual-quantization-burden',
+      label: tr('[ Revised paper — private repository ↗ ]')
+    },
     abstract:
       tr('Quantizing a language model to 4 bits lets it run on cheap hardware, but some languages lose more accuracy than others. We test three open-weight models in five languages on the same 900 questions, and ask whether the number of tokens a language needs explains the difference.'),
     findings: [
@@ -26,6 +29,33 @@ export const researchItems: ResearchItem[] = [
       '900 parallel BELEBELE items per cell · 47 cells · 42,300 item-level scorings',
       'Original hypotheses pre-registered; the clustered analysis and the overlap check were added later',
       'Bootstrap over the 488 passages, Wilson intervals, Holm correction within stated families'
+    ]
+  },
+  {
+    id: 'silenced-by-the-machine',
+    type: 'Empirical study',
+    status: tr('In progress'),
+    title: 'Silenced by the Machine',
+    subtitle: 'The retreat to English among non-English speakers in real chatbot conversations',
+    venue: tr('Working draft'),
+    year: '2026',
+    privateRepo: {
+      url: 'https://github.com/Turjo101365/silenced-by-the-machine',
+      label: tr('[ Code & results — private repository ↗ ]')
+    },
+    abstract:
+      tr('Many people who could write to a chatbot in their own language write in English instead. We go through 3.2 million real ChatGPT conversations (WildChat-4.8M) to measure how often that happens in 11 countries, and whether it is associated with the chatbot replying in the wrong language.'),
+    findings: [
+      tr('The first prompt is in English for 10% (Vietnam) to 71% (India) of conversations. In Bangladesh it is 70%.'),
+      tr('Before users switched to English, the previous reply was in another language 32.6% of the time, against 4.1% before they stayed (+28.5 points, 95% CI 27.3 to 29.6).'),
+      tr('This is an association, not proof of cause. Japan goes the other way, mostly because of language detection errors.')
+    ],
+    method: [
+      'One pass over all 3,199,860 WildChat-4.8M conversations; country comes from the IP address',
+      'The 10 largest countries where English is not the main language, plus Bangladesh as a focus case',
+      'GlotLID labels the language and script of every user turn and reply; no human raters',
+      '288,329 own-language turns compared: 6,557 followed by a switch to English, the rest by a stay',
+      'Rechecked with strict language ID, without translation requests, and country by country'
     ]
   },
   {
