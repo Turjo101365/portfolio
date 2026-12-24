@@ -10,15 +10,16 @@ import { ProjectCover } from './ProjectCover';
 import { BrowserShot } from './BrowserShot';
 import { Tilt } from './Effects';
 import { HoverBadge, ClipReveal } from './Showcase';
+import { tr } from '../../i18n';
 
 /** Filters for the project list; a project can sit under more than one. */
 const FILTERS: { id: string; label: string; test: (p: Project) => boolean }[] = [
-  { id: 'all', label: 'All projects', test: () => true },
-  { id: 'fullstack', label: 'Full-stack', test: (p) => /Full-Stack/i.test(p.category) },
-  { id: 'ai', label: 'AI & ML', test: (p) => /\bAI\b|LLM|Vision/i.test(p.category) },
-  { id: 'geo', label: 'Geo & Earth', test: (p) => /GIS|Earth|Agri/i.test(p.category) },
-  { id: 'backend', label: 'Backend', test: (p) => /Backend|Optimization/i.test(p.category) },
-  { id: 'web3', label: 'Web3', test: (p) => /Web3/i.test(p.category) },
+  { id: 'all', label: tr('All projects'), test: () => true },
+  { id: 'fullstack', label: tr('Full-stack'), test: (p) => /Full-Stack/i.test(p.category) },
+  { id: 'ai', label: tr('AI & ML'), test: (p) => /\bAI\b|LLM|Vision/i.test(p.category) },
+  { id: 'geo', label: tr('Geo & Earth'), test: (p) => /GIS|Earth|Agri/i.test(p.category) },
+  { id: 'backend', label: tr('Backend'), test: (p) => /Backend|Optimization/i.test(p.category) },
+  { id: 'web3', label: tr('Web3'), test: (p) => /Web3/i.test(p.category) },
 ];
 
 export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => {
@@ -29,15 +30,15 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
   <Section
     id="work"
     index="04"
-    bigWord="Work"
-    accent="built to ship."
-    count={{ n: projects.length, label: 'projects', note: 'Full-stack, AI, geo and Web3' }}
-    name="Selected work"
-    title="Things I've engineered, shipped and kept improving."
-    intro="A collection of systems where software, data and AI meet real constraints — most of them live on the web right now."
+    bigWord={tr('Work')}
+    accent={tr('built to ship.')}
+    count={{ n: projects.length, label: tr('projects'), note: tr('Full-stack, AI, geo and Web3') }}
+    name={tr('Selected work')}
+    title={tr('Things I\'ve engineered, shipped and kept improving.')}
+    intro={tr('A collection of systems where software, data and AI meet real constraints — most of them live on the web right now.')}
   >
-    <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects">
-      <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Filter the archive /</span>
+    <div className="mb-6 flex flex-wrap items-center gap-2" role="group" aria-label={tr('Filter projects')}>
+      <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Filter the archive /')}</span>
       {FILTERS.map((f) => {
         const n = projects.filter(f.test).length;
         if (!n) return null;
@@ -57,7 +58,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
         );
       })}
       <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3" aria-live="polite">
-        Showing {String(shown.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
+        {tr('Showing')} {String(shown.length).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}
       </span>
     </div>
     <ul className="mb-16 border-t border-line">
@@ -71,7 +72,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '0px 0px -60px 0px' }}
           transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-          data-cursor="Open ↗"
+          data-cursor={tr('Open ↗')}
           className="group relative border-b border-line"
         >
           <span aria-hidden="true" className="absolute inset-y-0 left-0 w-0 bg-night-2 transition-all duration-500 group-hover:w-full" />
@@ -89,7 +90,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
               <div className="mt-3 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em]">
                 {p.isLive && (
                   <span className="flex items-center gap-1.5 text-ember-soft">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" /> Live
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" /> {tr('Live')}
                   </span>
                 )}
                 <span className="text-fog-3">{p.year}</span>
@@ -110,14 +111,14 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
               <div className="mt-4 flex flex-wrap gap-4 font-mono text-[10px] uppercase tracking-[0.14em]">
                 {p.liveUrl && (
                   <a href={p.liveUrl} target="_blank" rel="noreferrer" className="text-fog-2 transition-colors hover:text-ember-soft">
-                    [ Live ↗ ]
+                    {tr('[ Live ↗ ]')}
                   </a>
                 )}
                 <a href={p.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-fog-2 transition-colors hover:text-ember-soft">
-                  [ <GithubIcon className="h-3 w-3" /> Source ↗ ]
+                  [ <GithubIcon className="h-3 w-3" /> {tr('Source ↗ ]')}
                 </a>
               </div>
-              <button onClick={() => onOpen(p)} className="mt-5 block w-full max-w-[360px] transition-transform duration-500 group-hover:-translate-y-1" aria-label={`Open ${p.title} case study`}>
+              <button onClick={() => onOpen(p)} className="mt-5 block w-full max-w-[360px] transition-transform duration-500 group-hover:-translate-y-1" aria-label={tr('Open {title} case study', { title: p.title })}>
                 {p.screenshot ? (
                   <HoverBadge><ClipReveal><Tilt max={6}><BrowserShot parallax src={p.screenshot} url={p.liveUrl} title={p.title} className="transition-colors duration-500 group-hover:border-ember/60" /></Tilt></ClipReveal></HoverBadge>
                 ) : (
@@ -130,7 +131,7 @@ export const Work: React.FC<{ onOpen: (p: Project) => void }> = ({ onOpen }) => 
               onClick={() => onOpen(p)}
               className="inline-flex w-fit items-center gap-1.5 self-start justify-self-start whitespace-nowrap border border-ember/50 bg-ember/10 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-soft transition-all duration-300 hover:border-ember hover:bg-ember hover:text-white hover:shadow-[0_6px_22px_-8px_rgba(239,68,68,0.7)] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-ember lg:justify-self-end"
             >
-              Case study
+              {tr('Case study')}
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:rotate-45" />
             </button>
           </div>
