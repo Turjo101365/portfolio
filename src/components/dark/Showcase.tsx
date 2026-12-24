@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { projects } from '../../data/projects';
 import { DotField } from './Extras';
 import { DodgeTags, RollText } from '../fx/Motion';
+import { pieces, tr } from '../../i18n';
 
 /* ------------------------------------------------------------------ */
 /* Project reel: an auto-scrolling strip of real project screenshots. */
@@ -48,7 +49,7 @@ export const ProjectReel: React.FC = () => {
   }, [velocity, x, skewTarget]);
 
   return (
-    <section aria-label="Project reel" className="relative">
+    <section aria-label={tr('Project reel')} className="relative">
       <div className="relative mx-auto max-w-6xl border-x border-line px-0">
         <div
           className="overflow-hidden py-8 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]"
@@ -66,12 +67,12 @@ export const ProjectReel: React.FC = () => {
               >
                 <img
                   src={p.screenshot}
-                  alt={i < shots.length ? `${p.title} screenshot` : ''}
+                  alt={i < shots.length ? tr('{title} screenshot', { title: p.title }) : ''}
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.04]"
                 />
                 <span className="absolute left-3 top-3 rounded-full bg-night/80 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-fog backdrop-blur">
-                  {p.category}
+                  {tr(p.category)}
                 </span>
                 <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between bg-gradient-to-t from-night/90 to-transparent px-4 pb-3 pt-10">
                   <span className="font-tight text-sm font-medium text-fog">{p.title}</span>
@@ -84,7 +85,7 @@ export const ProjectReel: React.FC = () => {
         <DodgeTags
           className="grid grid-cols-2 gap-y-2 border-t border-line px-5 py-4 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3 sm:grid-cols-4 sm:px-8"
           itemClassName="flex w-max items-center gap-2"
-          items={['Full-stack systems', 'AI & evaluation', 'Optimization', 'Research'].map((c) => (
+          items={[tr('Full-stack systems'), tr('AI & evaluation'), tr('Optimization'), tr('Research')].map((c) => (
             <>
               <span className="h-1.5 w-1.5 bg-ember" />
               {c}
@@ -124,7 +125,7 @@ export const ScrollStatement: React.FC<{ text: string; accentWords?: string[]; l
               word={w}
               progress={scrollYProgress}
               range={[i / words.length, (i + 1) / words.length]}
-              accent={accentWords.includes(w.replace(/[.,]/g, ''))}
+              accent={accentWords.includes(w.replace(/[.,।]/g, ''))}
             />
           ))}
         </p>
@@ -137,7 +138,7 @@ export const ScrollStatement: React.FC<{ text: string; accentWords?: string[]; l
 /* Hover badge: a round label that follows the pointer over a card.   */
 /* ------------------------------------------------------------------ */
 
-export const HoverBadge: React.FC<{ children: React.ReactNode; label?: string; className?: string }> = ({ children, label = 'View case study', className = '' }) => {
+export const HoverBadge: React.FC<{ children: React.ReactNode; label?: string; className?: string }> = ({ children, label = tr('View case study'), className = '' }) => {
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -222,7 +223,7 @@ const Floater: React.FC<{ src: string; className: string; depth: number; rotate:
         dragTransition={{ bounceStiffness: 320, bounceDamping: 12 }}
         whileHover={{ scale: 1.04 }}
         whileDrag={{ scale: 1.1, rotate: index % 2 ? 6 : -6, zIndex: 30 }}
-        data-cursor="Drag"
+        data-cursor={tr('Drag')}
         className="relative cursor-grab touch-none overflow-hidden rounded-xl border border-line shadow-[0_20px_50px_-20px_rgba(0,0,0,0.9)] active:cursor-grabbing"
       >
         <motion.img
@@ -249,7 +250,7 @@ const RiseText: React.FC<{ text: string; accent?: string; className?: string }> 
     <motion.span className={className} aria-label={text} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }}>
       {words.map((w, wi) => (
         <span key={wi} aria-hidden="true" className="mr-[0.18em] inline-block overflow-hidden pb-[0.06em] align-bottom">
-          {[...w].map((c, ci) => {
+          {pieces(w).map((c, ci) => {
             const k = n++;
             const fromCenter = Math.abs(k - chars / 2);
             return (
@@ -294,9 +295,9 @@ export const CallToAction: React.FC = () => {
           shots[f.i] ? <Floater key={f.i} index={k} src={shots[f.i].screenshot!} className={f.className} depth={f.depth} rotate={f.rotate} progress={scrollYProgress} nx={nx} /> : null,
         )}
         <div className="pointer-events-none relative z-10 text-center">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ember-soft">[ Start a project ]</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-ember-soft">{tr('[ Start a project ]')}</p>
           <h2 className="mx-auto mt-5 max-w-[15ch] font-condensed text-[15vw] uppercase leading-[0.9] text-fog sm:text-8xl lg:text-[7.5rem]">
-            <RiseText text="Let's turn your idea into a system that ships." accent="ships" />
+            <RiseText text={tr('Let\'s turn your idea into a system that ships.')} accent={tr('ships')} />
           </h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -305,7 +306,7 @@ export const CallToAction: React.FC = () => {
             transition={{ duration: 0.8, delay: 0.5 }}
             className="mx-auto mt-6 max-w-md font-display text-xl italic text-fog-2"
           >
-            Built to be used, not just shown.
+            {tr('Built to be used, not just shown.')}
           </motion.p>
           <motion.div
             initial={{ opacity: 0, scale: 0.6 }}
@@ -314,7 +315,7 @@ export const CallToAction: React.FC = () => {
             transition={{ type: 'spring', stiffness: 220, damping: 12, delay: 0.6 }}
             className="pointer-events-auto mt-8 flex justify-center"
           >
-            <PillButton href="#contact-form">Get in touch</PillButton>
+            <PillButton href="#contact-form">{tr('Get in touch')}</PillButton>
           </motion.div>
         </div>
       </div>

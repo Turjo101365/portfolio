@@ -11,11 +11,12 @@ import { Magnetic } from './Magnetic';
 import { GridPatch } from './GridPatch';
 import { HeroGlow } from './Showcase';
 import { RollText, floodHandlers, JellyText } from '../fx/Motion';
+import { tr } from '../../i18n';
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const D = 1.7; // after preloader
 
-const lines = ['I build systems', 'where precision', 'and concurrency'];
+const lines = [tr('I build systems'), tr('where precision'), tr('and concurrency')];
 
 export const Hero: React.FC = () => (
   <section data-glass-off id="top" className="relative pt-14">
@@ -31,8 +32,8 @@ export const Hero: React.FC = () => (
             transition={{ delay: D - 0.1, duration: 0.6, ease }}
             className="group mb-6 inline-flex max-w-full items-center gap-3 border border-ember/40 bg-ember/10 py-1.5 pl-1.5 pr-3 font-mono text-[10px] uppercase tracking-[0.14em] text-fog transition-colors hover:border-ember hover:bg-ember/20 sm:text-[11px]"
           >
-            <span className="shrink-0 bg-ember px-2 py-0.5 text-white">🌏 International</span>
-            <span className="truncate">2026 Shenzhen FinTechathon · RELAY agent wallet</span>
+            <span className="shrink-0 bg-ember px-2 py-0.5 text-white">{tr('🌏 International')}</span>
+            <span className="truncate">{tr('2026 Shenzhen FinTechathon · RELAY agent wallet')}</span>
             <span className="shrink-0 text-ember-soft transition-transform group-hover:translate-x-1">→</span>
           </motion.a>
           <motion.p
@@ -42,7 +43,7 @@ export const Hero: React.FC = () => (
             className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft"
           >
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-ember" />
-            Full-stack · AI systems · Optimization · Research
+            {tr('Full-stack · AI systems · Optimization · Research')}
           </motion.p>
 
           <motion.p
@@ -51,7 +52,7 @@ export const Hero: React.FC = () => (
             transition={{ delay: D + 0.05, duration: 0.6, ease }}
             className="mt-6 font-tight text-xl tracking-tight text-fog-2 sm:text-2xl"
           >
-            Hi, I&apos;m <JellyText text="Tanmoy Chowdhury Turjo" className="text-fog" />
+            {tr('Hi, I\'m')} <JellyText text="Tanmoy Chowdhury Turjo" className="text-fog" />
             <motion.span
               aria-hidden="true"
               className="ml-2 inline-block origin-[70%_70%]"
@@ -89,7 +90,7 @@ export const Hero: React.FC = () => (
                   animate={{ scaleX: 1 }}
                   transition={{ delay: D + 1.1, duration: 0.7, ease }}
                 />
-                <span className="relative">actually matter.</span>
+                <span className="relative">{tr('actually matter.')}</span>
               </motion.span>
             </span>
           </h1>
@@ -100,9 +101,7 @@ export const Hero: React.FC = () => (
             transition={{ delay: D + 0.7, duration: 0.7, ease }}
             className="mt-8 max-w-xl text-base leading-relaxed text-fog-2 sm:text-lg"
           >
-            I&apos;m a full-stack &amp; AI systems engineer studying CSE at AUST — building hyper-local routing engines,
-            exact microgrid LP optimization, high-concurrency databases and verifiable multi-LLM evaluation pipelines.
-            Most of it started at a hackathon and kept going afterwards.
+            {tr('I\'m a full-stack & AI systems engineer studying CSE at AUST — building hyper-local routing engines, exact microgrid LP optimization, high-concurrency databases and verifiable multi-LLM evaluation pipelines. Most of it started at a hackathon and kept going afterwards.')}
           </motion.p>
 
           <motion.div
@@ -117,7 +116,7 @@ export const Hero: React.FC = () => (
               {...floodHandlers}
               className="flood group inline-flex items-center gap-2 bg-fog px-5 py-3 text-sm font-medium text-night transition-colors duration-300 hover:text-white"
             >
-              <RollText text="View my work" />
+              <RollText text={tr('View my work')} />
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             </Magnetic>
@@ -127,7 +126,7 @@ export const Hero: React.FC = () => (
               {...floodHandlers}
               className="flood group inline-flex items-center gap-2 border border-line-strong px-5 py-3 text-sm font-medium text-fog transition-colors duration-300 hover:border-ember hover:text-white"
             >
-              <RollText text="Let's talk" />
+              <RollText text={tr('Let\'s talk')} />
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </a>
             </Magnetic>
@@ -152,9 +151,9 @@ export const Hero: React.FC = () => (
             <span aria-hidden="true" className="absolute right-[4%] top-[4%] h-2.5 w-2.5 rounded-full bg-ember shadow-[0_0_14px_#ef4444]" />
           </div>
           <p className="mt-5 text-center font-mono text-[10px] uppercase leading-relaxed tracking-[0.14em] text-fog-3">
-            Based in Dhaka · CSE @ AUST
+            {tr('Based in Dhaka · CSE @ AUST')}
             <br />
-            Building at the intersection of systems &amp; AI
+            {tr('Building at the intersection of systems & AI')}
           </p>
         </motion.div>
       </div>
@@ -166,10 +165,10 @@ export const Hero: React.FC = () => (
         className="grid grid-cols-2 lg:grid-cols-4"
       >
         {[
-          [projects.length, 'Systems engineered'],
-          [deployments.length, 'Live deployments'],
-          [researchItems.length, 'Research works'],
-          [skills.flatMap((g) => g.items).length, 'Tools in the box'],
+          [projects.length, tr('Systems engineered')],
+          [deployments.length, tr('Live deployments')],
+          [researchItems.length, tr('Research works')],
+          [skills.flatMap((g) => g.items).length, tr('Tools in the box')],
         ].map(([n, l], i) => (
           <motion.li
             key={l as string}

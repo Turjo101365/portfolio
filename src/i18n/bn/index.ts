@@ -1,3 +1,3 @@
-const texts: Record<string, string> = {};
+import { ui } from './ui';
 
-export default texts;
+export default { ...ui };
