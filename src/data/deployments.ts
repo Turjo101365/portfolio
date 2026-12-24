@@ -1,4 +1,5 @@
 import { Deployment } from '../types';
+import { tr } from '../i18n';
 
 export const deployments: Deployment[] = [
   {
@@ -8,7 +9,7 @@ export const deployments: Deployment[] = [
     url: 'https://frontend-nine-ashen-17.vercel.app',
     githubUrl: 'https://github.com/Turjo101365/Goli-Transit',
     platform: 'Vercel (Edge)',
-    status: 'Operational',
+    status: tr('Operational'),
     latency: '42ms',
     accent: 'crimson'
   },
@@ -19,7 +20,7 @@ export const deployments: Deployment[] = [
     url: 'https://fuelguard-mission-control.onrender.com',
     githubUrl: 'https://github.com/fairuz-anadi/bup_hampton',
     platform: 'Render',
-    status: 'Operational',
+    status: tr('Operational'),
     accent: 'amber'
   },
   {
@@ -29,7 +30,7 @@ export const deployments: Deployment[] = [
     url: 'https://agentwallet-judge.vercel.app/evidence',
     githubUrl: 'https://github.com/Turjo101365/AgentWallet',
     platform: 'Vercel + Sepolia',
-    status: 'Operational',
+    status: tr('Operational'),
     accent: 'teal'
   },
   {
@@ -39,7 +40,7 @@ export const deployments: Deployment[] = [
     url: 'https://gridwise-hampton.onrender.com',
     githubUrl: 'https://github.com/fairuz-anadi/gridWise',
     platform: 'Render + Docker',
-    status: 'Operational',
+    status: tr('Operational'),
     latency: '130ms',
     accent: 'amber'
   },
@@ -50,7 +51,7 @@ export const deployments: Deployment[] = [
     url: 'https://mela.runasp.net',
     githubUrl: 'https://github.com/Turjo101365/MELA',
     platform: 'MonsterASP.NET / IIS',
-    status: 'Operational',
+    status: tr('Operational'),
     latency: '85ms',
     accent: 'teal'
   },
@@ -61,7 +62,7 @@ export const deployments: Deployment[] = [
     url: 'https://fridgemama.vercel.app',
     githubUrl: 'https://github.com/Turjo101365/leftover-chef',
     platform: 'Vercel + Docker',
-    status: 'Operational',
+    status: tr('Operational'),
     latency: '55ms',
     accent: 'purple'
   },
@@ -72,7 +73,7 @@ export const deployments: Deployment[] = [
     url: 'https://electromart700.onrender.com',
     githubUrl: 'https://github.com/Turjo101365/Electromart',
     platform: 'Render (DB + API + Web)',
-    status: 'Operational',
+    status: tr('Operational'),
     accent: 'teal'
   },
   {
@@ -82,7 +83,7 @@ export const deployments: Deployment[] = [
     url: 'https://earthpulse-ae81.onrender.com',
     githubUrl: 'https://github.com/Turjo101365/EarthPulse',
     platform: 'Render',
-    status: 'Operational',
+    status: tr('Operational'),
     accent: 'crimson'
   },
   {
@@ -92,7 +93,7 @@ export const deployments: Deployment[] = [
     url: 'https://agroorbit-ljio.onrender.com',
     githubUrl: 'https://github.com/Turjo101365/AgroOrbit',
     platform: 'Render (static)',
-    status: 'Operational',
+    status: tr('Operational'),
     accent: 'teal'
   }
 ];

@@ -1,10 +1,11 @@
 import { ResearchItem, ResearchPaper } from '../types';
+import { tr } from '../i18n';
 
 export const researchItems: ResearchItem[] = [
   {
     id: 'quantization-paper',
     type: 'Conference paper',
-    status: 'Submitted — ICCIT',
+    status: tr('Submitted — ICCIT'),
     title: 'Is Quantization Language-Neutral?',
     subtitle: 'Tokenization Burden and Quantization Degradation in Open-Weight LLMs',
     authors: 'Samprity Haque, Fairuz Anadi, Tanmoy Chowdhury Turjo',
@@ -13,7 +14,7 @@ export const researchItems: ResearchItem[] = [
     year: '2026',
     codeUrl: 'https://github.com/fairuz-anadi/quantization',
     abstract:
-      'Quantization is how open-weight language models reach the hardware available in much of the world, but its cost is not paid equally across languages. A controlled evaluation of three open-weight models at FP16, INT8 and NF4 across five South Asian languages, using parallel BELEBELE items and item-level paired statistics.',
+      tr('Quantization is how open-weight language models reach the hardware available in much of the world, but its cost is not paid equally across languages. A controlled evaluation of three open-weight models at FP16, INT8 and NF4 across five South Asian languages, using parallel BELEBELE items and item-level paired statistics.'),
     findings: [
       'Damage is language-dependent: Sinhala loses 5.0 accuracy points more than English to 4-bit NF4 — the only language × precision interaction surviving correction across the grid.',
       "That damage tracks tokenization burden rather than a model's competence in the language. Across 14 (model, language) cells, NF4 degradation rank-correlates with median tokens per item at ρ=+0.814, while showing no relationship with base accuracy.",
@@ -39,13 +40,13 @@ export const researchItems: ResearchItem[] = [
   {
     id: 'cctv-safety-proposal',
     type: 'Poster presentation',
-    status: 'Proposal',
+    status: tr('Proposal'),
     title: 'Cross-Site Robustness of Women Safety Detection',
     subtitle: 'Evaluating and improving vision-based detection across real-world CCTV deployments',
     venue: 'SEU REACT 2026 — Poster',
     year: '2026',
     abstract:
-      "Women-safety surveillance models report strong accuracy on the camera network they were trained on, and that accuracy is often an illusion of competence that collapses on a different one. The proposal reframes the objective: the barrier to deployment isn't raw accuracy, it's transferability.",
+      tr('Women-safety surveillance models report strong accuracy on the camera network they were trained on, and that accuracy is often an illusion of competence that collapses on a different one. The proposal reframes the objective: the barrier to deployment isn\'t raw accuracy, it\'s transferability.'),
     approach: [
       'Represents scenes through behaviour rather than appearance — trajectory, pose and proxemic cues like following, encirclement and isolation — because geometric descriptors are far less camera-dependent than RGB features.',
       'Learns domain-invariant features via adversarial domain alignment, invariant-risk-style penalties and domain-aware augmentation.',

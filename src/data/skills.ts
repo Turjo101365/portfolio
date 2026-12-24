@@ -1,8 +1,9 @@
 import { SkillGroup } from '../types';
+import { tr } from '../i18n';
 
 export const skills: SkillGroup[] = [
   {
-    category: 'Languages',
+    category: tr('Languages'),
     description: 'Core languages used across backend systems, algorithms, and applications',
     items: [
       { name: 'Python', badgeUrl: 'https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white' },
@@ -14,7 +15,7 @@ export const skills: SkillGroup[] = [
     ]
   },
   {
-    category: 'AI / Machine Learning & Optimization',
+    category: tr('AI / Machine Learning & Optimization'),
     description: 'LLM orchestration, RAG pipelines, mathematical optimization, and vision models',
     items: [
       { name: 'LangChain', badgeUrl: 'https://img.shields.io/badge/LangChain-1C3C3C?style=flat&logo=langchain&logoColor=white' },
@@ -27,7 +28,7 @@ export const skills: SkillGroup[] = [
     ]
   },
   {
-    category: 'Backend & Architecture',
+    category: tr('Backend & Architecture'),
     description: 'High-concurrency servers, microservices, transactional safety, and APIs',
     items: [
       { name: 'Node.js', badgeUrl: 'https://img.shields.io/badge/Node.js-339933?style=flat&logo=nodedotjs&logoColor=white' },
@@ -38,7 +39,7 @@ export const skills: SkillGroup[] = [
     ]
   },
   {
-    category: 'Frontend & 3D Graphics',
+    category: tr('Frontend & 3D Graphics'),
     description: 'Modern reactive user interfaces, WebGL 3D simulations, and telemetry dashboards',
     items: [
       { name: 'React', badgeUrl: 'https://img.shields.io/badge/React-61DAFB?style=flat&logo=react&logoColor=black' },
@@ -48,7 +49,7 @@ export const skills: SkillGroup[] = [
     ]
   },
   {
-    category: 'Databases & Storage',
+    category: tr('Databases & Storage'),
     description: 'Relational data stores, row-level concurrency locking, and caching',
     items: [
       { name: 'SQL Server', badgeUrl: 'https://img.shields.io/badge/SQL_Server-CC292B?style=flat&logo=microsoftsqlserver&logoColor=white' },
@@ -59,7 +60,7 @@ export const skills: SkillGroup[] = [
     ]
   },
   {
-    category: 'DevOps, Cloud & Tooling',
+    category: tr('DevOps, Cloud & Tooling'),
     description: 'Containerization, continuous integration, version control, and cloud platforms',
     items: [
       { name: 'Docker', badgeUrl: 'https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white' },

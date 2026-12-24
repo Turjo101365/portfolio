@@ -2,16 +2,17 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { researchItems } from '../../data/research';
 import { Section } from './Section';
+import { tr } from '../../i18n';
 
 export const Research: React.FC = () => (
   <Section
     id="research"
     index="06"
-    bigWord="Research"
-    accent="asked honestly."
-    name="Research"
-    title="Where I've been asking harder questions."
-    intro="Status is stated as it stands. A submitted paper is listed as submitted, and a proposal as a proposal — neither is described as published work."
+    bigWord={tr('Research')}
+    accent={tr('asked honestly.')}
+    name={tr('Research')}
+    title={tr('Where I\'ve been asking harder questions.')}
+    intro={tr('Status is stated as it stands. A submitted paper is listed as submitted, and a proposal as a proposal — neither is described as published work.')}
   >
     <ul className="mb-16 border-t border-line">
       {researchItems.map((r, i) => (
@@ -31,7 +32,7 @@ export const Research: React.FC = () => (
           </div>
           <div>
             <p className="font-tight text-2xl font-medium tracking-tight text-fog">{r.title}</p>
-            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-soft">{r.type}</p>
+            <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-ember-soft">{tr(r.type)}</p>
             {r.authors && <p className="mt-3 text-xs text-fog-3">{r.authors}</p>}
           </div>
           <div>
@@ -44,7 +45,7 @@ export const Research: React.FC = () => (
                 rel="noreferrer"
                 className="mt-4 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-fog-2 transition-colors hover:text-ember-soft"
               >
-                [ Code &amp; data ↗ ]
+                {tr('[ Code & data ↗ ]')}
               </a>
             )}
           </div>
