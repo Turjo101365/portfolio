@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { deployments } from '../../data/deployments';
 import { Section } from './Section';
+import { tr } from '../../i18n';
 
 const host = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -28,11 +29,11 @@ export const Live: React.FC = () => (
     id="live"
     grid="12% 15%"
     index="05"
-    bigWord="Live"
-    count={{ n: deployments.length, label: 'online now', note: 'Public URLs, open any of them' }}
-    name="Live"
-    title="Don't take my word for it — open them yourself."
-    intro={`${deployments.length} systems are deployed and running on the public web right now.`}
+    bigWord={tr('Live')}
+    count={{ n: deployments.length, label: tr('online now'), note: tr('Public URLs, open any of them') }}
+    name={tr('Live')}
+    title={tr('Don\'t take my word for it — open them yourself.')}
+    intro={tr('{n} systems are deployed and running on the public web right now.', { n: deployments.length })}
   >
     <motion.div
       initial={{ opacity: 0, y: 24 }}
@@ -52,16 +53,16 @@ export const Live: React.FC = () => (
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-ember opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-ember" />
           </span>
-          {deployments.length} online
+          {deployments.length} {tr('online')}
         </span>
       </div>
 
       <div className="hidden grid-cols-[1.4fr_1fr_0.6fr_auto_auto] gap-6 border-b border-line px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3 md:grid">
-        <span>Service</span>
-        <span>Platform</span>
-        <span>Latency</span>
-        <span className="w-28">Signal</span>
-        <span className="w-16 text-right">Open</span>
+        <span>{tr('Service')}</span>
+        <span>{tr('Platform')}</span>
+        <span>{tr('Latency')}</span>
+        <span className="w-28">{tr('Signal')}</span>
+        <span className="w-16 text-right">{tr('Open')}</span>
       </div>
 
       <ul>
@@ -77,7 +78,7 @@ export const Live: React.FC = () => (
               href={d.url}
               target="_blank"
               rel="noreferrer"
-              data-cursor="Launch ↗"
+              data-cursor={tr('Launch ↗')}
               className="group relative grid gap-2 border-b border-line px-5 py-5 transition-colors last:border-0 hover:bg-night-3 md:grid-cols-[1.4fr_1fr_0.6fr_auto_auto] md:items-center md:gap-6"
             >
               <span>
@@ -107,7 +108,7 @@ export const Live: React.FC = () => (
       </ul>
 
       <div className="border-t border-line px-5 py-3 font-mono text-[11px] text-fog-3">
-        <span className="text-ember-soft">❯</span> open any row to launch the app<span className="animate-blink text-ember">_</span>
+        <span className="text-ember-soft">❯</span> {tr('open any row to launch the app')}<span className="animate-blink text-ember">_</span>
       </div>
     </motion.div>
   </Section>

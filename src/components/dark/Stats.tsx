@@ -4,6 +4,7 @@ import { Section } from './Section';
 import { projects } from '../../data/projects';
 import { awards } from '../../data/awards';
 import { skills } from '../../data/skills';
+import { tr } from '../../i18n';
 
 /* Red palette for chart series, darkest-to-lightest with neutral fallbacks. */
 const PALETTE = ['#ef4444', '#b91c1c', '#f87171', '#7f1d1d', '#fca5a5', '#dc2626', '#991b1b', '#fecaca', '#a9a5a0', '#6e6a65'];
@@ -165,19 +166,19 @@ const Donut: React.FC<{ data: Datum[]; center: string; centerNote: string; unit:
 /* ───────────────────────── live GitHub cards ───────────────────────── */
 const RAW = 'https://raw.githubusercontent.com/Turjo101365/Turjo101365/main/assets/stats';
 const GH: { file: string; alt: string }[] = [
-  { file: 'languages', alt: 'Donut chart of the languages in my public GitHub repositories' },
-  { file: 'monthly', alt: 'Bar chart of my GitHub contributions per month over the last 12 months' },
-  { file: 'hours', alt: 'Bar chart of my commits by hour of day' },
-  { file: 'overview', alt: 'Totals card of my GitHub activity' },
+  { file: 'languages', alt: tr('Donut chart of the languages in my public GitHub repositories') },
+  { file: 'monthly', alt: tr('Bar chart of my GitHub contributions per month over the last 12 months') },
+  { file: 'hours', alt: tr('Bar chart of my commits by hour of day') },
+  { file: 'overview', alt: tr('Totals card of my GitHub activity') },
 ];
 
 export const Stats: React.FC = () => {
   const d = useMemo(() => {
     const tech = count(projects.flatMap((p) => [...new Set(p.technologies.map(baseTech))])).slice(0, 12);
-    const domains = count(projects.map((p) => p.category.split('·')[0].trim()));
+    const domains = count(projects.map((p) => tr(p.category).split('·')[0].trim()));
     const HOSTS: [RegExp, string][] = [[/onrender\.com$/, 'Render'], [/vercel\.app$/, 'Vercel'], [/runasp\.net$/, 'MonsterASP.NET'], [/netlify\.app$/, 'Netlify']];
     const host = (u?: string) => {
-      if (!u) return 'Not deployed';
+      if (!u) return tr('Not deployed');
       const h = new URL(u).hostname;
       return HOSTS.find(([re]) => re.test(h))?.[1] ?? h;
     };
@@ -186,26 +187,26 @@ export const Stats: React.FC = () => {
     const breadth = projects
       .map((p) => ({ label: p.title.replace(/\s*\(.*\)$/, ''), value: p.technologies.length }))
       .sort((a, b) => b.value - a.value);
-    const awardTypes = count(awards.map((a) => ({ hackathon: 'Hackathons', competition: 'Competitions', academic: 'Academic', jam: 'Game jams' }[a.type])));
+    const awardTypes = count(awards.map((a) => ({ hackathon: tr('Hackathons'), competition: tr('Competitions'), academic: tr('Academic'), jam: tr('Game jams') }[a.type])));
     const tools = skills.map((s) => ({ label: s.category.split(/[&,]/)[0].replace('AI / Machine Learning', 'AI / ML').trim(), value: s.items.length }));
     const ai = projects.filter((p) => /AI|ML|LLM|Vision|Learning/i.test(`${p.category} ${p.technologies.join(' ')}`)).length;
     return { tech, domains, hosting, liveCount, breadth, awardTypes, tools, ai, techTotal: new Set(projects.flatMap((p) => p.technologies.map(baseTech))).size };
   }, []);
 
   const kpis: [string, string][] = [
-    [String(projects.length), 'projects shown'],
-    [String(d.techTotal), 'distinct technologies'],
-    [String(awards.length), 'achievements'],
-    [String(d.ai), 'projects using AI / ML'],
+    [String(projects.length), tr('projects shown')],
+    [String(d.techTotal), tr('distinct technologies')],
+    [String(awards.length), tr('achievements')],
+    [String(d.ai), tr('projects using AI / ML')],
   ];
 
   return (
     <Section
       id="numbers"
       index="08"
-      name="By the numbers"
-      title="My work, in charts."
-      intro="Every number here is counted from the projects, awards and tools on this page, plus my GitHub activity — which refreshes on its own every day."
+      name={tr('By the numbers')}
+      title={tr('My work, in charts.')}
+      intro={tr('Every number here is counted from the projects, awards and tools on this page, plus my GitHub activity — which refreshes on its own every day.')}
       tone="raised"
       grid="20% 30%"
     >
@@ -219,32 +220,32 @@ export const Stats: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-1 gap-4 border-t border-line py-8 lg:grid-cols-2">
-        <Card title="Technologies I use most" note={`Bar chart · number of projects using each (top ${d.tech.length})`}>
-          <Bars data={d.tech} unit="projects" />
+        <Card title={tr('Technologies I use most')} note={tr('Bar chart · number of projects using each (top {n})', { n: d.tech.length })}>
+          <Bars data={d.tech} unit={tr('projects')} />
         </Card>
-        <Card title="Projects by domain" note="Pie chart · share of projects per field">
-          <Donut data={d.domains} center={String(projects.length)} centerNote="projects" unit="projects" pie />
+        <Card title={tr('Projects by domain')} note={tr('Pie chart · share of projects per field')}>
+          <Donut data={d.domains} center={String(projects.length)} centerNote={tr('projects')} unit={tr('projects')} pie />
         </Card>
-        <Card title="Stack size per project" note="Column chart · technologies listed for each project" className="lg:col-span-2">
-          <div className="hidden sm:block"><Columns data={d.breadth} unit="technologies" /></div>
-          <div className="sm:hidden"><Bars data={d.breadth} unit="technologies" /></div>
+        <Card title={tr('Stack size per project')} note={tr('Column chart · technologies listed for each project')} className="lg:col-span-2">
+          <div className="hidden sm:block"><Columns data={d.breadth} unit={tr('technologies')} /></div>
+          <div className="sm:hidden"><Bars data={d.breadth} unit={tr('technologies')} /></div>
         </Card>
-        <Card title="Where they're hosted" note="Donut chart · platform behind each live demo">
-          <Donut data={d.hosting} center={`${d.liveCount}/${projects.length}`} centerNote="live demos" unit="projects" />
+        <Card title={tr('Where they\'re hosted')} note={tr('Donut chart · platform behind each live demo')}>
+          <Donut data={d.hosting} center={`${d.liveCount}/${projects.length}`} centerNote={tr('live demos')} unit={tr('projects')} />
         </Card>
-        <Card title="Achievements by type" note="Donut chart · from the achievements section">
-          <Donut data={d.awardTypes} center={String(awards.length)} centerNote="total" unit="achievements" />
+        <Card title={tr('Achievements by type')} note={tr('Donut chart · from the achievements section')}>
+          <Donut data={d.awardTypes} center={String(awards.length)} centerNote={tr('total')} unit={tr('achievements')} />
         </Card>
-        <Card title="Toolbox by domain" note="Bar chart · tools per skill area" className="lg:col-span-2">
-          <Bars data={d.tools} unit="tools" />
+        <Card title={tr('Toolbox by domain')} note={tr('Bar chart · tools per skill area')} className="lg:col-span-2">
+          <Bars data={d.tools} unit={tr('tools')} />
         </Card>
       </div>
 
       <div className="border-t border-line py-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <p className="font-tight text-2xl font-medium tracking-tight text-fog">Live from GitHub</p>
+          <p className="font-tight text-2xl font-medium tracking-tight text-fog">{tr('Live from GitHub')}</p>
           <a href="https://github.com/Turjo101365" target="_blank" rel="noreferrer" className="font-mono text-[10px] uppercase tracking-[0.14em] text-fog-2 transition-colors hover:text-ember-soft">
-            [ Updated daily from my profile ↗ ]
+            {tr('[ Updated daily from my profile ↗ ]')}
           </a>
         </div>
         <div className="mt-5 grid grid-cols-1 items-start gap-4 md:grid-cols-2">

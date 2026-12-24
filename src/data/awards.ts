@@ -1,10 +1,11 @@
 import { Award } from '../types';
+import { tr } from '../i18n';
 
 export const awards: Award[] = [
   {
     id: 'shenzhen-fintechathon-2026',
     title: 'International FinTech Hackathon',
-    event: '2026 Shenzhen International FinTechathon · Topic F: Agent Wallet',
+    event: tr('2026 Shenzhen International FinTechathon · Topic F: Agent Wallet'),
     date: '2026',
     position: 'International Entry',
     project: 'RELAY (AgentWallet)',
@@ -24,7 +25,7 @@ export const awards: Award[] = [
   {
     id: 'aethermind-2026',
     title: 'Aethermind 2026',
-    event: 'Aethermind 2026 · BRAC University',
+    event: tr('Aethermind 2026 · BRAC University'),
     date: '2026',
     position: 'Team Lead',
     project: 'AgroOrbit',
@@ -64,7 +65,7 @@ export const awards: Award[] = [
   {
     id: 'quantization-research',
     title: 'Empirical AI Research Pipeline',
-    event: 'Multilingual LLM Quantization & Precision Benchmark Study',
+    event: tr('Multilingual LLM Quantization & Precision Benchmark Study'),
     date: '2026',
     position: 'Research Showcase',
     project: 'BELEBELE Benchmark',
@@ -74,7 +75,7 @@ export const awards: Award[] = [
   {
     id: 'mela-architecture',
     title: 'High-Throughput Concurrency Architecture',
-    event: 'Enterprise Relational Database & Concurrency Control Showcase',
+    event: tr('Enterprise Relational Database & Concurrency Control Showcase'),
     date: '2026',
     position: 'Architecture Showcase',
     project: 'MELA',

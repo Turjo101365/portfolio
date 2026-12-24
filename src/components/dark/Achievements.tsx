@@ -8,12 +8,13 @@ const FEATURED = new Set(['shenzhen-fintechathon-2026']);
 const slots = awards.length + awards.filter((a) => FEATURED.has(a.id)).length;
 import { Section } from './Section';
 import { SpotLayers, spotMove } from './Extras';
+import { tr } from '../../i18n';
 
 export const Achievements: React.FC = () => (
-  <Section id="awards" index="07" bigWord="Proof" count={{ n: awards.length, label: 'recognitions' }} name="Achievements" title="A few things I've done along the way.">
+  <Section id="awards" index="07" bigWord={tr('Proof')} count={{ n: awards.length, label: tr('recognitions') }} name={tr('Achievements')} title={tr('A few things I\'ve done along the way.')}>
     <div className="mb-16 grid border-l border-t border-line sm:grid-cols-2">
       {awards.map((a, i) => {
-        const [first, ...rest] = a.position.split(' ');
+        const [first, ...rest] = tr(a.position).split(' ');
         const featured = FEATURED.has(a.id);
         const Icon = featured ? Globe2 : /finalist|top/i.test(a.position) ? Trophy : a.type === 'academic' ? (a.id.includes('research') ? FlaskConical : Layers) : Medal;
         return (
@@ -33,7 +34,7 @@ export const Achievements: React.FC = () => (
                 [ 0{i + 1} ]
                 {featured && (
                   <span className="inline-flex items-center gap-1.5 bg-ember px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-white">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> International · Shenzhen, China
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" /> {tr('International · Shenzhen, China')}
                   </span>
                 )}
               </span>
@@ -71,11 +72,11 @@ export const Achievements: React.FC = () => (
         <div className="relative hidden min-h-[230px] flex-col border-b border-r border-line p-6 sm:flex sm:p-8">
           <span className="font-mono text-[11px] text-fog-3">[ 0{awards.length + 1} ]</span>
           <p className="mt-auto pt-10 font-tight text-4xl font-medium uppercase leading-[0.95] tracking-[-0.04em] text-line-strong sm:text-5xl">
-            Next
+            {tr('Next')}
             <br />
-            loading<span className="animate-blink text-ember">_</span>
+            {tr('loading')}<span className="animate-blink text-ember">_</span>
           </p>
-          <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Still building</p>
+          <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Still building')}</p>
         </div>
       )}
     </div>

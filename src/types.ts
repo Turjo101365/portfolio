@@ -33,7 +33,7 @@ export interface Deployment {
   url: string;
   githubUrl: string;
   platform: string;
-  status: 'Operational' | 'Active';
+  status: string;
   latency?: string;
   accent: 'crimson' | 'indigo' | 'teal' | 'amber' | 'purple' | 'cyan';
 }
