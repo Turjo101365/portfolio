@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://turjo-portfolio.onrender.com/sitemap.xml
