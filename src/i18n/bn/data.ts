@@ -19,8 +19,8 @@ export const data: Record<string, string> = {
     'ভাষার মডেলকে ৪ বিটে নামালে তা কম দামের হার্ডওয়্যারে চলে, কিন্তু কিছু ভাষায় নির্ভুলতা অন্যগুলোর চেয়ে বেশি কমে। আমরা একই ৯০০টি প্রশ্নে পাঁচটি ভাষায় তিনটি উন্মুক্ত মডেল পরীক্ষা করেছি, আর দেখতে চেয়েছি একটি ভাষায় কত টোকেন লাগে তা দিয়ে এই পার্থক্য ব্যাখ্যা করা যায় কি না।',
   '4-bit NF4 costs Qwen2.5-3B 5.0 points more in Sinhala than in English (95% CI 1.8 to 8.2).':
     '৪-বিট NF4-এ Qwen2.5-3B ইংরেজির চেয়ে সিংহলিতে ৫.০ পয়েন্ট বেশি নির্ভুলতা হারায় (৯৫% CI ১.৮ থেকে ৮.২)।',
-  'Between languages, the loss grows by about 1.3 points each time the token count doubles. Within a language we see no such effect.':
-    'এক ভাষা থেকে আরেক ভাষায় টোকেনের সংখ্যা দ্বিগুণ হলে ক্ষতি প্রায় ১.৩ পয়েন্ট বাড়ে। একই ভাষার ভেতরে এমন প্রভাব দেখা যায়নি।',
+  'Between languages, the loss grows by about 1.2 points each time the token count doubles. Within a language we see no such effect.':
+    'এক ভাষা থেকে আরেক ভাষায় টোকেনের সংখ্যা দ্বিগুণ হলে ক্ষতি প্রায় ১.২ পয়েন্ট বাড়ে। একই ভাষার ভেতরে এমন প্রভাব দেখা যায়নি।',
   'All 488 test passages are in the fine-tuning data of BLOOMZ in English, Bangla, Nepali and Assamese, so its results need care.':
     'পরীক্ষার ৪৮৮টি অনুচ্ছেদের সবগুলোই ইংরেজি, বাংলা, নেপালি ও অসমিয়ায় BLOOMZ-এর ফাইন-টিউনিং ডেটায় আছে, তাই এর ফলাফল সাবধানে পড়তে হবে।',
   'Poster presentation': 'পোস্টার উপস্থাপনা',

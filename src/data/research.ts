@@ -17,7 +17,7 @@ export const researchItems: ResearchItem[] = [
       tr('Quantizing a language model to 4 bits lets it run on cheap hardware, but some languages lose more accuracy than others. We test three open-weight models in five languages on the same 900 questions, and ask whether the number of tokens a language needs explains the difference.'),
     findings: [
       tr('4-bit NF4 costs Qwen2.5-3B 5.0 points more in Sinhala than in English (95% CI 1.8 to 8.2).'),
-      tr('Between languages, the loss grows by about 1.3 points each time the token count doubles. Within a language we see no such effect.'),
+      tr('Between languages, the loss grows by about 1.2 points each time the token count doubles. Within a language we see no such effect.'),
       tr('All 488 test passages are in the fine-tuning data of BLOOMZ in English, Bangla, Nepali and Assamese, so its results need care.')
     ],
     method: [
