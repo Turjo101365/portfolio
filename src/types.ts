@@ -71,36 +71,11 @@ export interface ResearchItem {
   year: string;
   abstract: string;
   codeUrl?: string;
+  /** Visitors without access get a 404, so the page says that it is private. */
+  privateRepoUrl?: string;
   findings?: string[];
   method?: string[];
   approach?: string[];
   safeguards?: string[];
-  metricsTable?: {
-    language: string;
-    script: string;
-    fp16: string;
-    int8: string;
-    nf4: string;
-    delta: string;
-  }[];
 }
 
-export interface ResearchPaper {
-  id: string;
-  title: string;
-  tagline: string;
-  context: string;
-  hypotheses: string[];
-  modelsEvaluated: string[];
-  languages: { code: string; name: string; script: string; notes?: string }[];
-  precisions: string[];
-  findings: string[];
-  metricsTable: {
-    language: string;
-    script: string;
-    fp16: string;
-    int8: string;
-    nf4: string;
-    delta: string;
-  }[];
-}

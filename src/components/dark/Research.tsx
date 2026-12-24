@@ -12,7 +12,7 @@ export const Research: React.FC = () => (
     accent={tr('asked honestly.')}
     name={tr('Research')}
     title={tr('Where I\'ve been asking harder questions.')}
-    intro={tr('Status is stated as it stands. A submitted paper is listed as submitted, and a proposal as a proposal — neither is described as published work.')}
+    intro={tr('Status is stated as it stands. A paper under revision is listed as under revision, and a proposal as a proposal — neither is described as published work.')}
   >
     <ul className="mb-16 border-t border-line">
       {researchItems.map((r, i) => (
@@ -38,14 +38,31 @@ export const Research: React.FC = () => (
           <div>
             <p className="text-sm leading-relaxed text-fog-2">{r.subtitle}.</p>
             <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-fog-3">{r.abstract}</p>
+            {r.findings && (
+              <ul className="mt-4 space-y-2 border-l border-ember/50 pl-4 text-sm leading-relaxed text-fog-2">
+                {r.findings.map((finding) => (
+                  <li key={finding}>{finding}</li>
+                ))}
+              </ul>
+            )}
             {r.codeUrl && (
               <a
                 href={r.codeUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-fog-2 transition-colors hover:text-ember-soft"
+                className="mr-6 mt-4 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-fog-2 transition-colors hover:text-ember-soft"
               >
                 {tr('[ Code & data ↗ ]')}
+              </a>
+            )}
+            {r.privateRepoUrl && (
+              <a
+                href={r.privateRepoUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-block font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3 transition-colors hover:text-ember-soft"
+              >
+                {tr('[ Revised paper — private repository ↗ ]')}
               </a>
             )}
           </div>

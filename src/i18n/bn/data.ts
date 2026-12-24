@@ -13,9 +13,16 @@ export const data: Record<string, string> = {
   'Enterprise Relational Database & Concurrency Control Showcase':
     'এন্টারপ্রাইজ রিলেশনাল ডেটাবেস ও কনকারেন্সি নিয়ন্ত্রণ',
   'Conference paper': 'কনফারেন্স পেপার',
-  'Submitted — ICCIT': 'জমা দেওয়া — ICCIT',
-  'Quantization is how open-weight language models reach the hardware available in much of the world, but its cost is not paid equally across languages. A controlled evaluation of three open-weight models at FP16, INT8 and NF4 across five South Asian languages, using parallel BELEBELE items and item-level paired statistics.':
-    'কোয়ান্টাইজেশনের কারণেই উন্মুক্ত ভাষার মডেল পৃথিবীর বড় অংশের সাধারণ হার্ডওয়্যারে চলে, কিন্তু এর মূল্য সব ভাষা সমান দেয় না। সমান্তরাল BELEBELE প্রশ্ন আর প্রশ্নভিত্তিক জোড়া পরিসংখ্যান দিয়ে দক্ষিণ এশিয়ার পাঁচটি ভাষায় FP16, INT8 ও NF4-এ তিনটি উন্মুক্ত মডেলের নিয়ন্ত্রিত মূল্যায়ন।',
+  'Under revision': 'সংশোধন চলছে',
+  'Manuscript': 'পাণ্ডুলিপি',
+  'Quantizing a language model to 4 bits lets it run on cheap hardware, but some languages lose more accuracy than others. We test three open-weight models in five languages on the same 900 questions, and ask whether the number of tokens a language needs explains the difference.':
+    'ভাষার মডেলকে ৪ বিটে নামালে তা কম দামের হার্ডওয়্যারে চলে, কিন্তু কিছু ভাষায় নির্ভুলতা অন্যগুলোর চেয়ে বেশি কমে। আমরা একই ৯০০টি প্রশ্নে পাঁচটি ভাষায় তিনটি উন্মুক্ত মডেল পরীক্ষা করেছি, আর দেখতে চেয়েছি একটি ভাষায় কত টোকেন লাগে তা দিয়ে এই পার্থক্য ব্যাখ্যা করা যায় কি না।',
+  '4-bit NF4 costs Qwen2.5-3B 5.0 points more in Sinhala than in English (95% CI 1.8 to 8.2).':
+    '৪-বিট NF4-এ Qwen2.5-3B ইংরেজির চেয়ে সিংহলিতে ৫.০ পয়েন্ট বেশি নির্ভুলতা হারায় (৯৫% CI ১.৮ থেকে ৮.২)।',
+  'Between languages, the loss grows by about 1.3 points each time the token count doubles. Within a language we see no such effect.':
+    'এক ভাষা থেকে আরেক ভাষায় টোকেনের সংখ্যা দ্বিগুণ হলে ক্ষতি প্রায় ১.৩ পয়েন্ট বাড়ে। একই ভাষার ভেতরে এমন প্রভাব দেখা যায়নি।',
+  'All 488 test passages are in the fine-tuning data of BLOOMZ in English, Bangla, Nepali and Assamese, so its results need care.':
+    'পরীক্ষার ৪৮৮টি অনুচ্ছেদের সবগুলোই ইংরেজি, বাংলা, নেপালি ও অসমিয়ায় BLOOMZ-এর ফাইন-টিউনিং ডেটায় আছে, তাই এর ফলাফল সাবধানে পড়তে হবে।',
   'Poster presentation': 'পোস্টার উপস্থাপনা',
   'Proposal': 'প্রস্তাব',
   'Women-safety surveillance models report strong accuracy on the camera network they were trained on, and that accuracy is often an illusion of competence that collapses on a different one. The proposal reframes the objective: the barrier to deployment isn\'t raw accuracy, it\'s transferability.':
