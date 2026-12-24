@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform, MotionValue } from 'framer-motion';
 import { disciplines } from './Expertise';
 import { Label, Rule } from './Section';
+import { letters, tr } from '../../i18n';
 
 /** Index of the step the scroll is on, out of `n`, for a pinned scene's progress. */
 const useStep = (progress: MotionValue<number>, n: number) => {
@@ -43,15 +44,15 @@ export const ExpertiseStage: React.FC = () => {
       <div className="relative mx-auto max-w-6xl border-x border-line px-5 sm:px-8">
         <Rule />
         <div className="grid gap-6 pb-4 pt-16 sm:pt-24 lg:grid-cols-[220px_1fr] lg:gap-10">
-          <Label index="03" name="Expertise" />
+          <Label index="03" name={tr('Expertise')} />
           <div>
             <h2 className="font-condensed text-5xl uppercase leading-[0.95] text-fog sm:text-7xl">
-              Four disciplines,
+              {tr('Four disciplines,')}
               <br />
-              one connected practice.
+              {tr('one connected practice.')}
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-fog-2 sm:text-lg">
-              I like owning the full stack of a problem — from the interface people touch, down to the solver, the database lock or the model underneath it.
+              {tr('I like owning the full stack of a problem — from the interface people touch, down to the solver, the database lock or the model underneath it.')}
             </p>
           </div>
         </div>
@@ -92,8 +93,8 @@ export const ExpertiseStage: React.FC = () => {
                     0{i + 1} / 0{n}
                   </p>
                   <h3 className="mt-4 font-condensed text-4xl uppercase leading-[0.95] text-fog sm:text-5xl lg:text-6xl">{d.title}</h3>
-                  <p className="mt-2 font-display text-xl italic text-ember-soft sm:text-2xl">{d.verb}.</p>
-                  <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Flow</p>
+                  <p className="mt-2 font-display text-xl italic text-ember-soft sm:text-2xl">{d.verb}{tr('.')}</p>
+                  <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Flow')}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
                     {d.nodes.map((x, k) => (
                       <React.Fragment key={x}>
@@ -102,13 +103,13 @@ export const ExpertiseStage: React.FC = () => {
                       </React.Fragment>
                     ))}
                   </div>
-                  <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">Practice</p>
+                  <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-fog-3">{tr('Practice')}</p>
                   <ul className="mt-2 space-y-2">
                     {d.practices.map((p) => (
                       <li key={p.name} className="flex gap-2 text-[13px] leading-snug text-fog-2 sm:text-sm">
                         <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-ember" />
                         <span>
-                          <span className="text-fog">{p.name}.</span> <span className="hidden sm:inline">{p.body}</span>
+                          <span className="text-fog">{p.name}{tr('.')}</span> <span className="hidden sm:inline">{p.body}</span>
                         </span>
                       </li>
                     ))}
@@ -133,9 +134,9 @@ export const ExpertiseStage: React.FC = () => {
 /* ------------------------------------------------------------------ */
 
 const beliefs = [
-  { head: 'Build for real load.', body: 'Backends with explicit row-level locking and transactional safety — systems that hold when people actually use them.' },
-  { head: 'Let solvers do the math.', body: 'Strict validation between LLM output and numerical solvers. Never let an LLM do raw math.' },
-  { head: 'Measure, then claim.', body: 'Pre-registered hypotheses, exact tests and honest intervals before a result is allowed on a slide.' },
+  { head: tr('Build for real load.'), body: tr('Backends with explicit row-level locking and transactional safety — systems that hold when people actually use them.') },
+  { head: tr('Let solvers do the math.'), body: tr('Strict validation between LLM output and numerical solvers. Never let an LLM do raw math.') },
+  { head: tr('Measure, then claim.'), body: tr('Pre-registered hypotheses, exact tests and honest intervals before a result is allowed on a slide.') },
 ];
 
 /** A grid plane in perspective that streams towards the viewer as the page scrolls. */
@@ -162,7 +163,7 @@ export const BeliefStage: React.FC = () => {
       <div className="sticky top-0 h-screen overflow-hidden">
         <div className="relative mx-auto h-full max-w-6xl border-x border-line">
           <Tunnel progress={scrollYProgress} />
-          <p className="absolute inset-x-0 top-24 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-fog-3">/ How I think</p>
+          <p className="absolute inset-x-0 top-24 text-center font-mono text-[10px] uppercase tracking-[0.16em] text-fog-3">{tr('/ How I think')}</p>
           <div className="absolute inset-0 flex items-center justify-center px-5">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -227,9 +228,9 @@ const Copy: React.FC<{ letter: string; side: number; step: number; spread: Motio
 export const WordIntro: React.FC<{ word: string; label: string; height?: string }> = ({ word, label, height = '220vh' }) => {
   const ref = useRef<HTMLDivElement>(null);
   const still = useReducedMotion();
-  const letters = [...word.toUpperCase()];
+  const column = letters(word.toUpperCase());
   // Letters stack top to bottom; longer words get shorter rows so the column always fits the screen.
-  const rowVh = Math.min(17, 66 / letters.length);
+  const rowVh = Math.min(17, 66 / column.length);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] });
   const capsuleY = useTransform(p, [0, 0.22], ['40vh', '0vh']);
   const capsuleScale = useTransform(p, [0.22, 0.45], [1, 1.6]);
@@ -241,7 +242,7 @@ export const WordIntro: React.FC<{ word: string; label: string; height?: string 
 
   const word$ = (
     <>
-      {letters.map((l, k) => (
+      {column.map((l, k) => (
         <span key={k} style={{ height: `${rowVh}vh`, fontSize: `${rowVh * 0.94}vh` }} className="flex items-center font-condensed leading-none text-ember">
           {l}
         </span>
@@ -268,7 +269,7 @@ export const WordIntro: React.FC<{ word: string; label: string; height?: string 
           <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(rgba(248,113,113,0.18)_1px,transparent_1px)] bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
           {/* wall */}
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            {letters.map((l, r) => (
+            {column.map((l, r) => (
               <WallRow key={r} letter={l} row={r} spread={spread} sway={p} rowVh={rowVh} />
             ))}
           </div>
@@ -290,4 +291,4 @@ export const WordIntro: React.FC<{ word: string; label: string; height?: string 
   );
 };
 
-export const WorkIntro: React.FC = () => <WordIntro word="Work" label="Selected work" height="280vh" />;
+export const WorkIntro: React.FC = () => <WordIntro word={tr('Work')} label={tr('Selected work')} height="280vh" />;

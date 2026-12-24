@@ -24,6 +24,7 @@ import { Cursor } from './components/dark/Cursor';
 import { SmoothScroll } from './components/dark/SmoothScroll';
 import { ClickSparks } from './components/fx/Motion';
 import { useProjectLink } from './useProjectLink';
+import { tr } from './i18n';
 
 export const App: React.FC = () => {
   const [selectedProject, setSelectedProject] = useProjectLink();
@@ -40,27 +41,27 @@ export const App: React.FC = () => {
         <main className="relative z-10">
           <Hero />
           <ProjectReel />
-          <WordIntro word="Path" label="The path so far" />
+          <WordIntro word={tr('Path')} label={tr('The path so far')} />
           <Journey />
-          <WordIntro word="Tools" label="Toolbox" />
+          <WordIntro word={tr('Tools')} label={tr('Toolbox')} />
           <Toolbox />
           <ExpertiseStage />
-          <ScrollStatement label="How I work" text="I build backends that hold under load, AI that knows its limits, and interfaces people actually use." accentWords={["load","limits","use"]} />
+          <ScrollStatement label={tr('How I work')} text={tr('I build backends that hold under load, AI that knows its limits, and interfaces people actually use.')} accentWords={tr('load,limits,use').split(',')} />
           <WorkIntro />
           <Work onOpen={setSelectedProject} />
-          <Ribbon words={['Systems into reality', 'Ideas into interfaces', 'Built to be used', 'Shipped, not just sketched', 'Live on the web']} />
-          <WordIntro word="Live" label="Live deployments" />
+          <Ribbon words={[tr('Systems into reality'), tr('Ideas into interfaces'), tr('Built to be used'), tr('Shipped, not just sketched'), tr('Live on the web')]} />
+          <WordIntro word={tr('Live')} label={tr('Live deployments')} />
           <Live />
-          <WordIntro word="Papers" label="Research" />
+          <WordIntro word={tr('Papers')} label={tr('Research')} />
           <Research />
           <BeliefStage />
           <Achievements />
           <Stats />
-          <WordIntro word="About" label="About me" />
+          <WordIntro word={tr('About')} label={tr('About me')} />
           <About />
-          <Ribbon reverse words={['Open to internships', 'Backend & AI systems', 'Research collaborations', 'Hackathon teams', 'Dhaka, Bangladesh']} />
+          <Ribbon reverse words={[tr('Open to internships'), tr('Backend & AI systems'), tr('Research collaborations'), tr('Hackathon teams'), tr('Dhaka, Bangladesh')]} />
           <CallToAction />
-          <WordIntro word="Talk" label="Let's talk" />
+          <WordIntro word={tr('Talk')} label={tr('Let\'s talk')} />
           <Contact />
         </main>
         <div className="relative z-10">
