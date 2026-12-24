@@ -1,9 +1,10 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight, Check, Link2 } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { Project } from '../types';
 import { projects } from '../data/projects';
+import { projectUrl } from '../useProjectLink';
 import { ProjectCover } from './dark/ProjectCover';
 import { BrowserShot } from './dark/BrowserShot';
 import { Scramble } from './dark/Scramble';
@@ -31,6 +32,34 @@ const Block: React.FC<{ n: string; title: string; children: React.ReactNode; del
     <div className="min-w-0 text-[15px] leading-relaxed text-fog-2">{children}</div>
   </motion.section>
 );
+
+/** Copies the address of this case study; if the browser refuses, it shows the address to copy by hand. */
+const CopyLink: React.FC<{ project: Project }> = ({ project }) => {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = window.setTimeout(() => setCopied(false), 2000);
+    return () => window.clearTimeout(t);
+  }, [copied]);
+  const copy = async () => {
+    const { href } = projectUrl(project);
+    try {
+      await navigator.clipboard.writeText(href);
+      setCopied(true);
+    } catch {
+      window.prompt('Copy this link', href);
+    }
+  };
+  const Icon = copied ? Check : Link2;
+  return (
+    <button
+      onClick={copy}
+      className="inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 text-sm font-medium text-fog transition-colors hover:border-ember"
+    >
+      <Icon className="h-4 w-4" /> <span aria-live="polite">{copied ? 'Link copied' : 'Copy link'}</span>
+    </button>
+  );
+};
 
 /** Full-height editorial case-study drawer. */
 export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose, onNavigate }) => {
@@ -147,6 +176,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                 >
                   <GithubIcon className="h-4 w-4" /> Source <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
                 </a>
+                <CopyLink project={project} />
               </motion.div>
 
               {project.caseStudy.metrics && (

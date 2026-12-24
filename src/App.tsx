@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { Nav } from './components/dark/Nav';
 import { Hero } from './components/dark/Hero';
@@ -23,10 +23,11 @@ import { BackToTop } from './components/fx/BackToTop';
 import { Cursor } from './components/dark/Cursor';
 import { SmoothScroll } from './components/dark/SmoothScroll';
 import { ClickSparks } from './components/fx/Motion';
-import { Project } from './types';
+import { useProjectLink } from './useProjectLink';
 
 export const App: React.FC = () => {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useProjectLink();
+  const closeProject = useCallback(() => setSelectedProject(null), [setSelectedProject]);
   const [searchOpen, setSearchOpen] = useState(false);
 
   return (
@@ -66,7 +67,7 @@ export const App: React.FC = () => {
           <Footer />
         </div>
 
-        <CaseStudyModal project={selectedProject} onClose={() => setSelectedProject(null)} onNavigate={setSelectedProject} />
+        <CaseStudyModal project={selectedProject} onClose={closeProject} onNavigate={setSelectedProject} />
         <CommandPalette
           isOpen={searchOpen}
           onClose={() => setSearchOpen(false)}
