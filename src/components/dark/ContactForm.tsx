@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Loader2, TriangleAlert } from 'lucide-react';
+import { tr } from '../../i18n';
 
 /* Messages go through Web3Forms, which emails them straight to the owner's inbox: no server or password to keep.
    The access key only says which inbox to deliver to, so it is safe to ship in the page. */
@@ -17,11 +18,11 @@ const EMPTY: Fields = { name: '', email: '', topic: '', subject: '', message: ''
 
 const check = (f: Fields) => {
   const e: Partial<Record<keyof Fields, string>> = {};
-  if (f.name.trim().length < 2) e.name = 'Please enter your name.';
-  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(f.email.trim())) e.email = 'Please enter a valid email address.';
-  if (!f.topic) e.topic = 'Please choose a topic.';
-  if (f.subject.trim().length < 3) e.subject = 'Please add a short subject.';
-  if (f.message.trim().length < 20) e.message = 'Please write at least 20 characters.';
+  if (f.name.trim().length < 2) e.name = tr('Please enter your name.');
+  if (!/^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(f.email.trim())) e.email = tr('Please enter a valid email address.');
+  if (!f.topic) e.topic = tr('Please choose a topic.');
+  if (f.subject.trim().length < 3) e.subject = tr('Please add a short subject.');
+  if (f.message.trim().length < 20) e.message = tr('Please write at least 20 characters.');
   return e;
 };
 
@@ -40,7 +41,7 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
     if (errors[k]) setErrors((p) => ({ ...p, [k]: undefined }));
   };
 
-  const mailto = `mailto:${email}?subject=${encodeURIComponent(f.subject || 'Hello from your portfolio')}&body=${encodeURIComponent(
+  const mailto = `mailto:${email}?subject=${encodeURIComponent(f.subject || tr('Hello from your portfolio'))}&body=${encodeURIComponent(
     `${f.message}\n\n— ${f.name}${f.email ? ` (${f.email})` : ''}`,
   )}`;
 
@@ -77,9 +78,9 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
       }
       /* Show what the mail service said (for example that the form still needs its one-time activation). */
       const said = typeof j.message === 'string' ? j.message.replace(/<[^>]*>/g, '').trim().slice(0, 300) : '';
-      setStatus({ kind: 'error', text: 'The message could not be sent right now.', detail: said || `The mail service answered with status ${r.status}.` });
+      setStatus({ kind: 'error', text: tr('The message could not be sent right now.'), detail: said || tr('The mail service answered with status {status}.', { status: r.status }) });
     } catch {
-      setStatus({ kind: 'error', text: 'The message service is not reachable right now.' });
+      setStatus({ kind: 'error', text: tr('The message service is not reachable right now.') });
     }
   };
 
@@ -111,11 +112,11 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
       <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-ember via-ember-soft to-transparent" aria-hidden="true" />
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">Contact form</p>
-          <h3 className="mt-2 font-tight text-3xl font-medium tracking-[-0.03em] text-fog">Write to me directly</h3>
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft">{tr('Contact form')}</p>
+          <h3 className="mt-2 font-tight text-3xl font-medium tracking-[-0.03em] text-fog">{tr('Write to me directly')}</h3>
         </div>
         <p className="max-w-xs text-sm leading-relaxed text-fog-2">
-          Your message arrives in my inbox as an email. I reply to the address you enter.
+          {tr('Your message arrives in my inbox as an email. I reply to the address you enter.')}
         </p>
       </div>
 
@@ -131,36 +132,36 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
           >
             <CheckCircle2 className="h-8 w-8 text-ember" />
             <div>
-              <p className="font-tight text-2xl font-medium text-fog">Thanks{status.name ? `, ${status.name}` : ''} — message received.</p>
-              <p className="mt-1 text-fog-2">It&apos;s on its way to my inbox. I&apos;ll reply by email.</p>
+              <p className="font-tight text-2xl font-medium text-fog">{tr('Thanks')}{status.name ? `, ${status.name}` : ''} {tr('— message received.')}</p>
+              <p className="mt-1 text-fog-2">{tr('It\'s on its way to my inbox. I\'ll reply by email.')}</p>
             </div>
             <button onClick={() => setStatus({ kind: 'idle' })} className="font-mono text-[11px] uppercase tracking-[0.14em] text-ember-soft hover:text-fog">
-              [ Send another ]
+              {tr('[ Send another ]')}
             </button>
           </motion.div>
         ) : (
           <motion.form key="form" onSubmit={submit} noValidate initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-8 grid gap-5 sm:grid-cols-2">
-            {field('name', 'Your name', <input className={inputCls} value={f.name} onChange={set('name')} autoComplete="name" maxLength={80} placeholder="Jane Doe" {...aria('name')} />)}
-            {field('email', 'Your email', <input className={inputCls} type="email" value={f.email} onChange={set('email')} autoComplete="email" maxLength={160} placeholder="jane@company.com" {...aria('email')} />)}
+            {field('name', tr('Your name'), <input className={inputCls} value={f.name} onChange={set('name')} autoComplete="name" maxLength={80} placeholder={tr('Jane Doe')} {...aria('name')} />)}
+            {field('email', tr('Your email'), <input className={inputCls} type="email" value={f.email} onChange={set('email')} autoComplete="email" maxLength={160} placeholder="jane@company.com" {...aria('email')} />)}
             {field(
               'topic',
-              'Topic',
+              tr('Topic'),
               <select className={`${inputCls} appearance-none`} value={f.topic} onChange={set('topic')} {...aria('topic')}>
-                <option value="" disabled>Choose one…</option>
-                {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
+                <option value="" disabled>{tr('Choose one…')}</option>
+                {TOPICS.map((topic) => <option key={topic} value={topic}>{tr(topic)}</option>)}
               </select>,
             )}
-            {field('subject', 'Subject', <input className={inputCls} value={f.subject} onChange={set('subject')} maxLength={140} placeholder="Backend internship, summer 2027" {...aria('subject')} />)}
+            {field('subject', tr('Subject'), <input className={inputCls} value={f.subject} onChange={set('subject')} maxLength={140} placeholder={tr('Backend internship, summer 2027')} {...aria('subject')} />)}
             <div className="sm:col-span-2">
               {field(
                 'message',
-                'Message',
+                tr('Message'),
                 <textarea
                   className={`${inputCls} min-h-[160px] resize-y`}
                   value={f.message}
                   onChange={set('message')}
                   maxLength={5000}
-                  placeholder="Who you are, what you need, any links, and your timeline."
+                  placeholder={tr('Who you are, what you need, any links, and your timeline.')}
                   {...aria('message')}
                 />,
               )}
@@ -176,11 +177,11 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
               <div role="alert" className="flex items-start gap-3 border border-ember/50 bg-ember/10 p-4 text-sm text-fog sm:col-span-2">
                 <TriangleAlert className="mt-0.5 h-4 w-4 flex-none text-ember" />
                 <span className="flex-1">
-                  {status.text} Your message is not lost: send it by email instead, with your text already filled in.
+                  {status.text} {tr('Your message is not lost: send it by email instead, with your text already filled in.')}
                   {status.detail && <span className="mt-2 block font-mono text-[11px] text-fog-2">{status.detail}</span>}
                   <span className="mt-3 flex flex-wrap gap-2">
                     <a href={mailto} className="inline-flex items-center gap-2 bg-ember px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-ember-deep">
-                      Send it by email <ArrowRight className="h-3.5 w-3.5" />
+                      {tr('Send it by email')} <ArrowRight className="h-3.5 w-3.5" />
                     </a>
                     <a href={`mailto:${email}`} className="inline-flex items-center border border-line-strong px-4 py-2 font-mono text-[11px] text-fog-2 transition-colors hover:border-ember hover:text-fog">
                       {email}
@@ -191,7 +192,7 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
             )}
 
             <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
-              <p className="text-xs text-fog-3">Fields marked * are required. Your details are used only to reply to you.</p>
+              <p className="text-xs text-fog-3">{tr('Fields marked * are required. Your details are used only to reply to you.')}</p>
               <button
                 type="submit"
                 disabled={status.kind === 'sending'}
@@ -199,11 +200,11 @@ export const ContactForm: React.FC<{ email: string }> = ({ email }) => {
               >
                 {status.kind === 'sending' ? (
                   <>
-                    <Loader2 className="h-4 w-4 animate-spin" /> Sending…
+                    <Loader2 className="h-4 w-4 animate-spin" /> {tr('Sending…')}
                   </>
                 ) : (
                   <>
-                    Send message <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    {tr('Send message')} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </>
                 )}
               </button>
