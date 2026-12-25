@@ -266,6 +266,7 @@ export const ui: Record<string, string> = {
   'Status is stated as it stands. A paper under revision is listed as under revision, and a proposal as a proposal — neither is described as published work.':
     'অবস্থা যেমন, ঠিক তেমনই লেখা। সংশোধন চলা পেপার "সংশোধন চলছে" হিসেবেই আছে, প্রস্তাব "প্রস্তাব" হিসেবে। কোনোটিকেই প্রকাশিত বলা হয়নি।',
   '[ Code & data ↗ ]': '[ কোড ও ডেটা ↗ ]',
+  '[ Code & results — private repository ↗ ]': '[ কোড ও ফলাফল — প্রাইভেট রিপোজিটরি ↗ ]',
   '[ Revised paper — private repository ↗ ]': '[ সংশোধিত পেপার — প্রাইভেট রিপোজিটরি ↗ ]',
   'Four disciplines,': 'চারটি ক্ষেত্র,',
   'one connected practice.': 'একসূত্রে গাঁথা কাজ।',
